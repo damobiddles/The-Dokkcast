@@ -5,8 +5,8 @@ date: 2026-12-10
 author: The Dokkcast
 description: From children's heart surgery to cancer survival, Dr Nara Daubeney's guests share the real, evidence-based progress that should give us all reasons for hope.
 tags: Good news, Medical progress, Cancer, Cardiology, Children's health
-image: assets/img/reasons-for-hope-2026.jpg
-image_alt: "Dr Nara Daubeney smiling in conversation with a guest on the orange sofa in The Dokkcast studio"
+image: assets/img/reasons-for-hope-header.jpg
+image_alt: "Two women in conversation on the orange sofa in The Dokkcast studio, with Udokk mugs on the table"
 ---
 
 **Health news can feel relentless.** Scroll for long enough and it is easy to believe that everything is getting worse. But spend an hour on the orange sofa with the people who actually treat patients, and a different picture appears: one of steady, hard-won, genuine progress.
