@@ -145,6 +145,21 @@ def guest_showcase_html(heading="Some of our guests"):
 </section>'''
 
 
+def champions_html():
+    """Udokk Creator Champions from data/champions.json. Only entries with "show": true appear (set it once the champion has approved)."""
+    shown = [c for c in load("champions.json") if c.get("show")]
+    if not shown:
+        return ""
+    cards = "".join(
+        f'<article class="champion"><img src="{esc(c["photo"], True)}" alt="{esc(c["name"], True)}" width="480" height="480" loading="lazy"><div>'
+        f'<span class="brand-pill small">Creator Champion</span><h3>{esc(c["name"])}</h3><p class="champion-title">{esc(c["title"])}</p>'
+        f'<p>{esc(c.get("bio", ""))}</p>' + (f'<p class="handle">{esc(c["handle"])}</p>' if c.get("handle") else "") + "</div></article>"
+        for c in shown)
+    return ('<section style="padding-top:0"><div class="wrap"><span class="eyebrow">Creator Champions</span>'
+            '<h2>Professionals already sharing on Udokk</h2><p class="lead">We champion the health professionals putting their expertise out there on Udokk.</p>'
+            f'<div class="champion-grid">{cards}</div></div></section>')
+
+
 def href_of(h):
     """Home is linked as './' so the site has one address for it, not index.html as well."""
     return "./" if h == "index.html" else h
@@ -290,6 +305,7 @@ def build():
         "footer_nav": "\n".join(f'          <li><a href="{href_of(h)}">{t}</a></li>' for h, t in NAV + EXTRA_PAGES),
         "guest_showcase": guest_showcase_html(),
         "udokk_app_buttons": udokk_app_buttons,
+        "udokk_champions": champions_html(),
         "udokk_posts": ('<section style="padding-top:0"><div class="wrap"><span class="eyebrow">From the blog</span>'
                         '<h2>Udokk articles</h2><div class="post-grid">' + "".join(blog.card_html(p, "h3") for p in udokk_posts[:3]) +
                         '</div></div></section>') if udokk_posts else "",
