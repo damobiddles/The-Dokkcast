@@ -147,12 +147,22 @@ figcaption{font-size:.8rem;color:var(--muted)}
 .linkcard small{display:block;color:var(--sky);margin-top:4px}
 @media (max-width:540px){.linkcard{grid-template-columns:1fr}}
 </style>
+<style id="teamnav-css">
+.teamnav{background:#060a22;border-bottom:1px solid rgba(165,215,255,.2);font-family:Manrope,system-ui,sans-serif}
+.teamnav .in{max-width:1040px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+.teamnav .lbl{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8f9ac4;margin-right:8px;white-space:nowrap}
+.teamnav a{flex:none;color:#b4bddb;text-decoration:none;font-weight:700;font-size:.9rem;padding:11px 12px;border-bottom:3px solid transparent;white-space:nowrap}
+.teamnav a:hover{color:#fff}
+.teamnav a[aria-current="page"]{color:#fff;border-bottom-color:#75c0fb}
+.teamnav .site{margin-left:auto;font-weight:600;font-size:.85rem}
+</style>
 </head>
 <body>
+<!--teamnav--><nav class="teamnav" aria-label="Team pages"><div class="in"><span class="lbl">Team</span><a href="/outreach-hq/team/">Hub</a><a href="/outreach-hq/campaigns/">Campaigns</a><a href="/outreach-hq/asset-guide/" aria-current="page">Asset guide</a><a href="/outreach-hq/">Outreach HQ</a><a href="/outreach-hq/scorecard/">Scorecard</a><a class="site" href="/">Back to website ↗</a></div></nav><!--/teamnav-->
 <header class="top">
   <div class="wrap">
     <div class="brand">
-      <div class="name"><img src="../../assets/img/udokk-logo.svg" alt="" width="34" height="38"><h1>Asset <span>guide</span></h1></div><a class="btn small" href="../team/" style="text-decoration:none">Team hub</a>
+      <div class="name"><img src="../../assets/img/udokk-logo.svg" alt="" width="34" height="38"><h1>Asset <span>guide</span></h1></div>
     </div>
     <nav class="tabs" aria-label="Sections"><a href="#week">How it works</a><a href="#thumbnails">Thumbnails</a><a href="#intro-outro">Intro/outro</a><a href="#launch-pack">Launch pack</a><a href="#clips">Clips</a><a href="#seo-blog">SEO blog</a><a href="#udokk-blog">Udokk blog</a><a href="#champions">Champions</a><a href="#outreach">Outreach</a><a href="#newsletter">Newsletter</a></nav>
   </div>
