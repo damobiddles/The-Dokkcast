@@ -2,6 +2,7 @@
 title: "Is My Child's Fever Serious? A Paediatrician's Guide to Winter Illness"
 seo_title: "Is My Child's Fever Serious? | The Dokkcast"
 date: 2026-12-11
+time: 09:54
 author: The Dokkcast
 description: Consultant paediatrician Dr Yiannis Ioannou explains when a child's fever, cough, rash or tummy bug needs a doctor, and how parents can trust their instincts.
 tags: Episode 19, Paediatrics, Children's health, Fever, Winter illness

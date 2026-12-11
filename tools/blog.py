@@ -150,6 +150,16 @@ def _front_matter(raw):
     return meta, raw[m.end():]
 
 
+def _post_time(meta, name):
+    """Optional front matter `time: HH:MM` (UK time). Orders posts that share a date: later time shows first; no time counts as 00:00."""
+    t = meta.get("time", "").strip()
+    if not t:
+        return "00:00"
+    if not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", t):
+        raise SystemExit(f"{name}: time must be HH:MM (got '{t}')")
+    return t
+
+
 def load_posts(today=None):
     """Published posts, newest first. Drafts and posts dated in the future are skipped (they appear once their date arrives)."""
     today = today or datetime.date.today()
@@ -177,9 +187,10 @@ def load_posts(today=None):
             "date_str": f"{date.day} {date.strftime('%B %Y')}", "author": meta.get("author", "The Dokkcast"),
             "description": excerpt, "tags": [t.strip() for t in meta.get("tags", "").split(",") if t.strip()],
             "image": meta.get("image", ""), "image_alt": meta.get("image_alt", ""), "seo_title": meta.get("seo_title", ""),
+            "time": _post_time(meta, f.name),
             "body_html": body_html, "brand": brand, "minutes": max(1, math.ceil(words / 200)),
         })
-    return sorted(posts, key=lambda p: (p["date"], p["slug"]), reverse=True)
+    return sorted(posts, key=lambda p: (p["date"], p["time"], p["slug"]), reverse=True)
 
 
 def meta_line(p):
