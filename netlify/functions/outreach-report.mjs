@@ -1,6 +1,7 @@
 // Saves an end-of-day report from the Outreach HQ form into Netlify Blobs.
-// POST /outreach-hq/api/report  (JSON). Reached only through the password check in netlify/edge-functions/outreach-auth.ts.
+// POST /outreach-hq/api/report  (JSON). Needs a team login (netlify/shared/team-auth.mjs).
 import { getStore } from "@netlify/blobs";
+import { verify, unauthorised } from "../shared/team-auth.mjs";
 
 const PEOPLE = ["Katie", "Medha"];
 const NUMS = ["igDms", "igComments", "ttComments", "ttDms", "replies", "interested"];
@@ -9,6 +10,7 @@ const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 
 export default async (req) => {
+  if (!(await verify(req))) return unauthorised();
   if (req.method !== "POST") return json({ error: "Use POST" }, 405);
   let d;
   try { d = await req.json(); } catch { return json({ error: "Invalid JSON" }, 400); }

@@ -37,26 +37,23 @@
 .post.done{opacity:.65}
 .post .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .post .top b{font-weight:800}
-.post .tick{display:flex;gap:8px;align-items:center;font-weight:700;font-size:.9rem;cursor:pointer;margin-left:auto}
+.post .tick-old{display:flex;gap:8px;align-items:center;font-weight:700;font-size:.9rem;cursor:pointer;margin-left:auto}
 .post .tick input{width:20px;height:20px;accent-color:var(--good)}
 .post .who{font-size:.8rem;color:var(--good)}
 .post blockquote{margin:0;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:12px;padding:12px 14px;white-space:pre-wrap;font-size:.92rem;max-height:280px;overflow:auto}
 .post .note{font-size:.85rem;color:var(--muted)}
 .chip.ch{background:rgba(255,255,255,.08);color:var(--ink)}
 .empty{color:var(--muted);padding:12px 0}
-.namebar{display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;max-width:520px}
-.namebar label{font-weight:700;font-size:.9rem}
-.namebar input{flex:1;min-width:0}
-.dhead .row{align-items:center}
-.post .tick input:disabled{opacity:.5}
-.post{transition:opacity .2s var(--ease)}
 </style>
 
 
 
+<script src="/outreach-hq/team.js?v=3"></script>
 </head>
 <body>
-<!--teamnav--><nav class="teamnav" aria-label="Team pages"><div class="in"><span class="lbl">Team</span><a href="/outreach-hq/team/">Hub</a><a href="/outreach-hq/campaigns/dokkcast/" aria-current="page">The Dokkcast</a><a href="/outreach-hq/campaigns/udokk/">Udokk</a><a href="/outreach-hq/social/">Social Media Management</a><a href="/outreach-hq/asset-guide/">Asset guide</a><a href="https://offcuts-posting-desk.netlify.app">Posting Desk ↗</a><a class="site" href="/">Back to website ↗</a></div></nav><script>document.querySelectorAll(".teamnav [aria-current=page]").forEach(function(a){a.scrollIntoView({block:"nearest",inline:"center"})})</script><!--/navscript--><!--/teamnav-->
+<!--teamnav--><nav class="teamnav" aria-label="Team pages"><div class="in"><span class="lbl">Team</span><a href="/outreach-hq/team/">Hub</a><a href="/outreach-hq/campaigns/dokkcast/" aria-current="page">The Dokkcast</a><a href="/outreach-hq/campaigns/udokk/">Udokk</a><a href="/outreach-hq/social/">Social Media Management</a><a href="/outreach-hq/asset-guide/">Asset guide</a><a href="https://offcuts-posting-desk.netlify.app">Posting Desk ↗</a><a class="site" href="/">Website ↗</a><span class="me" id="team-me"></span></div></nav><script>document.querySelectorAll(".teamnav [aria-current=page]").forEach(function(a){a.scrollIntoView({block:"nearest",inline:"center"})})</script><!--/navscript--><!--/teamnav-->
+
+
 
 
 
@@ -65,72 +62,51 @@
 
 
 <header class="top"><div class="wrap"><div class="brand"><div class="name"><img src="/assets/img/udokk-logo.svg" alt="" width="34" height="38"><h1 id="stream-h1">Campaigns</h1></div>
-<span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn small" id="me-btn" type="button" aria-controls="me-form">Add your name</button></span></div></div></header>
+</div></div></header>
 <main class="wrap">
 <section class="stack" style="margin-bottom:22px">
   <p class="lead" id="stream-lead"></p>
-  <p class="lead">Open a campaign to see its graphics, clips and every post with ready-to-copy text. Tick <b>Posted</b> when it's out: everyone on the team sees the tick and who did it.</p>
-  <form class="namebar" id="me-form" hidden>
-    <label for="me-name">Your first name, shown next to the posts you tick</label>
-    <div class="row"><input type="text" id="me-name" autocomplete="given-name" maxlength="40" placeholder="First name"><button class="btn primary small" type="submit">Save</button><button class="btn small" type="button" id="me-cancel">Cancel</button></div>
-  </form>
+  <p class="lead">Open a campaign for its graphics, clips and every post with ready-to-copy text. Tap <b>I'll do this</b> so everyone knows it's yours, then <b>Mark as posted</b> and paste the link to the live post.</p>
   <div class="cgrid" id="cards" aria-live="polite"><p class="empty">Loading campaigns…</p></div>
 </section>
 <section class="panel" id="detail" hidden tabindex="-1" aria-labelledby="detail-h"></section>
 </main>
-<footer class="foot wrap">Internal page. Not indexed and password protected. Clip files for upload are also on the <a href="https://offcuts-posting-desk.netlify.app" rel="noopener">Posting Desk</a>.</footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer class="foot wrap">Internal page. Not indexed, and only people with a team login can open it. Clip files for upload are also on the <a href="https://offcuts-posting-desk.netlify.app" rel="noopener">Posting Desk</a>.</footer>
 <script>
 (() => {
 "use strict";
+const { esc, nice, api, toast, me, visible, isDraft, tickOf } = window.Team;
 const STREAM = location.pathname.includes("/udokk") ? "udokk" : "episode";
-const DATA = "/outreach-hq/campaigns/campaigns.json", API = "/outreach-hq/api/ticks";
 const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const store = {
-  get: (k) => { try { return localStorage.getItem(k) || ""; } catch { return ""; } },
-  set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode: keep it for this visit only */ } },
-};
+const store = { get: (k) => { try { return localStorage.getItem(k) || ""; } catch { return ""; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 const FILTERS = ["all", "todo", "done"];
-const S = { all: [], camps: [], ticks: {}, cur: "", filter: FILTERS.includes(store.get("camp.filter")) ? store.get("camp.filter") : "all", name: store.get("camp.name"), pending: new Set(), waiting: null };
-const tk = (c, p) => `${c}~${p}`;
-const nice = (iso) => { const d = new Date(iso.length === 10 ? iso + "T12:00:00" : iso); return isNaN(d) ? "" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); };
+const S = { all: [], camps: [], ticks: {}, approvals: {}, user: null, cur: "", filter: FILTERS.includes(store.get("camp.filter")) ? store.get("camp.filter") : "all", busy: new Set(), urlFor: "" };
 const isExternal = (u) => /^https?:/i.test(u);
 
-let toastTimer = 0;
-function toast(msg, err = false) {
-  const el = $("toast"); el.textContent = msg; el.className = "toast show" + (err ? " err" : "");
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.className = "toast" + (err ? " err" : ""); }, err ? 4000 : 1800);
-}
-
-async function getJSON(url) {
-  const r = await fetch(url, { cache: "no-store", credentials: "same-origin" });
-  if (!r.ok) throw new Error(String(r.status));
-  return r.json();
-}
 async function loadTicks() {
-  try { S.ticks = (await getJSON(API)).ticks || {}; return true; } catch { return false; }
+  try { const d = await api("/outreach-hq/api/ticks"); S.ticks = d.ticks || {}; S.approvals = d.approvals || {}; return true; } catch { return false; }
 }
 async function load() {
-  const [data, ticksOk] = await Promise.all([getJSON(DATA), loadTicks()]);
+  const [data, ok, user] = await Promise.all([fetch("/outreach-hq/campaigns/campaigns.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(); return r.json(); }), loadTicks(), me]);
+  S.user = user;
   S.all = Array.isArray(data.campaigns) ? data.campaigns : [];
-  S.camps = S.all.filter((x) => x.kind === STREAM)
-    .sort((a, b) => (b.date || "0").localeCompare(a.date || "0") || Number(b.episode || 0) - Number(a.episode || 0));
-  if (!ticksOk) toast("Posted ticks couldn't load. Reload to try again.", true);
-  route(false);
+  if (!ok) toast("Claims and ticks couldn't load. Reload to try again.", true);
+  pick(); route(false);
 }
-
-// a link to a campaign from the other stream (or the old single Campaigns page) goes to the right place
+function pick() {
+  S.camps = S.all.filter((x) => x.kind === STREAM && visible(x, S.approvals, S.user))
+    .sort((a, b) => (b.date || "0").localeCompare(a.date || "0") || Number(b.episode || 0) - Number(a.episode || 0));
+}
 function route(scroll) {
   const id = decodeURIComponent(location.hash.slice(1));
-  const other = id && !S.camps.some((c) => c.id === id) && S.all.find((c) => c.id === id);
-  if (other) { location.replace(`/outreach-hq/campaigns/${other.kind === "udokk" ? "udokk" : "dokkcast"}/#${encodeURIComponent(id)}`); return; }
+  const other = id && !S.camps.some((c) => c.id === id) && S.all.find((c) => c.id === id && c.kind !== STREAM);
+  if (other) { location.replace(window.Team.streamPath(other)); return; }
   S.cur = S.camps.some((c) => c.id === id) ? id : "";
   renderCards(); renderDetail();
   if (scroll && S.cur) { const d = $("detail"); d.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); d.focus({ preventScroll: true }); }
 }
-
-const progress = (c) => { const n = c.posts.length; const d = c.posts.filter((p) => S.ticks[tk(c.id, p.id)]).length; return [d, n]; };
+const done = (c, p) => !!tickOf(S.ticks, c.id, p.id).postedBy;
+const progress = (c) => [c.posts.filter((p) => done(c, p)).length, c.posts.length];
 const kicker = (c) => c.kind === "udokk" ? `<span class="kicker udokk">${esc(c.kicker || "Udokk")}</span>` : `<span class="kicker">Episode ${esc(c.episode)}</span>`;
 
 function renderCards() {
@@ -138,28 +114,32 @@ function renderCards() {
   if (!S.camps.length) { el.innerHTML = `<p class="empty">No campaigns in this stream yet.</p>`; return; }
   el.innerHTML = S.camps.map((c) => {
     const [d, n] = progress(c);
+    const draft = isDraft(c, S.approvals) ? `<span class="state draft">Waiting for approval</span>` : "";
     return `<a class="ccard" href="#${esc(c.id)}"${c.id === S.cur ? ' aria-current="true"' : ""}>${kicker(c)}<b>${esc(c.guest)}</b>
-      <small>${esc(c.title)}${c.date ? " · " + nice(c.date) : ""}</small>
+      <small>${esc(c.title)}${c.date ? " · " + nice(c.date) : ""}</small>${draft}
       <div class="progress" role="progressbar" aria-label="Posted" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${d}"><i style="width:${n ? (100 * d) / n : 0}%"></i></div>
       <span class="count">${d} of ${n} posted</span></a>`;
   }).join("");
 }
-
 function asset(a) {
   const dl = `<a href="${esc(a.src)}" download>Download</a>`;
   return a.type === "video"
     ? `<figure><video controls preload="none" playsinline${a.poster ? ` poster="${esc(a.poster)}"` : ""}><source src="${esc(a.src)}" type="video/mp4"></video><figcaption>${esc(a.label)} · ${dl}</figcaption></figure>`
     : `<figure><a href="${esc(a.src)}" target="_blank" rel="noopener"><img src="${esc(a.src)}" alt="${esc(a.label)}" loading="lazy" decoding="async"></a><figcaption>${esc(a.label)} · ${dl}</figcaption></figure>`;
 }
-
 function renderDetail() {
   const det = $("detail"), c = S.camps.find((x) => x.id === S.cur);
   if (!c) { det.hidden = true; det.innerHTML = ""; return; }
   det.hidden = false;
+  const admin = S.user && S.user.role === "admin", draft = isDraft(c, S.approvals);
+  const approval = c.state === "draft" && admin
+    ? `<div class="statusline row">${draft ? "Hidden from the team until you approve it." : `Approved by ${esc(S.approvals[c.id].by)} on ${nice(S.approvals[c.id].at)}. The team can see it.`}
+        <button class="btn small ${draft ? "primary" : ""}" type="button" data-approve="${draft ? "approve" : "hide"}">${draft ? "Approve for the team" : "Hide again"}</button></div>` : "";
   det.innerHTML = `
   <div class="dhead"><div class="row"><span class="eyebrow">${c.kind === "udokk" ? esc(c.kicker || "Udokk") : "Episode " + esc(c.episode)}</span><a class="btn small" href="#">Close</a></div>
     <h2 id="detail-h">${esc(c.guest)}: ${esc(c.title)}</h2>
     <p class="lead">${esc(c.role)}${c.date ? " · " + nice(c.date) : ""}</p>
+    ${approval}
     ${c.status ? `<p class="statusline">${esc(c.status)}</p>` : ""}
     ${c.links.length ? `<div class="chips">${c.links.map((l) => `<a class="chip" href="${esc(l.url)}"${isExternal(l.url) ? ' rel="noopener"' : ""} target="_blank">${esc(l.label)} ↗</a>`).join("")}</div>` : ""}
   </div>
@@ -169,96 +149,101 @@ function renderDetail() {
   <div class="posts" id="posts"></div></div>`;
   renderPosts();
 }
-
+function stateHtml(c, p) {
+  const t = tickOf(S.ticks, c.id, p.id), u = S.user || {}, admin = u.role === "admin", busy = S.busy.has(`${c.id}~${p.id}`) ? " disabled" : "";
+  const mineClaim = t.claimedByUser === u.username, minePost = t.postedByUser === u.username;
+  if (t.postedBy) {
+    return `<span class="state posted">Posted by ${esc(t.postedBy)}${t.postedAt ? " · " + nice(t.postedAt) : ""}</span>
+      ${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">View live post ↗</a>` : ""}
+      ${minePost || admin || !t.postedByUser ? `<button class="btn link small" type="button" data-act="unposted"${busy}>Undo</button>` : ""}`;
+  }
+  if (S.urlFor === p.id) {
+    return `<form class="urlform" data-urlform="${esc(p.id)}"><label class="sr-only" for="url-${esc(p.id)}">Link to the live post</label>
+      <input type="url" id="url-${esc(p.id)}" required placeholder="Paste the link to the live post (https://…)" inputmode="url">
+      <button class="btn primary small" type="submit"${busy}>Save</button><button class="btn small" type="button" data-act="cancel-url">Cancel</button></form>`;
+  }
+  if (t.claimedBy && !mineClaim) {
+    return `<span class="state claimed">${esc(t.claimedBy)} is doing this</span>${admin ? `<button class="btn link small" type="button" data-act="unclaim"${busy}>Release</button>` : ""}
+      <button class="btn small" type="button" data-act="ask-url"${busy}>Mark as posted</button>`;
+  }
+  if (mineClaim) {
+    return `<span class="state mine">You're doing this</span><button class="btn primary small" type="button" data-act="ask-url"${busy}>Mark as posted</button>
+      <button class="btn link small" type="button" data-act="unclaim"${busy}>Release</button>`;
+  }
+  return `<span class="state open">Not claimed</span><button class="btn primary small" type="button" data-act="claim"${busy}>I'll do this</button>
+    <button class="btn small" type="button" data-act="ask-url"${busy}>Mark as posted</button>`;
+}
 function postHtml(c, p) {
-  const t = S.ticks[tk(c.id, p.id)], busy = S.pending.has(tk(c.id, p.id));
-  const qid = `q-${esc(p.id)}`;
-  return `<article class="post${t ? " done" : ""}" data-post="${esc(p.id)}"><div class="top"><span class="chip ch">${esc(p.channel)}</span><b>${esc(p.label)}</b>
-    <label class="tick"><input type="checkbox" data-tick="${esc(p.id)}"${t ? " checked" : ""}${busy ? " disabled" : ""}> Posted</label></div>
-    ${t ? `<span class="who">Posted by ${esc(t.name)} on ${nice(t.at)}</span>` : ""}
+  return `<article class="post${done(c, p) ? " done" : ""}" data-post="${esc(p.id)}"><div class="top"><span class="chip ch">${esc(p.channel)}</span><b>${esc(p.label)}</b></div>
     ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
     ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url)} ↗</a>` : ""}
-    ${p.text ? `<blockquote id="${qid}" tabindex="0" aria-label="${esc(p.label)} text">${esc(p.text)}</blockquote><div><button class="btn small" type="button" data-copy="${esc(p.id)}">Copy text</button></div>` : ""}
+    ${p.text ? `<blockquote tabindex="0" aria-label="${esc(p.label)} text">${esc(p.text)}</blockquote>` : ""}
+    <div class="actions">${p.text ? `<button class="btn small" type="button" data-copy="${esc(p.id)}">Copy text</button>` : ""}${stateHtml(c, p)}</div>
   </article>`;
 }
-
 function renderPosts() {
   const c = S.camps.find((x) => x.id === S.cur); if (!c) return;
   const [d, n] = progress(c);
   $("post-count").textContent = `${d} of ${n} posted`;
   document.querySelectorAll("#detail [data-f]").forEach((b) => b.setAttribute("aria-pressed", String(S.filter === b.dataset.f)));
   let posts = c.posts;
-  if (S.filter === "todo") posts = posts.filter((p) => !S.ticks[tk(c.id, p.id)]);
-  if (S.filter === "done") posts = posts.filter((p) => S.ticks[tk(c.id, p.id)]);
-  $("posts").innerHTML = posts.length ? posts.map((p) => postHtml(c, p)).join("")
-    : `<p class="empty">${S.filter === "todo" ? "Everything here is posted." : "Nothing posted yet."}</p>`;
+  if (S.filter === "todo") posts = posts.filter((p) => !done(c, p));
+  if (S.filter === "done") posts = posts.filter((p) => done(c, p));
+  $("posts").innerHTML = posts.length ? posts.map((p) => postHtml(c, p)).join("") : `<p class="empty">${S.filter === "todo" ? "Everything here is posted." : "Nothing posted yet."}</p>`;
 }
 
-// one set of listeners for the whole detail panel, so re-rendering never stacks handlers
+async function act(cid, pid, action, extra = {}) {
+  const key = `${cid}~${pid}`; if (S.busy.has(key)) return;
+  S.busy.add(key); renderPosts();
+  try {
+    const res = await api("/outreach-hq/api/ticks", { action, campaign: cid, post: pid, ...extra });
+    if (res.tick && Object.keys(res.tick).length) S.ticks[key] = res.tick; else delete S.ticks[key];
+    if (action === "posted") { S.urlFor = ""; toast("Marked as posted. Thanks!"); }
+    if (action === "claim") toast("It's yours. Everyone can see you're doing it.");
+  } catch (e) {
+    if (e.data && e.data.tick) S.ticks[key] = e.data.tick;
+    toast(e.message, true);
+  } finally {
+    S.busy.delete(key); renderPosts(); renderCards();
+    const again = document.querySelector(`#posts [data-post="${CSS.escape(pid)}"] .actions button:not([data-copy])`); if (again && action !== "posted") again.focus();
+  }
+}
 $("detail").addEventListener("click", async (e) => {
   const f = e.target.closest("[data-f]");
   if (f) { S.filter = f.dataset.f; store.set("camp.filter", S.filter); renderPosts(); return; }
-  const b = e.target.closest("[data-copy]");
-  if (!b) return;
-  const c = S.camps.find((x) => x.id === S.cur), p = c && c.posts.find((x) => x.id === b.dataset.copy);
-  if (!p) return;
-  try { await navigator.clipboard.writeText(p.text); toast("Copied"); }
-  catch {
-    const q = b.closest(".post").querySelector("blockquote"), r = document.createRange();
-    r.selectNodeContents(q); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
-    toast("Text selected: press Ctrl+C or Cmd+C to copy");
+  const ap = e.target.closest("[data-approve]");
+  if (ap) {
+    try { await api("/outreach-hq/api/ticks", { action: ap.dataset.approve, campaign: S.cur }); await loadTicks(); toast(ap.dataset.approve === "approve" ? "Approved: the team can see it now." : "Hidden from the team."); renderDetail(); renderCards(); }
+    catch (err) { toast(err.message, true); }
+    return;
   }
-});
-$("detail").addEventListener("change", (e) => {
-  const i = e.target.closest("[data-tick]"); if (i) tick(S.cur, i.dataset.tick, i.checked);
-});
-
-async function tick(cid, pid, done) {
-  const key = tk(cid, pid); if (S.pending.has(key)) return;
-  if (done && !S.name) { S.waiting = { cid, pid }; openName(); return; }  // ask once, then tick with their name
-  const before = S.ticks[key];
-  if (done) S.ticks[key] = { name: S.name || "Someone", at: new Date().toISOString() }; else delete S.ticks[key];
-  S.pending.add(key); renderPosts(); renderCards();
-  try {
-    const r = await fetch(API, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ campaign: cid, post: pid, name: S.name, done }) });
-    if (!r.ok) throw new Error(String(r.status));
-    const res = await r.json().catch(() => ({}));
-    if (done && res.tick) S.ticks[key] = res.tick;
-  } catch {
-    if (before) S.ticks[key] = before; else delete S.ticks[key];
-    toast("That tick didn't save. Check your connection and try again.", true);
-  } finally {
-    S.pending.delete(key); renderPosts(); renderCards();
-    const again = document.querySelector(`#posts [data-tick="${CSS.escape(pid)}"]`); if (again) again.focus();
+  const copy = e.target.closest("[data-copy]");
+  if (copy) {
+    const c = S.camps.find((x) => x.id === S.cur), p = c && c.posts.find((x) => x.id === copy.dataset.copy); if (!p) return;
+    try { await navigator.clipboard.writeText(p.text); toast("Copied"); }
+    catch { const q = copy.closest(".post").querySelector("blockquote"), r = document.createRange(); r.selectNodeContents(q); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); toast("Text selected: press Ctrl+C or Cmd+C to copy"); }
+    return;
   }
-}
-
-function openName() { $("me-form").hidden = false; $("me-name").value = S.name; $("me-name").focus(); }
-function paintName() { $("me-btn").textContent = S.name ? `Posting as ${S.name}` : "Add your name"; }
-$("me-btn").addEventListener("click", openName);
-$("me-cancel").addEventListener("click", () => {
-  $("me-form").hidden = true; $("me-btn").focus();
-  if (S.waiting) { S.waiting = null; renderPosts(); }  // they backed out: leave the post unticked
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const pid = b.closest("[data-post]").dataset.post, a = b.dataset.act;
+  if (a === "ask-url") { S.urlFor = pid; renderPosts(); const i = document.getElementById(`url-${pid}`); if (i) i.focus(); return; }
+  if (a === "cancel-url") { S.urlFor = ""; renderPosts(); return; }
+  act(S.cur, pid, a);
 });
-$("me-form").addEventListener("submit", (e) => {
-  e.preventDefault(); S.name = $("me-name").value.trim().slice(0, 40); store.set("camp.name", S.name);
-  $("me-form").hidden = true; paintName();
-  const w = S.waiting; S.waiting = null;
-  if (w) tick(w.cid, w.pid, true); else toast(S.name ? `Saved: ticks will say ${S.name}` : "Name cleared");
+$("detail").addEventListener("submit", (e) => {
+  const f = e.target.closest("[data-urlform]"); if (!f) return;
+  e.preventDefault(); act(S.cur, f.dataset.urlform, "posted", { url: f.querySelector("input").value });
 });
-
-// keep everyone's ticks fresh when someone comes back to the tab
 document.addEventListener("visibilitychange", async () => {
-  if (document.visibilityState === "visible" && S.camps.length && (await loadTicks())) { renderCards(); renderPosts(); }
+  if (document.visibilityState === "visible" && S.all.length && !S.urlFor && (await loadTicks())) { pick(); renderCards(); renderPosts(); }
 });
-addEventListener("hashchange", () => route(true));
+addEventListener("hashchange", () => { S.urlFor = ""; route(true); });
 
 document.title = (STREAM === "udokk" ? "Udokk campaigns" : "The Dokkcast campaigns") + " | Team";
 $("stream-h1").innerHTML = STREAM === "udokk" ? "Udokk <span>campaigns</span>" : "The Dokkcast <span>campaigns</span>";
 $("stream-lead").textContent = STREAM === "udokk"
   ? "Udokk's own stream: Creator Champions, Udokk blog posts and app pushes. The aim is more health professionals posting on Udokk and more people downloading the app."
   : "One campaign per episode guest: thumbnails, clips, launch posts, the guest's own post and the blog. Newest first.";
-paintName();
 load().then(() => { if (S.cur) route(true); }).catch(() => { $("cards").innerHTML = `<p class="empty">The campaigns couldn't load. Check your connection and reload the page.</p>`; });
 })();
 </script>

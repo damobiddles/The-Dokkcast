@@ -1,8 +1,10 @@
 // Returns all saved reports (newest first) for the admin scorecard. GET /outreach-hq/scorecard/data
-// Reached only through the admin password check in netlify/edge-functions/outreach-auth.ts.
+// Needs a team login (netlify/shared/team-auth.mjs).
 import { getStore } from "@netlify/blobs";
+import { verify, unauthorised } from "../shared/team-auth.mjs";
 
 export default async (req) => {
+  if (!(await verify(req))) return unauthorised();
   if (req.method !== "GET") return new Response("Use GET", { status: 405 });
   const store = getStore({ name: "outreach-reports", consistency: "strong" });
   const { blobs } = await store.list();

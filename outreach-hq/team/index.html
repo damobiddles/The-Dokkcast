@@ -13,13 +13,29 @@
 .wrap{max-width:980px}
 
 main section{margin-bottom:28px}
+
+.todolist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.todo{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:border-color .15s var(--ease)}
+.todo:hover{border-color:rgba(117,192,251,.45)}
+.todo .what{display:grid;gap:2px;min-width:0}
+.todo .what b{font-weight:800}
+.todo .what small{color:var(--muted)}
+.todo .kick{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sky)}
+.todo .kick.udokk{color:var(--good)}
+@media (max-width:640px){.todo{grid-template-columns:1fr}}
+#todos{margin-bottom:28px}
+#approve-box{background:var(--warn-soft);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+#approve-box .row{gap:8px}
 </style>
 
 
 
+<script src="/outreach-hq/team.js?v=3"></script>
 </head>
 <body>
-<!--teamnav--><nav class="teamnav" aria-label="Team pages"><div class="in"><span class="lbl">Team</span><a href="/outreach-hq/team/" aria-current="page">Hub</a><a href="/outreach-hq/campaigns/dokkcast/">The Dokkcast</a><a href="/outreach-hq/campaigns/udokk/">Udokk</a><a href="/outreach-hq/social/">Social Media Management</a><a href="/outreach-hq/asset-guide/">Asset guide</a><a href="https://offcuts-posting-desk.netlify.app">Posting Desk ↗</a><a class="site" href="/">Back to website ↗</a></div></nav><script>document.querySelectorAll(".teamnav [aria-current=page]").forEach(function(a){a.scrollIntoView({block:"nearest",inline:"center"})})</script><!--/navscript--><!--/teamnav-->
+<!--teamnav--><nav class="teamnav" aria-label="Team pages"><div class="in"><span class="lbl">Team</span><a href="/outreach-hq/team/" aria-current="page">Hub</a><a href="/outreach-hq/campaigns/dokkcast/">The Dokkcast</a><a href="/outreach-hq/campaigns/udokk/">Udokk</a><a href="/outreach-hq/social/">Social Media Management</a><a href="/outreach-hq/asset-guide/">Asset guide</a><a href="https://offcuts-posting-desk.netlify.app">Posting Desk ↗</a><a class="site" href="/">Website ↗</a><span class="me" id="team-me"></span></div></nav><script>document.querySelectorAll(".teamnav [aria-current=page]").forEach(function(a){a.scrollIntoView({block:"nearest",inline:"center"})})</script><!--/navscript--><!--/teamnav-->
+
+
 
 
 
@@ -29,11 +45,87 @@ main section{margin-bottom:28px}
 
 <header class="top"><div class="wrap"><div class="brand"><div class="name"><img src="/assets/img/udokk-logo.svg" alt="" width="34" height="38"><h1>Team <span>hub</span></h1></div></div></div></header>
 <main class="wrap">
-<section class="stack"><span class="eyebrow">The Dokkcast and Udokk</span><h2>Everything the team uses, in one place</h2><p class="lead">Bookmark this page. All team pages are password protected and hidden from search engines. Please don't share these links outside the team.</p></section>
+<section class="panel stack" id="todos" aria-labelledby="todos-h">
+  <div class="toolbar"><h2 id="todos-h">This week's to-dos</h2><span class="count" id="todo-count"></span><span class="spacer"></span>
+    <div class="seg" role="group" aria-label="Show to-dos"><button type="button" data-tf="all">All open</button><button type="button" data-tf="unclaimed">Unclaimed</button><button type="button" data-tf="mine">Mine</button></div></div>
+  <p class="lead">Open posts from the last two weeks and anything coming up, across The Dokkcast and Udokk. Tap <b>I'll do this</b> to claim one, then open it to copy the text and mark it as posted.</p>
+  <div id="approve-box" hidden></div>
+  <ul class="todolist" id="todo-list" aria-live="polite"><li class="empty">Loading…</li></ul>
+  <p class="note" id="todo-older"></p>
+</section>
+<section class="stack"><span class="eyebrow">The Dokkcast and Udokk</span><h2>Everything the team uses, in one place</h2><p class="lead">Bookmark this page. Everyone signs in with their own login, and the team pages are hidden from search engines. Please don't share these links outside the team.</p></section>
 <section class="stack"><h3>Campaigns</h3><p class="lead">Two separate streams. Each campaign has its graphics, clips and ready-to-copy posts, with a Posted tick for each.</p><div class="hubgrid"><a class="hub" href="/outreach-hq/campaigns/dokkcast/"><b>The Dokkcast</b><span>One campaign per episode guest: thumbnails, clips, launch posts, the guest's own post and the blog.</span></a><a class="hub" href="/outreach-hq/campaigns/udokk/"><b>Udokk</b><span>Udokk's own stream: Creator Champions, Udokk blog posts and app pushes.</span></a><a class="hub" href="https://offcuts-posting-desk.netlify.app" target="_blank" rel="noopener"><b>Posting Desk (Offcuts) ↗</b><span>Clip video files and their captions, ready to download and post.</span></a></div></section>
 <section class="stack"><h3>Social Media Management</h3><div class="hubgrid"><a class="hub" href="/outreach-hq/social/"><b>Social Media Management</b><span>Daily outreach and the weekly scorecard, in one zone.</span></a></div></section>
 <section class="stack"><h3>Guides</h3><div class="hubgrid"><a class="hub" href="/outreach-hq/asset-guide/"><b>Asset guide</b><span>Everything we make, with a real example of each: what it's for, when it's made and where it goes.</span></a></div></section>
 <section class="stack"><h3>Brand and press</h3><div class="hubgrid"><a class="hub" href="../../media-kit.html"><b>Media kit</b><span>The public media kit page for partners and guests (also on the site footer).</span></a><a class="hub" href="../../assets/downloads/the-dokkcast-media-kit.pdf"><b>Media kit PDF</b><span>The downloadable version to attach to emails.</span></a><a class="hub" href="../../assets/promo/ep14/ep14_keyart_nowout_square_1080x1080.jpg"><b>Episode promo images</b><span>Example of the hosted promo graphics (Episode 14 key art). Each episode's set lives under /assets/promo/.</span></a><a class="hub" href="../../udokk.html"><b>Udokk page</b><span>The Udokk section of the site: app links, screenshots and Creator Champions.</span></a></div></section>
 </main>
-<footer class="foot wrap">Internal page. Not indexed and password protected.</footer>
+<footer class="foot wrap">Internal page. Not indexed, and only people with a team login can open it.</footer>
+<script>
+(() => {
+"use strict";
+const { esc, nice, api, toast, me, visible, isDraft, tickOf, streamPath } = window.Team;
+const $ = (id) => document.getElementById(id);
+const S = { camps: [], ticks: {}, approvals: {}, user: null, f: "all", busy: new Set() };
+try { S.f = localStorage.getItem("todo.filter") || "all"; } catch { /* private mode */ }
+const DAY = 864e5, since = new Date(Date.now() - 14 * DAY).toISOString().slice(0, 10);
+
+async function load() {
+  const [data, ticks, user] = await Promise.all([
+    fetch("/outreach-hq/campaigns/campaigns.json", { cache: "no-store" }).then((r) => r.json()),
+    api("/outreach-hq/api/ticks").catch(() => ({ ticks: {}, approvals: {}, failed: true })), me]);
+  S.user = user; S.ticks = ticks.ticks || {}; S.approvals = ticks.approvals || {};
+  S.camps = (data.campaigns || []);
+  if (ticks.failed) toast("Claims couldn't load. Reload to try again.", true);
+  render();
+}
+function items() {
+  const out = [], older = [];
+  for (const c of S.camps) {
+    if (!visible(c, S.approvals, S.user) || isDraft(c, S.approvals)) continue;
+    for (const p of c.posts) {
+      const t = tickOf(S.ticks, c.id, p.id);
+      if (t.postedBy) continue;
+      ((c.date && c.date >= since) ? out : older).push({ c, p, t });
+    }
+  }
+  out.sort((a, b) => (a.c.date || "").localeCompare(b.c.date || "") || a.c.id.localeCompare(b.c.id));
+  return { out, older };
+}
+function render() {
+  document.querySelectorAll("[data-tf]").forEach((b) => b.setAttribute("aria-pressed", String(S.f === b.dataset.tf)));
+  const u = S.user || {};
+  const { out, older } = items();
+  let list = out;
+  if (S.f === "mine") list = out.filter((x) => x.t.claimedByUser === u.username);
+  if (S.f === "unclaimed") list = out.filter((x) => !x.t.claimedBy);
+  $("todo-count").textContent = `${out.length} open · ${out.filter((x) => !x.t.claimedBy).length} unclaimed`;
+  $("todo-list").innerHTML = list.length ? list.map(({ c, p, t }) => {
+    const key = `${c.id}~${p.id}`, busy = S.busy.has(key) ? " disabled" : "";
+    const state = t.claimedBy ? (t.claimedByUser === u.username ? `<span class="state mine">You're doing this</span>` : `<span class="state claimed">${esc(t.claimedBy)}</span>`)
+      : `<button class="btn primary small" type="button" data-claim="${esc(key)}"${busy}>I'll do this</button>`;
+    return `<li class="todo"><div class="what"><span class="kick${c.kind === "udokk" ? " udokk" : ""}">${c.kind === "udokk" ? "Udokk" : "The Dokkcast · Ep " + esc(c.episode)}</span>
+      <b>${esc(p.label)}</b><small>${esc(p.channel)} · ${esc(c.guest)}${c.date ? " · " + nice(c.date) : ""}</small></div>
+      <div class="actions">${state}<a class="btn small" href="${streamPath(c)}">Open</a></div></li>`;
+  }).join("") : `<li class="empty">${S.f === "mine" ? "Nothing claimed by you. Pick one from All open." : S.f === "unclaimed" ? "Everything open has been claimed." : "Nothing open. Nice work."}</li>`;
+  $("todo-older").innerHTML = older.length ? `${older.length} more open ${older.length === 1 ? "post sits" : "posts sit"} in older campaigns: see <a href="/outreach-hq/campaigns/dokkcast/">The Dokkcast</a> and <a href="/outreach-hq/campaigns/udokk/">Udokk</a>.` : "";
+  const drafts = u.role === "admin" ? S.camps.filter((c) => isDraft(c, S.approvals)) : [];
+  $("approve-box").hidden = !drafts.length;
+  $("approve-box").innerHTML = drafts.length ? `<b>Waiting for your approval</b>` + drafts.map((c) => `<div class="row"><span>${esc(c.guest)}: ${esc(c.title)}</span><span class="actions"><a class="btn small" href="${streamPath(c)}">Review</a><button class="btn primary small" type="button" data-approve="${esc(c.id)}">Approve</button></span></div>`).join("") : "";
+}
+document.addEventListener("click", async (e) => {
+  const f = e.target.closest("[data-tf]");
+  if (f) { S.f = f.dataset.tf; try { localStorage.setItem("todo.filter", S.f); } catch { /* private mode */ } render(); return; }
+  const a = e.target.closest("[data-approve]");
+  if (a) { try { await api("/outreach-hq/api/ticks", { action: "approve", campaign: a.dataset.approve }); S.approvals[a.dataset.approve] = { by: S.user.name, at: new Date().toISOString() }; toast("Approved: the team can see it now."); render(); } catch (err) { toast(err.message, true); } return; }
+  const b = e.target.closest("[data-claim]"); if (!b) return;
+  const key = b.dataset.claim, [campaign, post] = key.split("~");
+  S.busy.add(key); render();
+  try { const r = await api("/outreach-hq/api/ticks", { action: "claim", campaign, post }); S.ticks[key] = r.tick; toast("It's yours. Everyone can see you're doing it."); }
+  catch (err) { if (err.data && err.data.tick) S.ticks[key] = err.data.tick; toast(err.message, true); }
+  finally { S.busy.delete(key); render(); }
+});
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") load().catch(() => {}); });
+load().catch(() => { $("todo-list").innerHTML = `<li class="empty">The to-dos couldn't load. Check your connection and reload.</li>`; });
+})();
+</script>
 </body></html>
