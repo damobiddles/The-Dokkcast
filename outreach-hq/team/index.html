@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Team pages | The Dokkcast and Udokk</title>
+<title>Team hub | The Dokkcast and Udokk</title>
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="theme-color" content="#0a0f2c">
 <link rel="icon" href="../../favicon.ico?v=3" sizes="32x32">
@@ -111,14 +111,22 @@ textarea{min-height:76px;resize:vertical}
 .status.info{background:var(--accent-soft);color:var(--ice)}
 .foot{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:.85rem}
 
-.hub{display:grid;gap:4px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.wrap{max-width:980px}
+.hubgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.hub{display:grid;gap:4px;align-content:start;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .hub:hover{border-color:var(--sky)}
-.hub b{font-size:1.15rem;font-weight:800}
-.hub span{color:var(--muted)}
+.hub b{font-size:1.1rem;font-weight:800}
+.hub span{color:var(--muted);font-size:.92rem}
+main section{margin-bottom:28px}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><div class="brand"><div class="name"><img src="../../assets/img/udokk-logo.svg" alt="" width="34" height="38"><h1>Team <span>pages</span></h1></div><a class="btn small" href="/" style="text-decoration:none">Back to the site</a></div></div></header>
-<main class="wrap"><section class="stack"><p class="lead">Internal pages for the Dokkcast and Udokk team. Please don't share these links outside the team.</p><a class="hub" href="../"><b>Outreach HQ</b><span>Today's outreach plan, scripts, who to contact, rules and the end-of-day report.</span></a><a class="hub" href="../scorecard/"><b>Outreach scorecard</b><span>The weekly scorecard built from everyone's end-of-day reports.</span></a><a class="hub" href="../asset-guide/"><b>Asset guide</b><span>Every asset we make each week, with a real example of each: what it's for, when it's made and where it goes.</span></a></section></main>
-<footer class="foot wrap">Not indexed and password protected.</footer>
+<header class="top"><div class="wrap"><div class="brand"><div class="name"><img src="../../assets/img/udokk-logo.svg" alt="" width="34" height="38"><h1>Team <span>hub</span></h1></div><a class="btn small" href="/" style="text-decoration:none">Back to the site</a></div></div></header>
+<main class="wrap">
+<section class="stack"><span class="eyebrow">The Dokkcast and Udokk</span><h2>Everything the team uses, in one place</h2><p class="lead">Bookmark this page. It and the team pages are password protected and hidden from search engines. Please don't share these links outside the team.</p></section>
+<section class="stack"><h3>Team pages</h3><div class="hubgrid"><a class="hub" href="../"><b>Outreach HQ</b><span>Today's outreach plan, message scripts, who to contact, the rules, and the end-of-day report form.</span></a><a class="hub" href="../scorecard/"><b>Outreach scorecard</b><span>The weekly scorecard built from everyone's end-of-day reports.</span></a><a class="hub" href="../asset-guide/"><b>Asset guide</b><span>Every asset we make each week, with a real example of each: what it's for, when it's made and where it goes.</span></a></div></section>
+<section class="stack"><h3>Brand and press</h3><div class="hubgrid"><a class="hub" href="../../media-kit.html"><b>Media kit</b><span>The public media kit page for partners and guests (also on the site footer).</span></a><a class="hub" href="../../assets/downloads/the-dokkcast-media-kit.pdf"><b>Media kit PDF</b><span>The downloadable version to attach to emails.</span></a><a class="hub" href="../../assets/promo/ep14/ep14_keyart_nowout_square_1080x1080.jpg"><b>Episode promo images</b><span>Example of the hosted promo graphics (Episode 14 key art). Each episode's set lives under /assets/promo/.</span></a><a class="hub" href="../../udokk.html"><b>Udokk page</b><span>The Udokk section of the site: app links, screenshots and Creator Champions.</span></a></div></section>
+<section class="stack"><h3>Tools we use</h3><div class="hubgrid"><a class="hub" href="https://app.netlify.com/projects/thedokkcast" target="_blank" rel="noopener"><b>Netlify</b><span>Hosting for thedokkcast.com: deploys and logs. Damien's login.</span></a><a class="hub" href="https://shows.acast.com/the-dokkcast" target="_blank" rel="noopener"><b>The Dokkcast on Acast</b><span>The public episode list; every episode link comes from here.</span></a><a class="hub" href="https://publish.buffer.com" target="_blank" rel="noopener"><b>Buffer</b><span>Where the week's social posts are scheduled.</span></a><a class="hub" href="https://web.descript.com" target="_blank" rel="noopener"><b>Descript</b><span>Episode edits, transcripts and clips.</span></a><a class="hub" href="https://udokk.com" target="_blank" rel="noopener"><b>udokk.com</b><span>The simple Udokk download page.</span></a></div></section>
+</main>
+<footer class="foot wrap">Internal page. Not indexed and password protected.</footer>
 </body></html>

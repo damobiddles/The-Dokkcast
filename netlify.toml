@@ -178,3 +178,13 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow, noarchive, noimageindex"
     Cache-Control = "no-cache"
+
+# Short address for the team hub (password protected by netlify/edge-functions/team-gate.js)
+[[redirects]]
+  from = "/team"
+  to = "/outreach-hq/team/"
+  status = 301
+[[redirects]]
+  from = "/team/"
+  to = "/outreach-hq/team/"
+  status = 301
