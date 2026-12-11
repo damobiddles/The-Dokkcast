@@ -23,6 +23,15 @@ EMBED_HOSTS = ("https://embed.acast.com/", "https://shows.acast.com/", "https://
 esc = html.escape
 
 
+UDOKK_SCREENS = [   # store screenshots shown on the Udokk page, from assets/img/udokk-app/ (alt text included)
+    ("trust", "Udokk app screen: health and wellness videos you can trust, from verified doctors and experts"),
+    ("learn", "Udokk app screen for learners: learn from verified experts with bite-sized, science-backed lessons, showing a cardiac imaging video by a verified cardiologist"),
+    ("unlock-premium", "Udokk app screen for learners: unlock premium knowledge by subscribing to the experts you trust, with monthly, annual and Founder Supporter options"),
+    ("teach", "Udokk app screen for creators: teach what you know by uploading videos and building your channel"),
+    ("earn", "Udokk app screen for creators: turn your expertise into income by setting your own subscription prices, paid securely via Stripe"),
+]
+
+
 def load(name):
     return json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
 
@@ -317,6 +326,7 @@ def build():
         "footer_nav": "\n".join(f'          <li><a href="{href_of(h)}">{t}</a></li>' for h, t in NAV + EXTRA_PAGES),
         "guest_showcase": guest_showcase_html(),
         "udokk_app_buttons": udokk_app_buttons,
+        "udokk_screens": blog.screens_html([(f"assets/img/udokk-app/{k}.webp", a) for k, a in UDOKK_SCREENS]),
         "udokk_app_buttons_ghost": udokk_app_buttons.replace('class="btn"', 'class="btn ghost"').replace('Download on ', ''),
         "udokk_champions": champions_html(),
         "udokk_posts": ('<section style="padding-top:0"><div class="wrap"><span class="eyebrow">From the blog</span>'

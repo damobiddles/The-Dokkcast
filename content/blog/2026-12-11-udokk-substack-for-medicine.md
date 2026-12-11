@@ -37,6 +37,8 @@ Readers follow you, not a feed. The people who find your work are the people who
 **4. Earn from paid subscriptions.**
 Like Substack, Udokk lets readers pay to subscribe to the creators they value most. Your expertise took years to build. Udokk is a place where it can also become a source of income.
 
+[[screens assets/img/udokk-app/teach.webp "Udokk app screen for creators: teach what you know by uploading videos and building your channel" assets/img/udokk-app/visibility.webp "Udokk app screen for creators: choose whether each video is public, available with an access code, or premium for subscribers" assets/img/udokk-app/earn.webp "Udokk app screen for creators: turn your expertise into income by setting your own subscription prices, paid securely via Stripe"]]
+
 ## Who Udokk is for
 
 Udokk is for anyone with a recognised professional qualification in health: consultants and GPs, nurses and midwives, pharmacists, physiotherapists, dietitians, psychologists, researchers, and the junior doctors and trainees who are the next generation of the profession.
