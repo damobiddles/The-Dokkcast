@@ -9,126 +9,17 @@
 <link rel="icon" href="../favicon.ico?v=3" sizes="32x32">
 <link rel="icon" href="../assets/img/favicon.svg?v=3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=3">
-<style>
-@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(../assets/fonts/manrope-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Manrope;font-weight:500;font-display:swap;src:url(../assets/fonts/manrope-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(../assets/fonts/manrope-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:Manrope;font-weight:800;font-display:swap;src:url(../assets/fonts/manrope-latin-800-normal.woff2) format("woff2")}
-/* Outreach HQ: same look as The Dokkcast (udokk gradient on navy, Manrope). Internal page: not indexed, not linked from the site. */
-:root{
-  --navy:#0a0f2c; --indigo:#251a63; --violet:#716be8; --blue:#5a99f5; --sky:#75c0fb; --ice:#a5d7ff;
-  --bg:#0a0f2c; --surface:rgba(255,255,255,.06); --surface-solid:#141a46; --ink:#eef2ff; --muted:#b4bddb; --line:rgba(165,215,255,.2);
-  --accent:var(--sky); --accent-soft:rgba(117,192,251,.14);
-  --amber:#f5c26b; --amber-soft:rgba(245,194,107,.14);
-  --good:#7be0a4; --good-soft:rgba(123,224,164,.14); --warn:#ffa57a; --warn-soft:rgba(255,165,122,.14);
-  --grad:linear-gradient(135deg,var(--violet),var(--blue) 55%,var(--sky));
-  --display:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif; --body:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth;background:var(--navy)}
-body{margin:0;background:linear-gradient(180deg,var(--navy) 0,var(--indigo) 100%);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;min-height:100vh}
-.wrap{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.top{position:sticky;top:0;z-index:5;background:rgba(10,15,44,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:12px 6px}
-.brand .name{display:flex;align-items:center;gap:12px}
-.brand img{height:38px;width:auto}
-.brand h1{font-weight:800;font-size:1.3rem;margin:0;letter-spacing:-.01em}
-.brand h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.who{display:flex;gap:4px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:3px}
-.who button{border:0;background:transparent;color:var(--muted);font:700 .85rem var(--body);padding:6px 14px;border-radius:999px;cursor:pointer}
-.who button[aria-pressed="true"]{background:var(--grad);color:var(--navy)}
-nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-nav.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:700;font-size:.9rem;padding:10px 12px;border-bottom:2px solid transparent}
-nav.tabs a:hover{color:#fff}
-nav.tabs a[aria-current="page"]{color:#fff;border-color:var(--sky)}
-a{color:var(--sky)}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
-main{padding-block:24px 64px}
-section[data-view]{display:grid;gap:22px}
-h2{font-weight:800;font-size:1.7rem;line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.02em}
-h3{font-weight:800;font-size:1.15rem;margin:0}
-p{margin:0;max-width:65ch}
-.lead{color:var(--muted)}
-.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
-.stack{display:grid;gap:12px}
-.pitch{border-left:4px solid var(--sky);background:var(--accent-soft);border-radius:0 14px 14px 0;padding:14px 16px}
-.pitch strong{display:block;font-weight:800;font-size:1.05rem;margin-bottom:2px}
-.targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.target{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.target b{display:block;font-weight:800;font-size:1.9rem;line-height:1.1;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.target span{font-size:.85rem;color:var(--muted)}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.step{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.step input{width:20px;height:20px;margin-top:3px;accent-color:var(--sky)}
-.step label{cursor:pointer;min-width:0}
-.step label b{font-weight:700}
-.step label small{display:block;color:var(--muted);font-size:.9rem}
-.step .mins{font-variant-numeric:tabular-nums;font-size:.8rem;font-weight:700;color:var(--sky);background:var(--accent-soft);border-radius:999px;padding:2px 9px;white-space:nowrap}
-.step.done{opacity:.6}.step.done label b{text-decoration:line-through}
-.step.break{background:var(--amber-soft);border-color:transparent}
-.step.break .mins{background:rgba(255,255,255,.08);color:var(--amber)}
-.progress{height:6px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden}
-.progress i{display:block;height:100%;background:var(--grad);width:0;transition:width .3s}
-@media (prefers-reduced-motion:reduce){.progress i{transition:none}html{scroll-behavior:auto}}
-.script{display:grid;gap:10px}
-.script blockquote{margin:0;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:12px;padding:12px 14px;white-space:pre-wrap}
-.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.btn{font:700 .9rem var(--body);border-radius:999px;padding:9px 18px;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink)}
-.btn:hover{background:rgba(255,255,255,.12)}
-.btn.primary{background:var(--grad);border-color:transparent;color:var(--navy)}
-.btn.primary:hover{filter:brightness(1.08)}
-.btn.small{padding:5px 13px;font-size:.82rem}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-ul.plain{margin:0;padding-left:20px;display:grid;gap:6px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:.82rem;background:var(--accent-soft);color:var(--ice);border-radius:999px;padding:3px 11px;font-weight:600}
-.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;font-size:.92rem}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
-tr:last-child td{border-bottom:0}
-.do td:first-child{color:var(--good)}.do td:last-child{color:var(--warn)}
-form.report{display:grid;gap:16px}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (max-width:540px){.fields{grid-template-columns:1fr}}
-.field{display:grid;gap:6px;min-width:0}
-.field label{font-weight:700;font-size:.9rem}
-.field .hint{font-size:.8rem;color:var(--muted)}
-input[type=number],input[type=date],input[type=text],textarea,select{font:inherit;color:var(--ink);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:9px 12px;width:100%;min-width:0}
-select option{background:var(--surface-solid);color:var(--ink)}
-textarea{min-height:76px;resize:vertical}
-.stepper{display:grid;grid-template-columns:42px 1fr 42px;gap:6px}
-.stepper button{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);border-radius:12px;font-size:1.2rem;cursor:pointer}
-.stepper input{text-align:center;font-variant-numeric:tabular-nums;font-weight:700}
-.feel{display:flex;gap:8px;flex-wrap:wrap}
-.feel label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600}
-.feel input{accent-color:var(--sky)}
-.status{font-size:.9rem;padding:10px 14px;border-radius:12px}
-.status.ok{background:var(--good-soft);color:var(--good)}
-.status.err{background:var(--warn-soft);color:var(--warn)}
-.status.info{background:var(--accent-soft);color:var(--ice)}
-.foot{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:.85rem}
-</style>
 
 
 
-<style id="teamnav-css">
-.teamnav{background:#060a22;border-bottom:1px solid rgba(165,215,255,.2);font-family:Manrope,system-ui,sans-serif}
-.teamnav .in{max-width:1040px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
-.teamnav .lbl{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8f9ac4;margin-right:8px;white-space:nowrap}
-.teamnav a{flex:none;color:#b4bddb;text-decoration:none;font-weight:700;font-size:.9rem;padding:11px 12px;border-bottom:3px solid transparent;white-space:nowrap}
-.teamnav a:hover{color:#fff}
-.teamnav a[aria-current="page"]{color:#fff;border-bottom-color:#75c0fb}
-.teamnav .site{margin-left:auto;font-weight:600;font-size:.85rem}
-.teamnav.sub{background:#0d1336}
-.teamnav.sub a{font-size:.85rem;padding:8px 12px}
-</style>
+<link rel="stylesheet" href="/outreach-hq/team.css?v=2">
 </head>
 <body>
-<!--teamnav--><nav class="teamnav" aria-label="Team pages"><div class="in"><span class="lbl">Team</span><a href="/outreach-hq/team/">Hub</a><a href="/outreach-hq/campaigns/dokkcast/">The Dokkcast</a><a href="/outreach-hq/campaigns/udokk/">Udokk</a><a href="/outreach-hq/social/" aria-current="page">Social Media Management</a><a href="/outreach-hq/asset-guide/">Asset guide</a><a href="https://offcuts-posting-desk.netlify.app">Posting Desk ↗</a><a class="site" href="/">Back to website ↗</a></div></nav><nav class="teamnav sub" aria-label="Social Media Management"><div class="in"><span class="lbl">Social Media Management</span><a href="/outreach-hq/" aria-current="page">Outreach HQ</a><a href="/outreach-hq/scorecard/">Scorecard</a></div></nav><!--/teamnav-->
+<!--teamnav--><nav class="teamnav" aria-label="Team pages"><div class="in"><span class="lbl">Team</span><a href="/outreach-hq/team/">Hub</a><a href="/outreach-hq/campaigns/dokkcast/">The Dokkcast</a><a href="/outreach-hq/campaigns/udokk/">Udokk</a><a href="/outreach-hq/social/" aria-current="page">Social Media Management</a><a href="/outreach-hq/asset-guide/">Asset guide</a><a href="https://offcuts-posting-desk.netlify.app">Posting Desk ↗</a><a class="site" href="/">Back to website ↗</a></div></nav><nav class="teamnav sub" aria-label="Social Media Management"><div class="in"><span class="lbl">Social Media Management</span><a href="/outreach-hq/" aria-current="page">Outreach HQ</a><a href="/outreach-hq/scorecard/">Scorecard</a></div></nav><script>document.querySelectorAll(".teamnav [aria-current=page]").forEach(function(a){a.scrollIntoView({block:"nearest",inline:"center"})})</script><!--/navscript--><!--/teamnav-->
+
+
+
+
 
 
 
@@ -300,7 +191,7 @@ textarea{min-height:76px;resize:vertical}
 </section>
 
 </main>
-<div class="wrap foot">Internal page for the Udokk outreach team. Please don't share the link. <a href="scorecard/">Admin scorecard</a></div>
+<footer class="wrap foot">Internal page for the Udokk outreach team. Please don't share the link. <a href="scorecard/">Admin scorecard</a></footer>
 <script>
 (function(){
   const PEOPLE = {
@@ -351,7 +242,8 @@ textarea{min-height:76px;resize:vertical}
     document.querySelectorAll("nav.tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.tab === tab ? "page" : "false"));
     window.scrollTo(0, 0);
   }
-  document.querySelectorAll("nav.tabs a").forEach(a => a.addEventListener("click", e => { e.preventDefault(); show(a.dataset.tab); }));
+  document.querySelectorAll("nav.tabs a").forEach(a => a.addEventListener("click", e => { e.preventDefault(); show(a.dataset.tab); history.replaceState(null, "", "#" + a.dataset.tab); }));
+  addEventListener("hashchange", () => show(location.hash.slice(1)));
   show((location.hash || "").slice(1));
 
   /* ---------- who ---------- */
@@ -378,7 +270,7 @@ textarea{min-height:76px;resize:vertical}
       li.querySelector("input").addEventListener("change", e => {
         const cur = store.get(key, []).filter(x => x !== i);
         if (e.target.checked) cur.push(i);
-        store.set(key, cur); renderSteps();
+        store.set(key, cur); renderSteps(); const again = document.getElementById("step-" + i); if (again) again.focus();
       });
       ol.appendChild(li);
     });

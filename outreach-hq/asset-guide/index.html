@@ -8,109 +8,8 @@
 <meta name="theme-color" content="#0a0f2c">
 <link rel="icon" href="../../favicon.ico?v=3" sizes="32x32">
 <link rel="icon" href="../../assets/img/favicon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/outreach-hq/team.css?v=2">
 <style>
-@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(../../assets/fonts/manrope-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Manrope;font-weight:500;font-display:swap;src:url(../../assets/fonts/manrope-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(../../assets/fonts/manrope-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:Manrope;font-weight:800;font-display:swap;src:url(../../assets/fonts/manrope-latin-800-normal.woff2) format("woff2")}
-/* Outreach HQ: same look as The Dokkcast (udokk gradient on navy, Manrope). Internal page: not indexed, not linked from the site. */
-:root{
-  --navy:#0a0f2c; --indigo:#251a63; --violet:#716be8; --blue:#5a99f5; --sky:#75c0fb; --ice:#a5d7ff;
-  --bg:#0a0f2c; --surface:rgba(255,255,255,.06); --surface-solid:#141a46; --ink:#eef2ff; --muted:#b4bddb; --line:rgba(165,215,255,.2);
-  --accent:var(--sky); --accent-soft:rgba(117,192,251,.14);
-  --amber:#f5c26b; --amber-soft:rgba(245,194,107,.14);
-  --good:#7be0a4; --good-soft:rgba(123,224,164,.14); --warn:#ffa57a; --warn-soft:rgba(255,165,122,.14);
-  --grad:linear-gradient(135deg,var(--violet),var(--blue) 55%,var(--sky));
-  --display:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif; --body:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth;background:var(--navy)}
-body{margin:0;background:linear-gradient(180deg,var(--navy) 0,var(--indigo) 100%);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;min-height:100vh}
-.wrap{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.top{position:sticky;top:0;z-index:5;background:rgba(10,15,44,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:12px 6px}
-.brand .name{display:flex;align-items:center;gap:12px}
-.brand img{height:38px;width:auto}
-.brand h1{font-weight:800;font-size:1.3rem;margin:0;letter-spacing:-.01em}
-.brand h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.who{display:flex;gap:4px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:3px}
-.who button{border:0;background:transparent;color:var(--muted);font:700 .85rem var(--body);padding:6px 14px;border-radius:999px;cursor:pointer}
-.who button[aria-pressed="true"]{background:var(--grad);color:var(--navy)}
-nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-nav.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:700;font-size:.9rem;padding:10px 12px;border-bottom:2px solid transparent}
-nav.tabs a:hover{color:#fff}
-nav.tabs a[aria-current="page"]{color:#fff;border-color:var(--sky)}
-a{color:var(--sky)}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
-main{padding-block:24px 64px}
-section[data-view]{display:grid;gap:22px}
-h2{font-weight:800;font-size:1.7rem;line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.02em}
-h3{font-weight:800;font-size:1.15rem;margin:0}
-p{margin:0;max-width:65ch}
-.lead{color:var(--muted)}
-.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
-.stack{display:grid;gap:12px}
-.pitch{border-left:4px solid var(--sky);background:var(--accent-soft);border-radius:0 14px 14px 0;padding:14px 16px}
-.pitch strong{display:block;font-weight:800;font-size:1.05rem;margin-bottom:2px}
-.targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.target{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.target b{display:block;font-weight:800;font-size:1.9rem;line-height:1.1;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.target span{font-size:.85rem;color:var(--muted)}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.step{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.step input{width:20px;height:20px;margin-top:3px;accent-color:var(--sky)}
-.step label{cursor:pointer;min-width:0}
-.step label b{font-weight:700}
-.step label small{display:block;color:var(--muted);font-size:.9rem}
-.step .mins{font-variant-numeric:tabular-nums;font-size:.8rem;font-weight:700;color:var(--sky);background:var(--accent-soft);border-radius:999px;padding:2px 9px;white-space:nowrap}
-.step.done{opacity:.6}.step.done label b{text-decoration:line-through}
-.step.break{background:var(--amber-soft);border-color:transparent}
-.step.break .mins{background:rgba(255,255,255,.08);color:var(--amber)}
-.progress{height:6px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden}
-.progress i{display:block;height:100%;background:var(--grad);width:0;transition:width .3s}
-@media (prefers-reduced-motion:reduce){.progress i{transition:none}html{scroll-behavior:auto}}
-.script{display:grid;gap:10px}
-.script blockquote{margin:0;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:12px;padding:12px 14px;white-space:pre-wrap}
-.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.btn{font:700 .9rem var(--body);border-radius:999px;padding:9px 18px;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink)}
-.btn:hover{background:rgba(255,255,255,.12)}
-.btn.primary{background:var(--grad);border-color:transparent;color:var(--navy)}
-.btn.primary:hover{filter:brightness(1.08)}
-.btn.small{padding:5px 13px;font-size:.82rem}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-ul.plain{margin:0;padding-left:20px;display:grid;gap:6px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:.82rem;background:var(--accent-soft);color:var(--ice);border-radius:999px;padding:3px 11px;font-weight:600}
-.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;font-size:.92rem}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
-tr:last-child td{border-bottom:0}
-.do td:first-child{color:var(--good)}.do td:last-child{color:var(--warn)}
-form.report{display:grid;gap:16px}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (max-width:540px){.fields{grid-template-columns:1fr}}
-.field{display:grid;gap:6px;min-width:0}
-.field label{font-weight:700;font-size:.9rem}
-.field .hint{font-size:.8rem;color:var(--muted)}
-input[type=number],input[type=date],input[type=text],textarea,select{font:inherit;color:var(--ink);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:9px 12px;width:100%;min-width:0}
-select option{background:var(--surface-solid);color:var(--ink)}
-textarea{min-height:76px;resize:vertical}
-.stepper{display:grid;grid-template-columns:42px 1fr 42px;gap:6px}
-.stepper button{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);border-radius:12px;font-size:1.2rem;cursor:pointer}
-.stepper input{text-align:center;font-variant-numeric:tabular-nums;font-weight:700}
-.feel{display:flex;gap:8px;flex-wrap:wrap}
-.feel label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600}
-.feel input{accent-color:var(--sky)}
-.status{font-size:.9rem;padding:10px 14px;border-radius:12px}
-.status.ok{background:var(--good-soft);color:var(--good)}
-.status.err{background:var(--warn-soft);color:var(--warn)}
-.status.info{background:var(--accent-soft);color:var(--ice)}
-.foot{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:.85rem}
-
 .wrap{max-width:980px}
 .asset{display:grid;gap:14px;scroll-margin-top:110px}
 #week{scroll-margin-top:110px}
@@ -147,22 +46,9 @@ figcaption{font-size:.8rem;color:var(--muted)}
 .linkcard small{display:block;color:var(--sky);margin-top:4px}
 @media (max-width:540px){.linkcard{grid-template-columns:1fr}}
 </style>
-
-<style id="teamnav-css">
-.teamnav{background:#060a22;border-bottom:1px solid rgba(165,215,255,.2);font-family:Manrope,system-ui,sans-serif}
-.teamnav .in{max-width:1040px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
-.teamnav .lbl{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8f9ac4;margin-right:8px;white-space:nowrap}
-.teamnav a{flex:none;color:#b4bddb;text-decoration:none;font-weight:700;font-size:.9rem;padding:11px 12px;border-bottom:3px solid transparent;white-space:nowrap}
-.teamnav a:hover{color:#fff}
-.teamnav a[aria-current="page"]{color:#fff;border-bottom-color:#75c0fb}
-.teamnav .site{margin-left:auto;font-weight:600;font-size:.85rem}
-.teamnav.sub{background:#0d1336}
-.teamnav.sub a{font-size:.85rem;padding:8px 12px}
-</style>
 </head>
 <body>
-<!--teamnav--><nav class="teamnav" aria-label="Team pages"><div class="in"><span class="lbl">Team</span><a href="/outreach-hq/team/">Hub</a><a href="/outreach-hq/campaigns/dokkcast/">The Dokkcast</a><a href="/outreach-hq/campaigns/udokk/">Udokk</a><a href="/outreach-hq/social/">Social Media Management</a><a href="/outreach-hq/asset-guide/" aria-current="page">Asset guide</a><a href="https://offcuts-posting-desk.netlify.app">Posting Desk ↗</a><a class="site" href="/">Back to website ↗</a></div></nav><!--/teamnav-->
-
+<!--teamnav--><nav class="teamnav" aria-label="Team pages"><div class="in"><span class="lbl">Team</span><a href="/outreach-hq/team/">Hub</a><a href="/outreach-hq/campaigns/dokkcast/">The Dokkcast</a><a href="/outreach-hq/campaigns/udokk/">Udokk</a><a href="/outreach-hq/social/">Social Media Management</a><a href="/outreach-hq/asset-guide/" aria-current="page">Asset guide</a><a href="https://offcuts-posting-desk.netlify.app">Posting Desk ↗</a><a class="site" href="/">Back to website ↗</a></div></nav><script>document.querySelectorAll(".teamnav [aria-current=page]").forEach(function(a){a.scrollIntoView({block:"nearest",inline:"center"})})</script><!--/navscript--><!--/teamnav-->
 <header class="top">
   <div class="wrap">
     <div class="brand">
@@ -226,7 +112,7 @@ figcaption{font-size:.8rem;color:var(--muted)}
     <div><dt>Where it goes</dt><dd>Dokkcast LinkedIn page (Tuesday). Guest draft is sent to the guest on Monday to post themselves. Instagram. Udokk platform (Tuesday). Clips go out Tuesday, Thursday and Saturday.</dd></div>
     <div><dt>Where the files live</dt><dd>Project files: <code>social/</code></dd></div>
   </dl>
-  <div class="example"><h3>Real example</h3><div class="ex"><span class="exlabel">Dokkcast LinkedIn post: insight first, call to action last</span><blockquote>Early prostate cancer usually causes no symptoms at all.
+  <div class="example"><h3>Real example</h3><div class="ex"><span class="exlabel">Dokkcast LinkedIn post: insight first, call to action last</span><blockquote tabindex="0" aria-label="Dokkcast LinkedIn post: insight first, call to action last">Early prostate cancer usually causes no symptoms at all.
 
 That&#x27;s the uncomfortable starting point of this week&#x27;s Dokkcast. If you can&#x27;t feel it, how would you know?
 
@@ -243,7 +129,7 @@ Part 1 is out now. Part 2, on treatment and brachytherapy, lands next week.
 🎧 Listen to the full episode: [link]
 📲 Find more verified health voices on the Udokk app, available now on Apple and Google. udokk.com
 
-#TheDokkcast #Udokk #ProstateCancer #Urology #MensHealth #VerifiedHealth</blockquote></div><div class="ex"><span class="exlabel">Guest LinkedIn post: written in the guest&#x27;s voice, for them to post</span><blockquote>I recently joined Dr Nara Daubeney on The Dokkcast to talk about something I&#x27;ve spent most of my career on: finding prostate cancer early, and finding the right cancers.
+#TheDokkcast #Udokk #ProstateCancer #Urology #MensHealth #VerifiedHealth</blockquote></div><div class="ex"><span class="exlabel">Guest LinkedIn post: written in the guest&#x27;s voice, for them to post</span><blockquote tabindex="0" aria-label="Guest LinkedIn post: written in the guest&#x27;s voice, for them to post">I recently joined Dr Nara Daubeney on The Dokkcast to talk about something I&#x27;ve spent most of my career on: finding prostate cancer early, and finding the right cancers.
 
 Early prostate cancer rarely causes symptoms, so the PSA test still matters. But how we act on a raised PSA has changed enormously. MRI now lets us see whether a biopsy is needed at all, and when it is, we can take it through the skin rather than through the rectum, usually under local anaesthetic.
 
@@ -255,9 +141,9 @@ Listen here: [link]
 
 The Dokkcast is the podcast from Udokk, a platform where only verified health professionals can post. udokk.com
 
-#TheDokkcast #Udokk #ProstateCancer #Urology</blockquote></div><div class="ex"><span class="exlabel">Clip pick with timings and caption</span><blockquote>Edit 11:57–13:35 (raw ~10:30–12:27). Overdiagnosis, men treated &quot;for a disease that was never gonna do them any harm&quot;, then MRI and the 18,000-man pilot. Strongest hook and the most surprising fact.
+#TheDokkcast #Udokk #ProstateCancer #Urology</blockquote></div><div class="ex"><span class="exlabel">Clip pick with timings and caption</span><blockquote tabindex="0" aria-label="Clip pick with timings and caption">Edit 11:57–13:35 (raw ~10:30–12:27). Overdiagnosis, men treated &quot;for a disease that was never gonna do them any harm&quot;, then MRI and the 18,000-man pilot. Strongest hook and the most surprising fact.
 
-Caption: For years, PSA testing found prostate cancers that would never have caused harm, and men lived with the side effects of treating them. Professor Steve Langley, consultant urologist at the Royal Surrey County Hospital, explains how MRI changed that. Full episode of The Dokkcast linked in comments. Find more verified health voices on the Udokk app. udokk.com #TheDokkcast #Udokk #ProstateCancer</blockquote></div><div class="ex"><span class="exlabel">Udokk platform post</span><blockquote>A raised PSA isn&#x27;t a diagnosis. In Episode 16 of The Dokkcast, consultant urologist Professor Steve Langley explains why a larger prostate can mean a higher PSA that&#x27;s still normal, and how MRI now helps more than half of men in his screening pilot avoid a biopsy. Part 1 of 2, out now: [link]</blockquote></div><p class="note">Example: Episode 16, Prostate Cancer, Explained (Part 1) with Professor Steve Langley. [link] marks where the episode link goes.</p></div>
+Caption: For years, PSA testing found prostate cancers that would never have caused harm, and men lived with the side effects of treating them. Professor Steve Langley, consultant urologist at the Royal Surrey County Hospital, explains how MRI changed that. Full episode of The Dokkcast linked in comments. Find more verified health voices on the Udokk app. udokk.com #TheDokkcast #Udokk #ProstateCancer</blockquote></div><div class="ex"><span class="exlabel">Udokk platform post</span><blockquote tabindex="0" aria-label="Udokk platform post">A raised PSA isn&#x27;t a diagnosis. In Episode 16 of The Dokkcast, consultant urologist Professor Steve Langley explains why a larger prostate can mean a higher PSA that&#x27;s still normal, and how MRI now helps more than half of men in his screening pilot avoid a biopsy. Part 1 of 2, out now: [link]</blockquote></div><p class="note">Example: Episode 16, Prostate Cancer, Explained (Part 1) with Professor Steve Langley. [link] marks where the episode link goes.</p></div>
 </section>
 <section class="asset panel" id="clips">
   <div class="row"><span class="eyebrow">Asset 4</span><span class="chip warnchip">Draft: not posted yet</span></div>
@@ -268,7 +154,7 @@ Caption: For years, PSA testing found prostate cancers that would never have cau
     <div><dt>Where it goes</dt><dd>LinkedIn, Instagram Reels, Facebook, Threads, TikTok and YouTube Shorts (usually scheduled through Buffer).</dd></div>
     <div><dt>Where the files live</dt><dd>Project files: <code>social/</code> (captions) and <code>blog/media/</code> (video)</dd></div>
   </dl>
-  <div class="example"><h3>Real example</h3><div class="media one"><figure class="sqvid"><video controls preload="none" playsinline poster="../../assets/video/john-deanfield-highlight.jpg"><source src="../../assets/video/john-deanfield-highlight.mp4" type="video/mp4"></video><figcaption>Professor John Deanfield CBE on hyper-palatable foods (Episode 18)</figcaption></figure></div><div class="ex"><span class="exlabel">LinkedIn</span><blockquote>Can&#x27;t stop at one biscuit? It isn&#x27;t a willpower problem.
+  <div class="example"><h3>Real example</h3><div class="media one"><figure class="sqvid"><video controls preload="none" playsinline poster="../../assets/video/john-deanfield-highlight.jpg"><source src="../../assets/video/john-deanfield-highlight.mp4" type="video/mp4"></video><figcaption>Professor John Deanfield CBE on hyper-palatable foods (Episode 18)</figcaption></figure></div><div class="ex"><span class="exlabel">LinkedIn</span><blockquote tabindex="0" aria-label="LinkedIn">Can&#x27;t stop at one biscuit? It isn&#x27;t a willpower problem.
 
 &quot;Most people eat a certain amount and then they feel full. But if you eat food in a certain composition, it bypasses that and makes you want to continue to eat.&quot;
 
@@ -283,7 +169,7 @@ Knowing that changes the question from &quot;why can&#x27;t I stop?&quot; to &qu
 
 Find more verified health voices on the Udokk app, available now on Apple and Google. udokk.com
 
-#Nutrition #Obesity #UltraProcessedFood #Cardiology #PublicHealth</blockquote></div><div class="ex"><span class="exlabel">Instagram Reel</span><blockquote>Can&#x27;t stop at one crisp? It&#x27;s not willpower. 🍪
+#Nutrition #Obesity #UltraProcessedFood #Cardiology #PublicHealth</blockquote></div><div class="ex"><span class="exlabel">Instagram Reel</span><blockquote tabindex="0" aria-label="Instagram Reel">Can&#x27;t stop at one crisp? It&#x27;s not willpower. 🍪
 
 Professor John Deanfield CBE, Professor of Cardiology at UCL, explains how salt, sugar, fat and texture are combined to get around your body&#x27;s natural &quot;I&#x27;m full&quot; signal.
 
@@ -291,11 +177,11 @@ Full conversation: Episode 18 of The Dokkcast, &quot;Can Weight-Loss Drugs Prote
 
 Find more verified health voices on the Udokk app, free on Apple and Google. udokk.com
 
-#nutrition #ultraprocessedfood #healthyeating #obesity #cardiology #podcast #dokkcast #udokk</blockquote></div><div class="ex"><span class="exlabel">TikTok</span><blockquote>It&#x27;s not willpower. Some foods are designed to be hard to stop eating. 🍟 Professor John Deanfield CBE, cardiologist at UCL, explains on The Dokkcast Ep 18. Verified health info: Udokk app, link in bio.
+#nutrition #ultraprocessedfood #healthyeating #obesity #cardiology #podcast #dokkcast #udokk</blockquote></div><div class="ex"><span class="exlabel">TikTok</span><blockquote tabindex="0" aria-label="TikTok">It&#x27;s not willpower. Some foods are designed to be hard to stop eating. 🍟 Professor John Deanfield CBE, cardiologist at UCL, explains on The Dokkcast Ep 18. Verified health info: Udokk app, link in bio.
 
 #nutrition #ultraprocessedfood #healthtok #doctorsoftiktok #weightloss #dokkcast
 
-Settings: public, duet and stitch on, direct post.</blockquote></div><div class="ex"><span class="exlabel">YouTube Short</span><blockquote>Title: Why you can&#x27;t stop eating certain foods #shorts
+Settings: public, duet and stitch on, direct post.</blockquote></div><div class="ex"><span class="exlabel">YouTube Short</span><blockquote tabindex="0" aria-label="YouTube Short">Title: Why you can&#x27;t stop eating certain foods #shorts
 
 Description:
 Professor John Deanfield CBE, Professor of Cardiology at UCL, explains to Dr Nara Daubeney how hyper-palatable foods bypass your body&#x27;s fullness signals.
@@ -341,7 +227,7 @@ Settings: public, added to the Dokkcast playlist.</blockquote></div><p class="no
     <div><dt>Where it goes</dt><dd>Instagram feed (4-slide carousel) plus a matching Story. Approved champions also get a card on the Udokk page of thedokkcast.com.</dd></div>
     <div><dt>Where the files live</dt><dd>Project files: <code>udokk-champions/champions/&lt;name&gt;/</code> (slides and caption)</dd></div>
   </dl>
-  <div class="example"><h3>Real example</h3><div class="media carousel"><figure><img src="media/champion-01-cover.webp" width="720" height="900" alt="Creator Champion slide 1" loading="lazy"><figcaption>Slide 1</figcaption></figure><figure><img src="media/champion-02-expertise.webp" width="720" height="900" alt="Creator Champion slide 2" loading="lazy"><figcaption>Slide 2</figcaption></figure><figure><img src="media/champion-03-educator.webp" width="720" height="900" alt="Creator Champion slide 3" loading="lazy"><figcaption>Slide 3</figcaption></figure><figure><img src="media/champion-04-join.webp" width="720" height="900" alt="Creator Champion slide 4" loading="lazy"><figcaption>Slide 4</figcaption></figure><figure class="story"><img src="media/champion-05-story.webp" width="540" height="960" alt="Creator Champion Instagram Story" loading="lazy"><figcaption>Story (9:16)</figcaption></figure></div><div class="ex"><span class="exlabel">Instagram caption</span><blockquote>Udokk Creator Champion: Joe Manjaly 👂
+  <div class="example"><h3>Real example</h3><div class="media carousel"><figure><img src="media/champion-01-cover.webp" width="720" height="900" alt="Creator Champion slide 1" loading="lazy"><figcaption>Slide 1</figcaption></figure><figure><img src="media/champion-02-expertise.webp" width="720" height="900" alt="Creator Champion slide 2" loading="lazy"><figcaption>Slide 2</figcaption></figure><figure><img src="media/champion-03-educator.webp" width="720" height="900" alt="Creator Champion slide 3" loading="lazy"><figcaption>Slide 3</figcaption></figure><figure><img src="media/champion-04-join.webp" width="720" height="900" alt="Creator Champion slide 4" loading="lazy"><figcaption>Slide 4</figcaption></figure><figure class="story"><img src="media/champion-05-story.webp" width="540" height="960" alt="Creator Champion Instagram Story" loading="lazy"><figcaption>Story (9:16)</figcaption></figure></div><div class="ex"><span class="exlabel">Instagram caption</span><blockquote tabindex="0" aria-label="Instagram caption">Udokk Creator Champion: Joe Manjaly 👂
 
 Joe is a Consultant Otologist, Auditory Implant &amp; ENT Surgeon, and Clinical Lead for Adult ENT at the Royal National ENT Hospital &amp; University College London Hospitals.
 
@@ -363,7 +249,7 @@ From the team behind The Dokkcast 🎙️
     <div><dt>Where it goes</dt><dd>LinkedIn direct messages, sent from your own account.</dd></div>
     <div><dt>Where the files live</dt><dd>Project files: <code>marketing/outreach/</code></dd></div>
   </dl>
-  <div class="example"><h3>Real example</h3><div class="ex"><span class="exlabel">Guest invite</span><blockquote>Hi [Name],
+  <div class="example"><h3>Real example</h3><div class="ex"><span class="exlabel">Guest invite</span><blockquote tabindex="0" aria-label="Guest invite">Hi [Name],
 
 I really enjoyed your post on [something from their recent post]. It&#x27;s exactly the kind of clear thinking patients rarely get to hear.
 
@@ -374,7 +260,7 @@ Would you be open to a relaxed 45-minute conversation on a topic of your choice?
 Here&#x27;s Steve&#x27;s episode if you&#x27;d like a feel for it: [link]
 
 Best,
-Damien</blockquote></div><div class="ex"><span class="exlabel">Founder Creator invite</span><blockquote>Hi [Name],
+Damien</blockquote></div><div class="ex"><span class="exlabel">Founder Creator invite</span><blockquote tabindex="0" aria-label="Founder Creator invite">Hi [Name],
 
 I liked your post on [something from their recent post]. GPs explaining things plainly is rarer online than it should be.
 
