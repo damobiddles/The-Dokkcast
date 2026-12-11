@@ -341,3 +341,19 @@ body.theme-udokk{
 .dk-panel p{color:#b4bddb;max-width:40rem}.dk-panel a:not(.btn){color:#75c0fb}
 .dk-panel .btn.ghost{background:transparent;color:#eef2ff;border-color:rgba(165,215,255,.3)}
 @media(max-width:560px){.champion-grid{grid-template-columns:1fr}.champion{flex-direction:column}.dk-go{display:none}}
+
+/* Home page Udokk band: a light Udokk panel inside the navy Dokkcast page */
+.udokk-band{--text:#0a0f2c;--muted:#4a5378;--line:rgba(37,26,99,.14);--card:#fff;--grad-ink:linear-gradient(135deg,#5a54e0,#2f63c9);
+  position:relative;overflow:hidden;display:grid;grid-template-columns:1.4fr .6fr;gap:32px;align-items:center;color:var(--text);
+  border-radius:calc(var(--radius) + 6px);padding:clamp(28px,5vw,56px);
+  background:radial-gradient(700px 500px at 100% 0,rgba(165,215,255,.7),transparent 60%),radial-gradient(600px 400px at 0 100%,rgba(113,107,232,.16),transparent 60%),#f4f7ff;
+  box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.udokk-band h2{color:var(--text)}
+.udokk-band p{color:var(--muted);font-size:1.1rem;max-width:40rem}
+.udokk-band .perk-pills{margin-top:.4rem}
+.udokk-band .btn.ghost{background:#fff;color:#0a0f2c;border-color:rgba(37,26,99,.2)}
+.udokk-band .btn.ghost:hover{color:#0a0f2c;border-color:#5a54e0}
+.udokk-band :focus-visible{outline-color:#4f55d6}
+.udokk-band-art{display:flex;justify-content:center}
+.udokk-band-art img{width:min(240px,100%);height:auto;filter:drop-shadow(0 20px 40px rgba(113,107,232,.35))}
+@media(max-width:860px){.udokk-band{grid-template-columns:1fr}.udokk-band-art{display:none}}
