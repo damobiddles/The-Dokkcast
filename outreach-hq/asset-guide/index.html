@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset guide | The Dokkcast and Udokk</title>
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="theme-color" content="#0a0f2c">
+<link rel="icon" href="../../favicon.ico?v=3" sizes="32x32">
+<link rel="icon" href="../../assets/img/favicon.svg?v=3" type="image/svg+xml">
+<style>
+@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(../../assets/fonts/manrope-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:500;font-display:swap;src:url(../../assets/fonts/manrope-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(../../assets/fonts/manrope-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:800;font-display:swap;src:url(../../assets/fonts/manrope-latin-800-normal.woff2) format("woff2")}
+/* Outreach HQ: same look as The Dokkcast (udokk gradient on navy, Manrope). Internal page: not indexed, not linked from the site. */
+:root{
+  --navy:#0a0f2c; --indigo:#251a63; --violet:#716be8; --blue:#5a99f5; --sky:#75c0fb; --ice:#a5d7ff;
+  --bg:#0a0f2c; --surface:rgba(255,255,255,.06); --surface-solid:#141a46; --ink:#eef2ff; --muted:#b4bddb; --line:rgba(165,215,255,.2);
+  --accent:var(--sky); --accent-soft:rgba(117,192,251,.14);
+  --amber:#f5c26b; --amber-soft:rgba(245,194,107,.14);
+  --good:#7be0a4; --good-soft:rgba(123,224,164,.14); --warn:#ffa57a; --warn-soft:rgba(255,165,122,.14);
+  --grad:linear-gradient(135deg,var(--violet),var(--blue) 55%,var(--sky));
+  --display:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif; --body:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;background:var(--navy)}
+body{margin:0;background:linear-gradient(180deg,var(--navy) 0,var(--indigo) 100%);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;min-height:100vh}
+.wrap{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:0;z-index:5;background:rgba(10,15,44,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:12px 6px}
+.brand .name{display:flex;align-items:center;gap:12px}
+.brand img{height:38px;width:auto}
+.brand h1{font-weight:800;font-size:1.3rem;margin:0;letter-spacing:-.01em}
+.brand h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.who{display:flex;gap:4px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:3px}
+.who button{border:0;background:transparent;color:var(--muted);font:700 .85rem var(--body);padding:6px 14px;border-radius:999px;cursor:pointer}
+.who button[aria-pressed="true"]{background:var(--grad);color:var(--navy)}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:700;font-size:.9rem;padding:10px 12px;border-bottom:2px solid transparent}
+nav.tabs a:hover{color:#fff}
+nav.tabs a[aria-current="page"]{color:#fff;border-color:var(--sky)}
+a{color:var(--sky)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+main{padding-block:24px 64px}
+section[data-view]{display:grid;gap:22px}
+h2{font-weight:800;font-size:1.7rem;line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h3{font-weight:800;font-size:1.15rem;margin:0}
+p{margin:0;max-width:65ch}
+.lead{color:var(--muted)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stack{display:grid;gap:12px}
+.pitch{border-left:4px solid var(--sky);background:var(--accent-soft);border-radius:0 14px 14px 0;padding:14px 16px}
+.pitch strong{display:block;font-weight:800;font-size:1.05rem;margin-bottom:2px}
+.targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.target{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.target b{display:block;font-weight:800;font-size:1.9rem;line-height:1.1;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.target span{font-size:.85rem;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.step{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.step input{width:20px;height:20px;margin-top:3px;accent-color:var(--sky)}
+.step label{cursor:pointer;min-width:0}
+.step label b{font-weight:700}
+.step label small{display:block;color:var(--muted);font-size:.9rem}
+.step .mins{font-variant-numeric:tabular-nums;font-size:.8rem;font-weight:700;color:var(--sky);background:var(--accent-soft);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.step.done{opacity:.6}.step.done label b{text-decoration:line-through}
+.step.break{background:var(--amber-soft);border-color:transparent}
+.step.break .mins{background:rgba(255,255,255,.08);color:var(--amber)}
+.progress{height:6px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--grad);width:0;transition:width .3s}
+@media (prefers-reduced-motion:reduce){.progress i{transition:none}html{scroll-behavior:auto}}
+.script{display:grid;gap:10px}
+.script blockquote{margin:0;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:12px;padding:12px 14px;white-space:pre-wrap}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btn{font:700 .9rem var(--body);border-radius:999px;padding:9px 18px;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink)}
+.btn:hover{background:rgba(255,255,255,.12)}
+.btn.primary{background:var(--grad);border-color:transparent;color:var(--navy)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.small{padding:5px 13px;font-size:.82rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+ul.plain{margin:0;padding-left:20px;display:grid;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.82rem;background:var(--accent-soft);color:var(--ice);border-radius:999px;padding:3px 11px;font-weight:600}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+tr:last-child td{border-bottom:0}
+.do td:first-child{color:var(--good)}.do td:last-child{color:var(--warn)}
+form.report{display:grid;gap:16px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:540px){.fields{grid-template-columns:1fr}}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font-weight:700;font-size:.9rem}
+.field .hint{font-size:.8rem;color:var(--muted)}
+input[type=number],input[type=date],input[type=text],textarea,select{font:inherit;color:var(--ink);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:9px 12px;width:100%;min-width:0}
+select option{background:var(--surface-solid);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.stepper{display:grid;grid-template-columns:42px 1fr 42px;gap:6px}
+.stepper button{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);border-radius:12px;font-size:1.2rem;cursor:pointer}
+.stepper input{text-align:center;font-variant-numeric:tabular-nums;font-weight:700}
+.feel{display:flex;gap:8px;flex-wrap:wrap}
+.feel label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600}
+.feel input{accent-color:var(--sky)}
+.status{font-size:.9rem;padding:10px 14px;border-radius:12px}
+.status.ok{background:var(--good-soft);color:var(--good)}
+.status.err{background:var(--warn-soft);color:var(--warn)}
+.status.info{background:var(--accent-soft);color:var(--ice)}
+.foot{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:.85rem}
+
+.wrap{max-width:980px}
+.asset{display:grid;gap:14px;scroll-margin-top:110px}
+#week{scroll-margin-top:110px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+@media (max-width:640px){.facts{grid-template-columns:1fr}}
+.facts div{background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.facts dt{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sky);font-weight:700}
+.facts dd{margin:2px 0 0;font-size:.95rem}
+code{font-size:.85em;background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px}
+.example{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.media{display:grid;gap:12px}
+.media.two{grid-template-columns:2fr 1fr;align-items:start}
+.media.two:has(video){grid-template-columns:1fr 1fr}
+@media (max-width:640px){.media.two,.media.two:has(video){grid-template-columns:1fr}}
+.media.carousel{grid-template-columns:repeat(5,minmax(0,1fr));align-items:start}
+@media (max-width:760px){.media.carousel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+figure{margin:0;display:grid;gap:6px}
+figure img,figure video{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;background:#000}
+figure.sqvid{max-width:420px}
+figcaption{font-size:.8rem;color:var(--muted)}
+.ex{display:grid;gap:4px}
+.exlabel{font-size:.78rem;font-weight:700;color:var(--ice)}
+.ex blockquote{margin:0;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:12px;padding:12px 14px;white-space:pre-wrap;font-size:.92rem;max-height:340px;overflow:auto}
+.note{font-size:.88rem;color:var(--muted)}
+.warnchip{background:var(--amber-soft);color:var(--amber)}
+.linkcard{display:grid;grid-template-columns:220px 1fr;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:14px;padding:10px}
+.linkcard:hover{border-color:var(--sky)}
+.linkcard img{width:100%;height:auto;border-radius:10px;display:block}
+.linkcard small{display:block;color:var(--sky);margin-top:4px}
+@media (max-width:540px){.linkcard{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="name"><img src="../../assets/img/udokk-logo.svg" alt="" width="34" height="38"><h1>Asset <span>guide</span></h1></div>
+    </div>
+    <nav class="tabs" aria-label="Sections"><a href="#week">The week</a><a href="#thumbnails">Thumbnails</a><a href="#intro-outro">Intro/outro</a><a href="#launch-pack">Launch pack</a><a href="#clips">Clips</a><a href="#seo-blog">SEO blog</a><a href="#udokk-blog">Udokk blog</a><a href="#champions">Champions</a><a href="#outreach">Outreach</a><a href="#newsletter">Newsletter</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="stack" style="margin-bottom:22px">
+  <span class="eyebrow">The Dokkcast and Udokk</span>
+  <h2>Everything we make each week, with a real example of each</h2>
+  <p class="lead">The Dokkcast is the podcast from Udokk, hosted by Dr Nara Daubeney. Udokk is a health platform where only verified health professionals can post. Every asset below has the same end goal: get listeners onto the Udokk app or udokk.com, and get health professionals to guest on the show or join Udokk.</p>
+  <p class="lead">Claude drafts most of the copy on a schedule. Nothing is posted or sent until a person has checked it. Some examples below are drafts and are marked as such, so please don't post them from this page.</p>
+</section>
+<section class="panel stack" id="week">
+  <span class="eyebrow">How it fits together</span>
+  <h2>The weekly routine</h2>
+  <p>Episodes come out every Tuesday. LinkedIn is the main channel. About two hours a day.</p>
+  <div class="tablewrap"><table><thead><tr><th>Day</th><th>What happens</th></tr></thead><tbody><tr><td><b>Monday</b></td><td>Review the launch pack, check the episode is scheduled, cut 3 clips, send the guest their sharing pack, load Buffer</td></tr><tr><td><b>Tuesday</b></td><td>Episode goes live. Dokkcast LinkedIn post, clip 1, Udokk post, reply to comments, note 5 people for outreach</td></tr><tr><td><b>Wednesday</b></td><td>Day off. Anything already in Buffer still goes out</td></tr><tr><td><b>Thursday</b></td><td>Publish the SEO blog post, post clip 2, comment on clinicians&#x27; LinkedIn posts, share the blog</td></tr><tr><td><b>Friday</b></td><td>Send 5 outreach messages, write a &quot;why verified health information matters&quot; post, log the week&#x27;s numbers</td></tr><tr><td><b>Saturday</b></td><td>Review the newsletter, post clip 3, light engagement</td></tr><tr><td><b>Sunday</b></td><td>Send the newsletter, confirm next week&#x27;s episode, guest bookings, scan health news for timely posts</td></tr></tbody></table></div>
+</section>
+<div class="stack" style="gap:22px;margin-top:22px">
+
+<section class="asset panel" id="thumbnails">
+  <div class="row"><span class="eyebrow">Asset 1</span></div>
+  <h2>Episode thumbnails</h2>
+  <dl class="facts">
+    <div><dt>What it's for</dt><dd>The cover image for each episode. It is what people see before they click, so it has to be instantly recognisable as The Dokkcast. Only three things ever change: the guest photo, the episode number and the guest's name.</dd></div>
+    <div><dt>When it's made</dt><dd>Once per episode, before release (by Monday). As soon as Damien has the guest's photo, name and episode number, Claude renders both sizes.</dd></div>
+    <div><dt>Where it goes</dt><dd>The 16:9 version is the YouTube thumbnail and the episode image in the Udokk app. The square version is a spare for anywhere that needs a square tile (Instagram, Spotify-style grids).</dd></div>
+    <div><dt>Where the files live</dt><dd>Project files: <code>thumbnails/episodes/&lt;episode&gt;/</code></dd></div>
+  </dl>
+  <div class="example"><h3>Real example</h3><div class="media two"><figure><img src="media/thumbnail-16x9.webp" width="1280" height="720" alt="16:9 Dokkcast thumbnail for Episode 7 with Marcela Fiuza" loading="lazy"><figcaption>16:9 (1280×720): YouTube and the Udokk app</figcaption></figure>
+<figure class="sq"><img src="media/thumbnail-square.webp" width="800" height="800" alt="Square Dokkcast thumbnail for Episode 7 with Marcela Fiuza" loading="lazy"><figcaption>Square (1080×1080): spare</figcaption></figure></div><p class="note">Example: Episode 7, Marcela Fiuza.</p></div>
+</section>
+<section class="asset panel" id="intro-outro">
+  <div class="row"><span class="eyebrow">Asset 2</span></div>
+  <h2>Video intro and outro</h2>
+  <dl class="facts">
+    <div><dt>What it's for</dt><dd>The branded opening and closing screens for the full video episode. The intro (6 seconds) tells viewers what they're watching. The outro (12 seconds) introduces Dr Nara Daubeney and points people to the Udokk app and the podcast platforms.</dd></div>
+    <div><dt>When it's made</dt><dd>Made once and reused on every episode. They are added to the start and end of the full video in the edit.</dd></div>
+    <div><dt>Where it goes</dt><dd>The full episode on YouTube (and any other full-length video upload).</dd></div>
+    <div><dt>Where the files live</dt><dd>Project files: <code>video/</code> (MP4s plus still PNGs)</dd></div>
+  </dl>
+  <div class="example"><h3>Real example</h3><div class="media two"><figure><video controls preload="none" playsinline poster="media/intro.webp" width="1280" height="720"><source src="media/intro.mp4" type="video/mp4"></video><figcaption>Intro, 6 seconds</figcaption></figure>
+<figure><video controls preload="none" playsinline poster="media/outro.webp" width="1280" height="720"><source src="media/outro.mp4" type="video/mp4"></video><figcaption>Outro, 12 seconds</figcaption></figure></div><p class="note">The videos are silent: music or the episode audio goes underneath in the edit.</p></div>
+</section>
+<section class="asset panel" id="launch-pack">
+  <div class="row"><span class="eyebrow">Asset 3</span></div>
+  <h2>Episode launch pack</h2>
+  <dl class="facts">
+    <div><dt>What it's for</dt><dd>Everything needed to launch one episode, in one document, so launch day is copy, check and post. It names the search topic the episode owns, the audience the guest brings and who is most likely to download Udokk because of it, then gives: the Dokkcast LinkedIn post, a ready-to-post LinkedIn draft for the guest, the Instagram caption and carousel text, ranked clip picks with timings and captions, and a short post for the Udokk platform.</dd></div>
+    <div><dt>When it's made</dt><dd>Claude drafts it every Monday at about 7:40 for Tuesday's episode. Damien reviews it on Monday.</dd></div>
+    <div><dt>Where it goes</dt><dd>Dokkcast LinkedIn page (Tuesday, our main channel). Guest draft is sent to the guest on Monday to post themselves. Instagram. Udokk platform (Tuesday). Clips go out Tuesday, Thursday and Saturday.</dd></div>
+    <div><dt>Where the files live</dt><dd>Project files: <code>social/</code></dd></div>
+  </dl>
+  <div class="example"><h3>Real example</h3><div class="ex"><span class="exlabel">Dokkcast LinkedIn post: insight first, call to action last</span><blockquote>Early prostate cancer usually causes no symptoms at all.
+
+That&#x27;s the uncomfortable starting point of this week&#x27;s Dokkcast. If you can&#x27;t feel it, how would you know?
+
+Dr Nara Daubeney sat down with Professor Steve Langley, consultant urologist at the Royal Surrey County Hospital, to follow one man&#x27;s journey from a PSA blood test to a diagnosis.
+
+Three things stood out:
+
+🔹 A raised PSA doesn&#x27;t always mean cancer. A larger prostate makes more PSA, so what&#x27;s normal depends on the man.
+🔹 MRI has changed everything. In Professor Langley&#x27;s 18,000-man screening pilot, more than half the men avoided a biopsy because of it.
+🔹 Biopsies no longer go through the rectum. Today&#x27;s approach goes through the skin, often under local anaesthetic, and most men drive themselves home.
+
+Part 1 is out now. Part 2, on treatment and brachytherapy, lands next week.
+
+🎧 Listen to the full episode: [link]
+📲 Find more verified health voices on the Udokk app, available now on Apple and Google. udokk.com
+
+#TheDokkcast #Udokk #ProstateCancer #Urology #MensHealth #VerifiedHealth</blockquote></div><div class="ex"><span class="exlabel">Guest LinkedIn post: written in the guest&#x27;s voice, for them to post</span><blockquote>I recently joined Dr Nara Daubeney on The Dokkcast to talk about something I&#x27;ve spent most of my career on: finding prostate cancer early, and finding the right cancers.
+
+Early prostate cancer rarely causes symptoms, so the PSA test still matters. But how we act on a raised PSA has changed enormously. MRI now lets us see whether a biopsy is needed at all, and when it is, we can take it through the skin rather than through the rectum, usually under local anaesthetic.
+
+In Part 1 we walk through that journey step by step: PSA, MRI, biopsy, and what the results mean. Part 2, on treatment, is out next week.
+
+If you&#x27;re a man in your 50s or older, or you love one, it&#x27;s 30 minutes well spent.
+
+Listen here: [link]
+
+The Dokkcast is the podcast from Udokk, a platform where only verified health professionals can post. udokk.com
+
+#TheDokkcast #Udokk #ProstateCancer #Urology</blockquote></div><div class="ex"><span class="exlabel">Clip pick with timings and caption</span><blockquote>Edit 11:57–13:35 (raw ~10:30–12:27). Overdiagnosis, men treated &quot;for a disease that was never gonna do them any harm&quot;, then MRI and the 18,000-man pilot. Strongest hook and the most surprising fact.
+
+Caption: For years, PSA testing found prostate cancers that would never have caused harm, and men lived with the side effects of treating them. Professor Steve Langley, consultant urologist at the Royal Surrey County Hospital, explains how MRI changed that. Full episode of The Dokkcast linked in comments. Find more verified health voices on the Udokk app. udokk.com #TheDokkcast #Udokk #ProstateCancer</blockquote></div><div class="ex"><span class="exlabel">Udokk platform post</span><blockquote>A raised PSA isn&#x27;t a diagnosis. In Episode 16 of The Dokkcast, consultant urologist Professor Steve Langley explains why a larger prostate can mean a higher PSA that&#x27;s still normal, and how MRI now helps more than half of men in his screening pilot avoid a biopsy. Part 1 of 2, out now: [link]</blockquote></div><p class="note">Example: Episode 16, Prostate Cancer, Explained (Part 1) with Professor Steve Langley. [link] marks where the episode link goes.</p></div>
+</section>
+<section class="asset panel" id="clips">
+  <div class="row"><span class="eyebrow">Asset 4</span><span class="chip warnchip">Draft: not posted yet</span></div>
+  <h2>Short clips, captioned for six channels</h2>
+  <dl class="facts">
+    <div><dt>What it's for</dt><dd>A 30 to 90 second moment from an episode: the most surprising, useful or myth-busting bit. Clips reach people who would never press play on a 45-minute episode, and send them to the full episode and the Udokk app. Each channel gets its own caption because each one reads differently: LinkedIn is longer and professional, TikTok and Threads are short and casual, YouTube needs a title and description.</dd></div>
+    <div><dt>When it's made</dt><dd>Three clips per episode. Cut on Monday (Descript or the dokkclip tool), posted Tuesday, Thursday and Saturday. Best clip first, the personal one last.</dd></div>
+    <div><dt>Where it goes</dt><dd>LinkedIn, Instagram Reels, Facebook, Threads, TikTok and YouTube Shorts (usually scheduled through Buffer).</dd></div>
+    <div><dt>Where the files live</dt><dd>Project files: <code>social/</code> (captions) and <code>blog/media/</code> (video)</dd></div>
+  </dl>
+  <div class="example"><h3>Real example</h3><div class="media one"><figure class="sqvid"><video controls preload="none" playsinline poster="../../assets/video/john-deanfield-highlight.jpg"><source src="../../assets/video/john-deanfield-highlight.mp4" type="video/mp4"></video><figcaption>Professor John Deanfield CBE on hyper-palatable foods (Episode 18)</figcaption></figure></div><div class="ex"><span class="exlabel">LinkedIn</span><blockquote>Can&#x27;t stop at one biscuit? It isn&#x27;t a willpower problem.
+
+&quot;Most people eat a certain amount and then they feel full. But if you eat food in a certain composition, it bypasses that and makes you want to continue to eat.&quot;
+
+That&#x27;s Professor John Deanfield CBE, Professor of Cardiology at UCL and a steering committee member of the SELECT trial, speaking to Dr Nara Daubeney on Episode 18 of The Dokkcast.
+
+Whole foods come with a built-in off switch: stomach stretch, satiety hormones like GLP-1, and the way the brain tires of the same taste. Many ultra-processed snacks are engineered to get around it, with salt, sugar and fat balanced so no single taste wears thin, and textures that melt before fullness signals catch up.
+
+Knowing that changes the question from &quot;why can&#x27;t I stop?&quot; to &quot;what&#x27;s in my cupboard?&quot;
+
+🎧 Full episode, &quot;Can Weight-Loss Drugs Protect Your Heart?&quot;, on Apple Podcasts, Spotify and YouTube.
+📖 The science in plain English: thedokkcast.com/blog/why-you-cant-stop-eating-certain-foods.html
+
+Find more verified health voices on the Udokk app, available now on Apple and Google. udokk.com
+
+#Nutrition #Obesity #UltraProcessedFood #Cardiology #PublicHealth</blockquote></div><div class="ex"><span class="exlabel">Instagram Reel</span><blockquote>Can&#x27;t stop at one crisp? It&#x27;s not willpower. 🍪
+
+Professor John Deanfield CBE, Professor of Cardiology at UCL, explains how salt, sugar, fat and texture are combined to get around your body&#x27;s natural &quot;I&#x27;m full&quot; signal.
+
+Full conversation: Episode 18 of The Dokkcast, &quot;Can Weight-Loss Drugs Protect Your Heart?&quot; 🎧 Link in bio.
+
+Find more verified health voices on the Udokk app, free on Apple and Google. udokk.com
+
+#nutrition #ultraprocessedfood #healthyeating #obesity #cardiology #podcast #dokkcast #udokk</blockquote></div><div class="ex"><span class="exlabel">TikTok</span><blockquote>It&#x27;s not willpower. Some foods are designed to be hard to stop eating. 🍟 Professor John Deanfield CBE, cardiologist at UCL, explains on The Dokkcast Ep 18. Verified health info: Udokk app, link in bio.
+
+#nutrition #ultraprocessedfood #healthtok #doctorsoftiktok #weightloss #dokkcast
+
+Settings: public, duet and stitch on, direct post.</blockquote></div><div class="ex"><span class="exlabel">YouTube Short</span><blockquote>Title: Why you can&#x27;t stop eating certain foods #shorts
+
+Description:
+Professor John Deanfield CBE, Professor of Cardiology at UCL, explains to Dr Nara Daubeney how hyper-palatable foods bypass your body&#x27;s fullness signals.
+
+From Episode 18 of The Dokkcast, &quot;Can Weight-Loss Drugs Protect Your Heart?&quot;
+
+Read more: thedokkcast.com/blog/why-you-cant-stop-eating-certain-foods.html
+
+Dokkcast is the podcast from Udokk, the home of verified health information. Download the Udokk app on the Apple App Store or Google Play, or visit udokk.com.
+
+This clip is general information and not individual medical advice.
+
+Settings: public, added to the Dokkcast playlist.</blockquote></div><p class="note">Facebook and Threads captions follow the same pattern and sit in the same file.</p></div>
+</section>
+<section class="asset panel" id="seo-blog">
+  <div class="row"><span class="eyebrow">Asset 5</span></div>
+  <h2>SEO blog post</h2>
+  <dl class="facts">
+    <div><dt>What it's for</dt><dd>A plain-English article that answers a question people actually type into Google (for example "is my child's fever serious?"), built on what the guest said in the episode. It brings in new people from search who have never heard of the podcast, and ends by introducing Udokk with links to the app.</dd></div>
+    <div><dt>When it's made</dt><dd>One a week. Claude drafts it on Thursday at about 8:40. Damien checks the quotes, adds a header image and publishes it the same day.</dd></div>
+    <div><dt>Where it goes</dt><dd>thedokkcast.com/blog, then shared on LinkedIn and on Udokk.</dd></div>
+    <div><dt>Where the files live</dt><dd>Project files: <code>blog/</code>. Live on thedokkcast.com</dd></div>
+  </dl>
+  <div class="example"><h3>Real example</h3><a class="linkcard" href="../../blog/is-my-childs-fever-serious.html" target="_blank" rel="noopener"><img src="../../assets/img/upcoming-guests-2-720.webp" width="720" height="480" alt="" loading="lazy"><span><b>Is My Child's Fever Serious? A Paediatrician's Guide to Winter Illness</b><small>Episode 19 with consultant paediatrician Dr Yiannis Ioannou. Open the live post ↗</small></span></a></div>
+</section>
+<section class="asset panel" id="udokk-blog">
+  <div class="row"><span class="eyebrow">Asset 6</span></div>
+  <h2>Udokk-branded blog post</h2>
+  <dl class="facts">
+    <div><dt>What it's for</dt><dd>A lighter post about Udokk itself rather than an episode: why it exists, how it works, why verified health information matters. It uses the light Udokk look on the same website, so it's clearly from Udokk. This keeps the app front and centre without every episode post turning into an advert.</dd></div>
+    <div><dt>When it's made</dt><dd>Every few weeks, or when there's Udokk news (for example paid subscriptions going live).</dd></div>
+    <div><dt>Where it goes</dt><dd>thedokkcast.com/blog (shown in the Udokk style), then shared on LinkedIn and Udokk's own channels.</dd></div>
+    <div><dt>Where the files live</dt><dd>Project files: <code>blog/</code>. Live on thedokkcast.com</dd></div>
+  </dl>
+  <div class="example"><h3>Real example</h3><a class="linkcard" href="../../blog/why-udokk-exists.html" target="_blank" rel="noopener"><img src="../../assets/img/why-udokk-exists-header-720.webp" width="720" height="378" alt="" loading="lazy"><span><b>Why Udokk Exists: Health Information You Can Trust, Without the Noise</b><small>Written as Udokk. Open the live post ↗</small></span></a></div>
+</section>
+<section class="asset panel" id="champions">
+  <div class="row"><span class="eyebrow">Asset 7</span><span class="chip warnchip">Draft: waiting for approval</span></div>
+  <h2>Udokk Creator Champion carousel</h2>
+  <dl class="facts">
+    <div><dt>What it's for</dt><dd>A short Instagram series celebrating health professionals who already post on Udokk. It thanks them publicly, gives them something to share, and shows other professionals that Udokk is where serious clinicians publish. The last slide invites more professionals to join (free, and they can earn from subscriptions). Champions are never numbered or ranked.</dd></div>
+    <div><dt>When it's made</dt><dd>Whenever there's a new champion, and only once Damien has approved their slides. Uses only facts the champion has given us.</dd></div>
+    <div><dt>Where it goes</dt><dd>Instagram feed (4-slide carousel) plus a matching Story. Approved champions also get a card on the Udokk page of thedokkcast.com.</dd></div>
+    <div><dt>Where the files live</dt><dd>Project files: <code>udokk-champions/champions/&lt;name&gt;/</code> (slides and caption)</dd></div>
+  </dl>
+  <div class="example"><h3>Real example</h3><div class="media carousel"><figure><img src="media/champion-01-cover.webp" width="720" height="900" alt="Creator Champion slide 1" loading="lazy"><figcaption>Slide 1</figcaption></figure><figure><img src="media/champion-02-expertise.webp" width="720" height="900" alt="Creator Champion slide 2" loading="lazy"><figcaption>Slide 2</figcaption></figure><figure><img src="media/champion-03-educator.webp" width="720" height="900" alt="Creator Champion slide 3" loading="lazy"><figcaption>Slide 3</figcaption></figure><figure><img src="media/champion-04-join.webp" width="720" height="900" alt="Creator Champion slide 4" loading="lazy"><figcaption>Slide 4</figcaption></figure><figure class="story"><img src="media/champion-05-story.webp" width="540" height="960" alt="Creator Champion Instagram Story" loading="lazy"><figcaption>Story (9:16)</figcaption></figure></div><div class="ex"><span class="exlabel">Instagram caption</span><blockquote>Udokk Creator Champion: Joe Manjaly 👂
+
+Joe is a Consultant Otologist, Auditory Implant &amp; ENT Surgeon, and Clinical Lead for Adult ENT at the Royal National ENT Hospital &amp; University College London Hospitals.
+
+He specialises in stapedectomy under sedation and in cochlear, middle ear &amp; bone conduction implantation for adults &amp; children. He&#x27;s the author of popular trainee textbooks including ‘ENT OSCEs’ &amp; ‘Advanced ENT Training’ (CRC Press), a council member for the British Society of Otology, and he creates educational content as @earsurgeonjoe.
+
+Are you a health professional with something worth sharing? Join Joe on Udokk, the verified home for health professionals’ content. It&#x27;s free to join, and you can earn from subscriptions. Link in bio, or udokk.com.
+
+From the team behind The Dokkcast 🎙️
+
+#Udokk #ENT #Otology #CochlearImplant #MedEd #HealthcareProfessionals #VerifiedHealth #TheDokkcast
+</blockquote></div></div>
+</section>
+<section class="asset panel" id="outreach">
+  <div class="row"><span class="eyebrow">Asset 8</span></div>
+  <h2>Outreach messages</h2>
+  <dl class="facts">
+    <div><dt>What it's for</dt><dd>Short personal LinkedIn messages that do two jobs: invite clinicians to guest on The Dokkcast, or invite them to join Udokk as a Founder Creator. They are drafts to personalise: you fill in the person's name and something from their recent post. Never send one unchanged.</dd></div>
+    <div><dt>When it's made</dt><dd>Claude drafts five every Friday at about 7:40, themed around the week's specialty. They're sent on Friday to people who engaged with Tuesday's posts, with follow-ups a week later.</dd></div>
+    <div><dt>Where it goes</dt><dd>LinkedIn direct messages, sent from your own account.</dd></div>
+    <div><dt>Where the files live</dt><dd>Project files: <code>marketing/outreach/</code></dd></div>
+  </dl>
+  <div class="example"><h3>Real example</h3><div class="ex"><span class="exlabel">Guest invite</span><blockquote>Hi [Name],
+
+I really enjoyed your post on [something from their recent post]. It&#x27;s exactly the kind of clear thinking patients rarely get to hear.
+
+I help run The Dokkcast, a long-form interview podcast hosted by Dr Nara Daubeney, where specialists talk through the things the public gets confused about. We recently had Professor Steve Langley on PSA, MRI and biopsy, and the response made it obvious there&#x27;s more to say about urology.
+
+Would you be open to a relaxed 45-minute conversation on a topic of your choice? No prep beyond a quick call beforehand.
+
+Here&#x27;s Steve&#x27;s episode if you&#x27;d like a feel for it: [link]
+
+Best,
+Damien</blockquote></div><div class="ex"><span class="exlabel">Founder Creator invite</span><blockquote>Hi [Name],
+
+I liked your post on [something from their recent post]. GPs explaining things plainly is rarer online than it should be.
+
+I&#x27;m involved with Udokk, a health platform where only verified clinicians and wellness professionals can post, so the public has somewhere trustworthy to go. It&#x27;s free to join, and creators can now offer paid subscriptions if they want to.
+
+We&#x27;re inviting a small group of Founder Creators to help shape it early. Given how much you already share, I think you&#x27;d be a great fit. Happy to send more detail if you&#x27;re curious.
+
+Best,
+Damien</blockquote></div></div>
+</section>
+<section class="asset panel" id="newsletter">
+  <div class="row"><span class="eyebrow">Asset 9</span></div>
+  <h2>Newsletter</h2>
+  <dl class="facts">
+    <div><dt>What it's for</dt><dd>A weekly email built around the main insight from the latest episode, written for both the health-curious public and medical professionals. It keeps listeners coming back between episodes and ends with a call to download the Udokk app.</dd></div>
+    <div><dt>When it's made</dt><dd>Claude drafts it every Saturday at about 7:45. Damien picks the subject line on Saturday and it goes out on Sunday morning.</dd></div>
+    <div><dt>Where it goes</dt><dd>Email to subscribers.</dd></div>
+    <div><dt>Where the files live</dt><dd>Project files: <code>newsletter/</code></dd></div>
+  </dl>
+  <div class="example"><h3>Real example</h3><p class="note">No edition has been drafted yet: the first one arrives on Saturday 12 December. An example will be added here after that.</p></div>
+</section>
+</div>
+</main>
+<footer class="foot wrap">Internal page for the team. Not indexed and not linked from the website. Last updated 11 December 2026.</footer>
+</body>
+</html>
