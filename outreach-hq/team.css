@@ -148,3 +148,30 @@ blockquote:focus-visible{outline:none;box-shadow:var(--focus)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.hub:hover,.ccard:hover,.linkcard:hover{transform:none}}
 a.btn{text-decoration:none;display:inline-flex;align-items:center}
 [tabindex="-1"]:focus{outline:none}
+/* ---------- signed-in person, claims ---------- */
+.teamnav .me{display:flex;align-items:center;gap:4px;margin-left:8px;flex:none}
+.who-chip{font-size:.8rem;font-weight:700;color:var(--navy);background:var(--grad);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.state{font-size:.8rem;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.state.open{background:rgba(255,255,255,.08);color:var(--muted)}
+.state.claimed{background:var(--amber-soft);color:var(--amber)}
+.state.mine{background:var(--accent-soft);color:var(--ice)}
+.state.posted{background:var(--good-soft);color:var(--good)}
+.state.draft{background:var(--warn-soft);color:var(--warn)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.urlform{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}
+.urlform input{flex:1 1 260px;min-width:0}
+.btn.good{background:var(--good-soft);border-color:transparent;color:var(--good)}
+.btn.link{background:none;border-color:transparent;color:var(--sky);text-decoration:underline;padding-inline:6px}
+.count{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.seg button[aria-pressed="true"]{background:var(--grad);color:var(--navy)}
+.seg button{border:0;background:transparent;color:var(--muted);font:700 .85rem var(--body);padding:6px 14px;border-radius:999px;cursor:pointer}
+.seg{display:flex;gap:4px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:3px}
+.spacer{flex:1}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.field{align-content:start}
+#secret blockquote{margin:0;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:12px 14px;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9rem}
+.teamnav .in{max-width:1240px}
+.teamnav .site{font-size:.82rem}
+code{font-size:.88em;background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px}
+.seg button{transition:background-color .15s var(--ease),color .15s var(--ease)}
+.seg button:focus-visible{outline:none;box-shadow:var(--focus)}

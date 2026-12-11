@@ -49,7 +49,8 @@
      "label": "Thumbnail made and uploaded",
      "text": ""
     }
-   ]
+   ],
+   "state": "live"
   },
   {
    "id": "ep18-deanfield",
@@ -117,7 +118,8 @@
      "label": "Hyper-palatable foods clip",
      "text": "Title: Why you can't stop eating certain foods #shorts\n\nDescription:\nProfessor John Deanfield CBE, Professor of Cardiology at UCL, explains to Dr Nara Daubeney how hyper-palatable foods bypass your body's fullness signals.\n\nFrom Episode 18 of The Dokkcast, \"Can Weight-Loss Drugs Protect Your Heart?\"\n\nRead more: thedokkcast.com/blog/why-you-cant-stop-eating-certain-foods.html\n\nDokkcast is the podcast from Udokk, the home of verified health information. Download the Udokk app on the Apple App Store or Google Play, or visit udokk.com.\n\nThis clip is general information and not individual medical advice.\n\nSettings: public, added to the Dokkcast playlist."
     }
-   ]
+   ],
+   "state": "live"
   },
   {
    "id": "ep16-langley",
@@ -201,7 +203,8 @@
      "label": "Udokk platform post",
      "text": "A raised PSA isn't a diagnosis. In Episode 16 of The Dokkcast, consultant urologist Professor Steve Langley explains why a larger prostate can mean a higher PSA that's still normal, and how MRI now helps more than half of men in his screening pilot avoid a biopsy. Part 1 of 2, out now: [link]"
     }
-   ]
+   ],
+   "state": "live"
   },
   {
    "id": "ep08-fiuza",
@@ -238,7 +241,8 @@
      "label": "Thumbnail added in the Udokk app",
      "text": ""
     }
-   ]
+   ],
+   "state": "live"
   },
   {
    "id": "ep07-fiuza",
@@ -275,7 +279,8 @@
      "label": "Thumbnail added in the Udokk app",
      "text": ""
     }
-   ]
+   ],
+   "state": "live"
   },
   {
    "id": "udokk-joe-manjaly",
@@ -339,7 +344,8 @@
      "label": "Show Joe's card on the Udokk page",
      "text": ""
     }
-   ]
+   ],
+   "state": "draft"
   },
   {
    "id": "udokk-substack-for-medicine",
@@ -389,7 +395,8 @@
      "label": "Share on Udokk",
      "text": ""
     }
-   ]
+   ],
+   "state": "live"
   },
   {
    "id": "udokk-why-udokk-exists",
@@ -439,7 +446,8 @@
      "label": "Share on Udokk",
      "text": ""
     }
-   ]
+   ],
+   "state": "live"
   }
  ]
 }
