@@ -365,7 +365,7 @@ def build():
         listing = ('<div class="post-grid">' + "\n".join(blog.card_html(p) for p in chunk_posts) + "</div>") if chunk_posts else placeholder(
             "<strong>Our first articles are coming soon.</strong>")
         name = "blog/index.html" if i == 0 else f"blog/page-{i + 1}.html"
-        jobs.append((name, "blog/", dict(blog_meta, **({"fulltitle": "The Dokkcast Blog | Health articles and show notes"} if i == 0 else {})), tpl_index, {
+        jobs.append((name, "blog/", dict(blog_meta, **({"fulltitle": "The Dokkcast Blog | Health articles and show notes"} if i == 0 else {"desc": f"Page {i + 1} of articles and show notes from The Dokkcast, the evidence-led health podcast hosted by Dr Nara Daubeney."})), tpl_index, {
             "blog_list": listing, "blog_pager": pager_html(i + 1, len(chunks), blog_href, "Blog pages"), "_depth": 1,
             "_url": f"{base_url}/{blog_href(i + 1)}" if base_url else "",
             "_crumbs": [("Home", f"{base_url}/"), ("Blog", f"{base_url}/blog/")],
