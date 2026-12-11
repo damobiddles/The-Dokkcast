@@ -114,6 +114,11 @@ textarea{min-height:76px;resize:vertical}
 .wrap{max-width:980px}
 .asset{display:grid;gap:14px;scroll-margin-top:110px}
 #week{scroll-margin-top:110px}
+.procs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.procs{grid-template-columns:1fr}}
+.proc{background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px;align-content:start}
+.proc h3{font-size:1rem}
+.proc p{font-size:.93rem}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
 @media (max-width:640px){.facts{grid-template-columns:1fr}}
 .facts div{background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
@@ -149,21 +154,28 @@ figcaption{font-size:.8rem;color:var(--muted)}
     <div class="brand">
       <div class="name"><img src="../../assets/img/udokk-logo.svg" alt="" width="34" height="38"><h1>Asset <span>guide</span></h1></div><a class="btn small" href="../team/" style="text-decoration:none">Team hub</a>
     </div>
-    <nav class="tabs" aria-label="Sections"><a href="#week">The week</a><a href="#thumbnails">Thumbnails</a><a href="#intro-outro">Intro/outro</a><a href="#launch-pack">Launch pack</a><a href="#clips">Clips</a><a href="#seo-blog">SEO blog</a><a href="#udokk-blog">Udokk blog</a><a href="#champions">Champions</a><a href="#outreach">Outreach</a><a href="#newsletter">Newsletter</a></nav>
+    <nav class="tabs" aria-label="Sections"><a href="#week">How it works</a><a href="#thumbnails">Thumbnails</a><a href="#intro-outro">Intro/outro</a><a href="#launch-pack">Launch pack</a><a href="#clips">Clips</a><a href="#seo-blog">SEO blog</a><a href="#udokk-blog">Udokk blog</a><a href="#champions">Champions</a><a href="#outreach">Outreach</a><a href="#newsletter">Newsletter</a></nav>
   </div>
 </header>
 <main class="wrap">
 <section class="stack" style="margin-bottom:22px">
   <span class="eyebrow">The Dokkcast and Udokk</span>
-  <h2>Everything we make each week, with a real example of each</h2>
+  <h2>Everything we make, with a real example of each</h2>
   <p class="lead">The Dokkcast is the podcast from Udokk, hosted by Dr Nara Daubeney. Udokk is a health platform where only verified health professionals can post. Every asset below has the same end goal: get listeners onto the Udokk app or udokk.com, and get health professionals to guest on the show or join Udokk.</p>
   <p class="lead">Claude drafts most of the copy on a schedule. Nothing is posted or sent until a person has checked it. Some examples below are drafts and are marked as such, so please don't post them from this page.</p>
 </section>
 <section class="panel stack" id="week">
   <span class="eyebrow">How it fits together</span>
-  <h2>The weekly routine</h2>
-  <p>Episodes come out every Tuesday. LinkedIn is the main channel. About two hours a day.</p>
-  <div class="tablewrap"><table><thead><tr><th>Day</th><th>What happens</th></tr></thead><tbody><tr><td><b>Monday</b></td><td>Review the launch pack, check the episode is scheduled, cut 3 clips, send the guest their sharing pack, load Buffer</td></tr><tr><td><b>Tuesday</b></td><td>Episode goes live. Dokkcast LinkedIn post, clip 1, Udokk post, reply to comments, note 5 people for outreach</td></tr><tr><td><b>Wednesday</b></td><td>Day off. Anything already in Buffer still goes out</td></tr><tr><td><b>Thursday</b></td><td>Publish the SEO blog post, post clip 2, comment on clinicians&#x27; LinkedIn posts, share the blog</td></tr><tr><td><b>Friday</b></td><td>Send 5 outreach messages, write a &quot;why verified health information matters&quot; post, log the week&#x27;s numbers</td></tr><tr><td><b>Saturday</b></td><td>Review the newsletter, post clip 3, light engagement</td></tr><tr><td><b>Sunday</b></td><td>Send the newsletter, confirm next week&#x27;s episode, guest bookings, scan health news for timely posts</td></tr></tbody></table></div>
+  <h2>How our marketing works</h2>
+  <div class="procs">
+    <div class="proc"><h3>Two brands, one goal</h3><p><b>The Dokkcast</b> is the podcast: long-form conversations between Dr Nara Daubeney and verified health professionals. <b>Udokk</b> is the platform and app where only verified professionals can post. The podcast builds trust and reach; everything it produces points people to the Udokk app or udokk.com. thedokkcast.com is the home for both.</p></div>
+    <div class="proc"><h3>We market to two audiences</h3><p><b>The public</b>, who want health information they can trust: we want them to listen and download the Udokk app. <b>Health professionals</b>, who want a credible place to share their expertise: we want them to guest on the show or join Udokk as creators.</p></div>
+    <div class="proc"><h3>Every episode feeds a content cycle</h3><p>One episode becomes many pieces: thumbnail, launch posts, a post for the guest to share, three short clips, a blog post for search, a newsletter and a post on Udokk itself. Each one reaches a different audience and sends them back to the episode and the app.</p></div>
+    <div class="proc"><h3>Udokk gets its own content too</h3><p>Alongside the episodes, we publish Udokk-branded posts about why verified health information matters, and celebrate the professionals already posting on Udokk (Creator Champions). This keeps the app in view without turning every episode into an advert.</p></div>
+    <div class="proc"><h3>Guests and creators help us grow</h3><p>Guests share their own episode with their professional networks. People who engage with our posts are invited to guest or to join Udokk as Founder Creators through short, personal messages. Every new guest or creator brings their audience with them.</p></div>
+    <div class="proc"><h3>Drafted for us, checked by a person</h3><p>Claude drafts most of the copy and graphics on a regular schedule from the episode itself. A person always checks facts, quotes and tone before anything is posted or sent. Health content is never sensationalised, and findings are never overstated.</p></div>
+  </div>
+  <p class="note">Main channels: LinkedIn (our priority), YouTube, Instagram, Facebook, Threads, TikTok, the Udokk app, thedokkcast.com and the newsletter. Episodes are on Spotify, Apple Podcasts and YouTube.</p>
 </section>
 <div class="stack" style="gap:22px;margin-top:22px">
 
