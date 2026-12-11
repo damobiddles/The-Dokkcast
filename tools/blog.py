@@ -1,7 +1,7 @@
 """Blog support for tools/build.py: Markdown posts in content/blog/*.md -> post data, HTML bodies, cards and an RSS feed.
 
 Dependency-free on purpose (the Netlify build only needs Python). Supported Markdown: headings, paragraphs, bullet and
-numbered lists, blockquotes, fenced code, horizontal rules, images, links, **bold**, *italic*, `code`.
+numbered lists, blockquotes, fenced code, horizontal rules, images, app screenshot rows ([[screens path "alt" ...]]), links, **bold**, *italic*, `code`.
 """
 import datetime, email.utils, html, math, os, re
 from pathlib import Path
@@ -56,16 +56,24 @@ def _inline(s):
     return re.sub(r"\x00(\d+)\x00", lambda m: f"<code>{codes[int(m.group(1))]}</code>", s)   # already escaped above
 
 
+def screens_html(shots):
+    """A row of app screenshots (phone-shaped store images, 230x499). Used by `[[screens path "alt" ...]]` in posts and on pages."""
+    return ('<figure class="app-screens">' + "".join(
+        f'<img src="{esc(src, True)}" alt="{esc(alt, True)}" width="230" height="499" loading="lazy" decoding="async">' for src, alt in shots)
+        + '</figure>')
+
+
 def _slug(text):
     return re.sub(r"[^a-z0-9]+", "-", re.sub(r"<[^>]+>", "", text).lower()).strip("-")
 
 
 def md_to_html(text):
     lines, out, i = text.replace("\r\n", "\n").split("\n"), [], 0
-    block_start = re.compile(r"^(#{1,6}\s|>|```|\[\[(?:youtube|video|spotify) |\s*[-*+]\s+|\s*\d+[.)]\s+|(-{3,}|\*{3,})\s*$)")
+    block_start = re.compile(r"^(#{1,6}\s|>|```|\[\[(?:youtube|video|spotify|screens) |\s*[-*+]\s+|\s*\d+[.)]\s+|(-{3,}|\*{3,})\s*$)")
     video = re.compile(r'^\[\[youtube\s+([\w-]{11})(?:\s+"([^"]*)")?\]\]\s*$')
     spotify = re.compile(r'^\[\[spotify\s+([A-Za-z0-9]{22})(?:\s+"([^"]*)")?\]\]\s*$')
     local_video = re.compile(r'^\[\[video\s+([\w./-]+\.mp4)(?:\s+poster=([\w./-]+\.(?:jpg|jpeg|png|webp)))?(?:\s+ratio=(\d+):(\d+))?(?:\s+"([^"]*)")?\]\]\s*$')
+    screens = re.compile(r'^\[\[screens((?:\s+[\w./-]+\.(?:webp|jpg|jpeg|png)\s+"[^"]*")+)\]\]\s*$')
     while i < len(lines):
         line = lines[i]
         if not line.strip():
@@ -84,6 +92,9 @@ def md_to_html(text):
             out.append(f'<figure class="video-file {shape}"><video controls preload="metadata" playsinline'
                        + (f' poster="{esc(poster, True)}"' if poster else "") + f' aria-label="{esc(title or "Video", True)}" style="aspect-ratio:{rw}/{rh}">'
                        f'<source src="{esc(src, True)}" type="video/mp4"><p>Your browser cannot play this video. <a href="{esc(src, True)}">Download it</a>.</p></video></figure>')
+            i += 1
+        elif screens.match(line) and ".." not in line:
+            out.append(screens_html(re.findall(r'([\w./-]+\.(?:webp|jpg|jpeg|png))\s+"([^"]*)"', screens.match(line).group(1))))
             i += 1
         elif spotify.match(line):
             sid, title = spotify.match(line).groups()

@@ -357,3 +357,9 @@ body.theme-udokk{
 .udokk-band-art{display:flex;justify-content:center}
 .udokk-band-art img{width:min(240px,100%);height:auto;filter:drop-shadow(0 20px 40px rgba(113,107,232,.35))}
 @media(max-width:860px){.udokk-band{grid-template-columns:1fr}.udokk-band-art{display:none}}
+
+/* Udokk app screenshots (store images, 230x499): a row of phones; scrolls sideways on small screens */
+figure.app-screens{display:flex;gap:18px;margin:1.2rem -16px;padding:12px 16px 36px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+figure.app-screens img{flex:0 0 auto;display:block;width:min(200px,44vw);max-width:none;height:auto;border-radius:20px;scroll-snap-align:center;box-shadow:0 14px 34px rgba(37,26,99,.18)}
+figure.app-screens img:first-child{margin-left:auto}figure.app-screens img:last-child{margin-right:auto}
+.prose figure.app-screens img{width:min(190px,40vw);border-radius:20px}
