@@ -23,7 +23,8 @@ export function parseBasic(header) {
   try { decoded = Buffer.from(header.slice(6), "base64").toString("utf8"); } catch { return null; }
   const i = decoded.indexOf(":");
   if (i < 1) return null;
-  return { username: decoded.slice(0, i).trim().toLowerCase(), password: decoded.slice(i + 1) };
+  // Passwords are generated in lower case; trimming and lower-casing forgives phone auto-capitals and pasted spaces.
+  return { username: decoded.slice(0, i).trim().toLowerCase(), password: decoded.slice(i + 1).trim().toLowerCase() };
 }
 
 export async function findUser(username) {

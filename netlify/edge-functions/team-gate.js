@@ -34,7 +34,7 @@ export default async (request, context) => {
   if (hit && hit > Date.now()) return context.next();
 
   let username = "", password = "";
-  try { const d = atob(auth.slice(6)); const i = d.indexOf(":"); username = d.slice(0, i).trim().toLowerCase(); password = d.slice(i + 1); } catch (_) { return challenge(); }
+  try { const d = atob(auth.slice(6)); const i = d.indexOf(":"); username = d.slice(0, i).trim().toLowerCase(); password = d.slice(i + 1).trim().toLowerCase(); } catch (_) { return challenge(); }
   if (!username || !password) return challenge();
 
   let ok = await isOwner(username, password);
@@ -44,7 +44,7 @@ export default async (request, context) => {
       ok = res.status === 200;
     } catch (_) { ok = false; }
   }
-  if (!ok) return challenge();
+  if (!ok) { console.log(`login refused: user="${username}" length=${password.length}`); return challenge(); }
   if (cache.size > 500) cache.clear();
   cache.set(id, Date.now() + CACHE_MS);
   return context.next();
