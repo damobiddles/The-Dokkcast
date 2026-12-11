@@ -105,6 +105,11 @@ Then run `python3 tools/build.py` and commit. Notes:
 
 - `title` and `date` are required. `author` defaults to "The Dokkcast"; "Dr Nara Daubeney" links to her page.
 - `image` is optional (put pictures in `assets/img/blog/`, around 1200 x 630 pixels). Without one, the card shows the logo.
+- **Brand:** add `brand: udokk` to a post that leads with the Udokk platform. It gets the light Udokk look (pale paper
+  background, Udokk badge, app-download panel, "From the team behind The Dokkcast" link), a light card on the blog index,
+  and it is listed on the Udokk page. Leave it out (or `brand: dokkcast`) for the usual navy Dokkcast look.
+- **Previewing drafts locally:** `DOKKCAST_SHOW_DRAFTS=1 python3 tools/build.py` builds drafts too. Never set it on Netlify,
+  and rebuild without it before committing.
 - **Drafts and scheduling:** add `draft: true` to keep a post unpublished. A post dated in the future is held back and
   appears automatically on the first build after that date (a Netlify build hook on a schedule makes this hands-free).
 - The blog gets its own index with pagination (`blog_per_page` in `data/site.json`, default 9), an RSS feed at

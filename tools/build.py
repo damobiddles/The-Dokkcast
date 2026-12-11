@@ -13,7 +13,7 @@ from pathlib import Path
 import blog
 
 ROOT = Path(__file__).resolve().parent.parent
-NAV = [("index.html", "Home"), ("episodes.html", "Episodes"), ("blog/", "Blog"), ("about.html", "About"),
+NAV = [("index.html", "Home"), ("episodes.html", "Episodes"), ("blog/", "Blog"), ("udokk.html", "Udokk"), ("about.html", "About"),
        ("dr-nara-daubeney.html", "Dr Nara Daubeney"), ("partners.html", "Sponsors &amp; Partners"),
        ("guests.html", "Guests")]
 EXTRA_PAGES = [("media-kit.html", "Media kit")]  # linked from the footer and sitemap, not the header
@@ -145,6 +145,21 @@ def guest_showcase_html(heading="Some of our guests"):
 </section>'''
 
 
+def champions_html():
+    """Udokk Creator Champions from data/champions.json. Only entries with "show": true appear (set it once the champion has approved)."""
+    shown = [c for c in load("champions.json") if c.get("show")]
+    if not shown:
+        return ""
+    cards = "".join(
+        f'<article class="champion"><img src="{esc(c["photo"], True)}" alt="{esc(c["name"], True)}" width="480" height="480" loading="lazy"><div>'
+        f'<span class="brand-pill small">Creator Champion</span><h3>{esc(c["name"])}</h3><p class="champion-title">{esc(c["title"])}</p>'
+        f'<p>{esc(c.get("bio", ""))}</p>' + (f'<p class="handle">{esc(c["handle"])}</p>' if c.get("handle") else "") + "</div></article>"
+        for c in shown)
+    return ('<section style="padding-top:0"><div class="wrap"><span class="eyebrow">Creator Champions</span>'
+            '<h2>Professionals already sharing on Udokk</h2><p class="lead">We champion the health professionals putting their expertise out there on Udokk.</p>'
+            f'<div class="champion-grid">{cards}</div></div></section>')
+
+
 def href_of(h):
     """Home is linked as './' so the site has one address for it, not index.html as well."""
     return "./" if h == "index.html" else h
@@ -272,6 +287,9 @@ def build():
     footer = (ROOT / "partials/footer.html").read_text(encoding="utf-8")
 
     placeholder = lambda t: f'<div class="placeholder">{t}</div>'
+    udokk_app = {k: v for k, v in site.get("udokk_app", {}).items() if v}
+    udokk_app_buttons = "".join(f'<a class="btn" href="{esc(u, True)}" rel="noopener">Download on {esc(k)}</a>' for k, u in udokk_app.items())
+    udokk_posts = [p for p in posts if p["brand"] == "udokk"]
     tokens = {
         "show_name": site["show_name"], "udokk_url": site["udokk_url"], "year": str(datetime.date.today().year),
         "email": site["email"],
@@ -286,6 +304,11 @@ def build():
         "social_items": "\n".join(f"<li>{link(u, k)}</li>" for k, u in social.items()),
         "footer_nav": "\n".join(f'          <li><a href="{href_of(h)}">{t}</a></li>' for h, t in NAV + EXTRA_PAGES),
         "guest_showcase": guest_showcase_html(),
+        "udokk_app_buttons": udokk_app_buttons,
+        "udokk_champions": champions_html(),
+        "udokk_posts": ('<section style="padding-top:0"><div class="wrap"><span class="eyebrow">From the blog</span>'
+                        '<h2>Udokk articles</h2><div class="post-grid">' + "".join(blog.card_html(p, "h3") for p in udokk_posts[:3]) +
+                        '</div></div></section>') if udokk_posts else "",
         "latest_posts": ('<section style="padding-top:0"><div class="wrap"><span class="eyebrow">From the blog</span>'
                          '<h2>Latest articles</h2><div class="post-grid">' + "".join(blog.card_html(p, "h3") for p in posts[:3]) +
                          '</div><div class="btn-row"><a class="btn ghost" href="blog/">All articles</a></div></div></section>') if posts else "",
@@ -314,7 +337,7 @@ def build():
                          "pager": pager_html(i + 1, len(chunks)), "_chunk": chunk}
                 jobs.append(("episodes.html" if i == 0 else f"episodes-{i + 1}.html", "episodes.html", meta, body, extra, i + 1))
         else:
-            jobs.append((src.name, NAV_PARENT.get(src.name, src.name), meta, body, {}, 1))
+            jobs.append((src.name, NAV_PARENT.get(src.name, src.name), meta, body, {"_theme": meta.get("theme", "").strip()}, 1))
     # ---- blog: paginated index, one page per post, RSS feed
     for old in list((ROOT / "blog").glob("*.html")) + list((ROOT / "blog").glob("feed.xml")):
         old.unlink()
@@ -347,8 +370,22 @@ def build():
         head_extra = (f'<meta property="article:published_time" content="{p["date"].isoformat()}">'
                       f'<meta property="article:author" content="{esc(p["author"], True)}">'
                       + "".join(f'<meta property="article:tag" content="{esc(tg, True)}">' for tg in p["tags"]))
+        if p["brand"] == "udokk":
+            post_cta = ('<div class="panel udokk-cta">' + blog.UDOKK_PILL + '<h2>Find verified health voices on Udokk</h2>'
+                        '<p>Udokk is a verified health platform where only credentialled medical and wellness professionals can post. '
+                        'It is free to use and available on the Apple App Store, Google Play, and at udokk.com.</p>'
+                        f'<div class="btn-row">{udokk_app_buttons}<a class="btn ghost" href="{esc(site["udokk_url"], True)}" rel="noopener">udokk.com</a></div></div>'
+                        '<a class="dk-badge" href="episodes.html"><img src="assets/img/udokk-logo.svg" alt="" width="28" height="31">'
+                        '<span>From the team behind <b>The Dokkcast</b></span><span class="dk-go">Listen &rarr;</span></a>')
+        else:
+            post_cta = ('<div class="panel"><h2>Listen to The Dokkcast</h2><p>Evidence-led conversations with eminent doctors, clinicians, '
+                        'researchers and healthcare specialists, hosted by Dr Nara Daubeney.</p>'
+                        f'<div class="btn-row">{tokens["listen_buttons"]}<a class="btn ghost" href="episodes.html">All episodes</a></div></div>'
+                        '<a class="udokk-strip" href="udokk.html"><img src="assets/img/udokk-logo.svg" alt="" width="28" height="31">'
+                        '<span>The Dokkcast is brought to you by <b>Udokk</b>, the home of verified health voices.</span><span class="dk-go">Get the app &rarr;</span></a>')
         jobs.append((p["url"], "blog/", {"title": p["title"], "desc": p["description"], **({"fulltitle": p["seo_title"]} if p["seo_title"] else {})}, tpl_post, {
-            "post_title": esc(p["title"]), "post_tags": blog.tags_html(p),
+            "post_title": esc(p["title"]), "post_tags": blog.tags_html(p), "post_cta": post_cta,
+            "post_brand": blog.UDOKK_PILL if p["brand"] == "udokk" else "", "_theme": p["brand"] if p["brand"] == "udokk" else "",
             "post_byline": f'By {author_html} &middot; {blog.meta_line(p)}',
             "post_image": (f'<figure class="post-image"><img src="{esc(p["image"], True)}" alt="{esc(p["image_alt"], True)}" width="1200" height="630"></figure>' if p["image"] else ""),
             "post_body": p["body_html"], "post_nav": blog.post_nav_html(posts, i), "_depth": 1, "_og_type": "article",
@@ -374,7 +411,7 @@ def build():
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(meta["desc"].strip(), True)}">
-<meta name="theme-color" content="#0a0f2c">
+<meta name="theme-color" content="{"#f4f7ff" if extra.get("_theme") == "udokk" else "#0a0f2c"}">
 {'<base href="/">' if name == "404.html" else ""}
 {f'<link rel="canonical" href="{url}">' if url and name != "404.html" else ""}
 {'<meta name="robots" content="noindex">' if name == "404.html" else ""}
@@ -400,7 +437,7 @@ def build():
 <link rel="preload" href="assets/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
 </head>
-<body>
+<body{' class="theme-udokk"' if extra.get("_theme") == "udokk" else ""}>
 '''
         doc = head + header + '\n<main id="main">\n' + body.strip() + "\n</main>\n" + footer + \
               '\n<script src="assets/site.js" defer></script>\n</body>\n</html>\n'

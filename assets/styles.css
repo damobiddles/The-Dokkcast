@@ -226,3 +226,78 @@ main details[open] summary{color:var(--ice)} main details p{color:var(--muted)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 .spotify{margin:1.8rem 0}
+
+/* ---------------------------------------------------------------- Udokk
+   Udokk-led pages and posts (body.theme-udokk): the same gradient and type as The Dokkcast, on a light paper ground.
+   The footer stays navy so every Udokk page still sits inside The Dokkcast site. */
+.brand-pill{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+  color:#fff;background:var(--grad);padding:7px 14px 7px 10px;border-radius:999px;box-shadow:0 6px 18px rgba(90,153,245,.3);margin-bottom:1rem;width:max-content}
+.brand-pill img{height:18px;width:auto;filter:brightness(0) invert(1)}
+.brand-pill.small{font-size:.7rem;padding:5px 12px;margin-bottom:.6rem}
+.dk-badge,.udokk-strip{display:flex;align-items:center;gap:12px;margin-top:20px;padding:12px 20px 12px 12px;border-radius:999px;text-decoration:none;font-weight:500}
+.dk-badge{background:linear-gradient(180deg,#0a0f2c,#251a63);color:#eef2ff}
+.dk-badge b{color:#75c0fb;font-weight:800}
+.dk-badge.inline{display:inline-flex}
+.dk-badge img,.udokk-strip img{height:28px;width:auto}
+.dk-go{margin-left:auto;font-weight:800;color:#75c0fb;white-space:nowrap}
+.udokk-strip{background:#f4f7ff;color:#0a0f2c;border-radius:16px}
+.udokk-strip b{font-weight:800;color:#251a63}.udokk-strip .dk-go{color:#5a99f5}
+.dk-badge:hover,.udokk-strip:hover{transform:translateY(-1px)}
+
+/* Udokk post cards on the (navy) blog index: a light card so they stand out */
+.post-card.udokk{background:#f4f7ff;border-color:transparent;color:#0a0f2c}
+.post-card.udokk .meta,.post-card.udokk p{color:#4a5378}
+.post-card.udokk .post-card-title a{color:#0a0f2c}.post-card.udokk .post-card-title a:hover{color:#251a63}
+.post-card.udokk .tags li{color:#251a63;border-color:rgba(37,26,99,.14);background:#fff}
+.post-card.udokk .post-card-img{background:linear-gradient(160deg,#e6eeff,#f4f7ff)}
+.post-card.udokk .brand-pill{margin-bottom:0}
+
+body.theme-udokk{
+  --text:#0a0f2c; --muted:#4a5378; --card:#fff; --line:rgba(37,26,99,.14);
+  background:radial-gradient(1100px 700px at 100% 0,rgba(165,215,255,.55),transparent 60%),
+             radial-gradient(900px 700px at 0 60%,rgba(113,107,232,.12),transparent 60%),#f4f7ff;
+  background-attachment:fixed}
+.theme-udokk a{color:#4f55d6} .theme-udokk a:hover{color:#251a63}
+.theme-udokk .site-header{background:rgba(244,247,255,.85)}
+.theme-udokk .nav a:hover,.theme-udokk .nav a[aria-current=page]{color:#0a0f2c;background:rgba(113,107,232,.12)}
+.theme-udokk .listen-pop{background:#fff;box-shadow:0 18px 40px rgba(37,26,99,.18)}
+.theme-udokk .listen-pop a:hover{background:rgba(113,107,232,.1)}
+.theme-udokk .menu-btn{color:#0a0f2c}
+.theme-udokk .btn,.theme-udokk .btn:hover{color:#08102e}
+.theme-udokk .btn.ghost{color:#0a0f2c;background:#fff}
+.theme-udokk .btn.ghost:hover{color:#0a0f2c;border-color:var(--violet)}
+.theme-udokk .card,.theme-udokk .post-card,.theme-udokk main details{box-shadow:0 8px 24px rgba(37,26,99,.06)}
+.theme-udokk .panel{background:linear-gradient(160deg,rgba(113,107,232,.12),rgba(117,192,251,.18));border-color:transparent}
+.theme-udokk .tags li{color:#251a63;background:#fff}
+.theme-udokk .crumbs a,.theme-udokk main details[open] summary,.theme-udokk .guest-line{color:#251a63}
+.theme-udokk .prose blockquote{color:#251a63}
+.theme-udokk .prose code{background:rgba(37,26,99,.08)}
+.theme-udokk .post-nav a span{color:var(--blue)}
+.theme-udokk .post-card-title a:hover{color:#251a63}
+.theme-udokk .hero-logo img{filter:drop-shadow(0 20px 50px rgba(113,107,232,.3))}
+.theme-udokk .dk-badge{color:#eef2ff}
+.theme-udokk .site-footer{--text:#eef2ff;--muted:#b4bddb;--line:rgba(165,215,255,.18);background:linear-gradient(180deg,#0a0f2c,#251a63);margin-top:60px}
+.theme-udokk .site-footer a{color:#75c0fb}
+.theme-udokk .post-card.udokk{background:#fff}
+@media(max-width:1120px){.theme-udokk .nav{background:#f4f7ff}}
+
+/* Udokk page */
+.cards.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card .eyebrow{margin-bottom:.4rem}
+.perk-pills{list-style:none;padding:0;margin:1rem 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.perk-pills li{font-weight:800;font-size:.9rem;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--card)}
+.panel.founder{text-align:left}
+.halo{width:108px;height:108px;border-radius:50%;padding:5px;background:var(--grad);box-shadow:0 0 0 6px rgba(117,192,251,.25),0 12px 32px rgba(113,107,232,.35);margin-bottom:18px}
+.halo img{display:block;width:100%;height:100%;border-radius:50%;background:#0a0f2c;object-fit:contain;padding:18px;border:4px solid #fff}
+.champion-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:20px;margin-top:1.4rem}
+.champion{display:flex;gap:22px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.champion img{width:120px;height:120px;border-radius:50%;object-fit:cover;flex:none;border:4px solid #fff;box-shadow:0 0 0 3px var(--sky)}
+.champion h3{margin:0 0 .2em;font-size:1.35rem}
+.champion p{margin:0 0 .6em;color:var(--muted);font-size:.98rem}
+.champion .champion-title{font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.champion .handle{font-weight:800;color:var(--text);margin:0}
+.dk-panel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;
+  background:linear-gradient(160deg,#0a0f2c,#251a63)!important;color:#eef2ff}
+.dk-panel p{color:#b4bddb;max-width:40rem}.dk-panel a:not(.btn){color:#75c0fb}
+.dk-panel .btn.ghost{background:transparent;color:#eef2ff;border-color:rgba(165,215,255,.3)}
+@media(max-width:560px){.champion-grid{grid-template-columns:1fr}.champion{flex-direction:column}.dk-go{display:none}}
