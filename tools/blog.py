@@ -223,11 +223,22 @@ def post_nav_html(posts, i):
             + (a(older, "Older &rarr;", "next") if older else "<span></span>") + "</nav>")
 
 
+def _published(p):
+    """When a post goes out, as an aware datetime: its `time:` in UK time, or 09:00 UK when it has none."""
+    hh, mm = (int(x) for x in (p["time"] if p["time"] != "00:00" else "09:00").split(":"))
+    try:
+        from zoneinfo import ZoneInfo
+        tz = ZoneInfo("Europe/London")
+    except Exception:  # no tz database on the build machine: UTC is at most an hour out
+        tz = datetime.timezone.utc
+    return datetime.datetime.combine(p["date"], datetime.time(hh, mm), tz)
+
+
 def feed_xml(site, posts):
     base = site["site_url"].rstrip("/")
     items = "".join(
         f"<item><title>{esc(p['title'])}</title><link>{base}/{p['url']}</link><guid isPermaLink=\"true\">{base}/{p['url']}</guid>"
-        f"<pubDate>{email.utils.format_datetime(datetime.datetime.combine(p['date'], datetime.time(9, 0), datetime.timezone.utc))}</pubDate>"
+        f"<pubDate>{email.utils.format_datetime(_published(p))}</pubDate>"
         f"<description>{esc(p['description'])}</description></item>" for p in posts)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
             f"<title>{esc(site['show_name'])} blog</title><link>{base}/blog/</link>"

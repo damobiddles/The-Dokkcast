@@ -6,7 +6,7 @@
 Edit content in pages/, data/site.json and data/episodes.json, never the generated
 root .html files. The generated files are committed so any static host can serve the repo as-is.
 """
-import datetime, email.utils, glob, html, json, re, sys, urllib.parse, urllib.request
+import datetime, email.utils, functools, glob, html, json, os, re, sys, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -18,6 +18,7 @@ NAV = [("index.html", "Home"), ("episodes.html", "Episodes"), ("blog/", "Blog"),
        ("guests.html", "Guests")]
 EXTRA_PAGES = [("media-kit.html", "Media kit")]  # linked from the footer and sitemap, not the header
 NAV_PARENT = {"media-kit.html": "partners.html"}  # which header item stays highlighted
+DEFAULT_OG_ALT = "The Dokkcast, an evidence-led health podcast hosted by Dr Nara Daubeney, with two people in conversation in the studio"
 EMBED_HOSTS = ("https://embed.acast.com/", "https://shows.acast.com/", "https://sphinx.acast.com/")
 esc = html.escape
 
@@ -165,11 +166,18 @@ def href_of(h):
     return "./" if h == "index.html" else h
 
 
+@functools.lru_cache(maxsize=None)
+def webp_variants(name):
+    """(width, path) of the NAME-<width>.webp files beside assets/img/NAME.jpg, smallest first. Cached: many pages share photos."""
+    found = ((re.search(r"-(\d+)\.webp$", f), f) for f in glob.glob(str(ROOT / f"assets/img/{name}-*.webp")))
+    return tuple(sorted((int(m.group(1)), f) for m, f in found if m))
+
+
 def responsive_images(doc):
     """Wrap local photos in <picture> with WebP variants (NAME-<width>.webp) when they exist."""
     def repl(m):
         name, rest = m.group(1), m.group(2)
-        variants = sorted(((int(re.search(r"-(\d+)\.webp$", f).group(1)), f) for f in glob.glob(str(ROOT / f"assets/img/{name}-*.webp"))))
+        variants = webp_variants(name)
         if len(variants) < 2:
             return m.group(0)
         srcset = ", ".join(f"assets/img/{Path(f).name} {w}w" for w, f in variants)
@@ -278,6 +286,10 @@ def pager_html(cur, total, href=None, label="Episode pages"):
 def build():
     site = load("site.json")
     eps = (fetch_episodes(site["rss_url"]) if site.get("rss_url") else None) or load("episodes.json")
+    if not eps and site.get("rss_url") and os.environ.get("NETLIFY") == "true":
+        # On Netlify a failed build leaves the last good deploy live. That beats publishing a site whose episode pages say
+        # "no episodes yet" because the Acast feed had a blip. Locally the build carries on so pages can still be previewed.
+        sys.exit("feed: no episodes from the feed or data/episodes.json; stopping so the live site keeps its episodes")
     eps = sorted(eps, key=lambda e: e.get("date", ""), reverse=True)
     posts = blog.load_posts()
     base_url = site["site_url"].rstrip("/")
@@ -328,7 +340,7 @@ def build():
         m = re.match(r"<!--meta\s*(.*?)-->\s*", text, re.S)
         if not m:
             sys.exit(f"{src.name}: missing <!--meta ... --> block")
-        meta = dict(l.split(":", 1) for l in m.group(1).strip().splitlines())
+        meta = {k.strip(): v for k, v in (l.split(":", 1) for l in m.group(1).strip().splitlines() if ":" in l)}
         body = text[m.end():]
         if src.name == "episodes.html":
             chunks = [eps[i:i + per_page] for i in range(0, len(eps), per_page)] or [[]]
@@ -387,9 +399,9 @@ def build():
             "post_title": esc(p["title"]), "post_tags": blog.tags_html(p), "post_cta": post_cta,
             "post_brand": blog.UDOKK_PILL if p["brand"] == "udokk" else "", "_theme": p["brand"] if p["brand"] == "udokk" else "",
             "post_byline": f'By {author_html} &middot; {blog.meta_line(p)}',
-            "post_image": (f'<figure class="post-image"><img src="{esc(p["image"], True)}" alt="{esc(p["image_alt"], True)}" width="1200" height="630"></figure>' if p["image"] else ""),
+            "post_image": (f'<figure class="post-image"><img src="{esc(p["image"], True)}" alt="{esc(p["image_alt"], True)}" width="1200" height="630" fetchpriority="high"></figure>' if p["image"] else ""),
             "post_body": p["body_html"], "post_nav": blog.post_nav_html(posts, i), "_depth": 1, "_og_type": "article",
-            "_url": f"{base_url}/{p['url']}" if base_url else "", "_og_image": img_abs, "_head_extra": head_extra,
+            "_url": f"{base_url}/{p['url']}" if base_url else "", "_og_image": img_abs, "_og_image_alt": p["image_alt"] if img_abs else "", "_head_extra": head_extra,
             "_crumbs": [("Home", f"{base_url}/"), ("Blog", f"{base_url}/blog/"), (p["title"], f"{base_url}/{p['url']}")],
             "_nodes": [node] if node else []}, 1))
     if posts and base_url:
@@ -422,7 +434,7 @@ def build():
 <meta property="og:description" content="{esc(meta["desc"].strip(), True)}">
 {f'<meta property="og:url" content="{url}">' if url and name != "404.html" else ""}
 <meta property="og:image" content="{og_img}">
-<meta property="og:image:alt" content="The Dokkcast, an evidence-led health podcast hosted by Dr Nara Daubeney, with two people in conversation in the studio">
+<meta property="og:image:alt" content="{esc(extra.get("_og_image_alt") or DEFAULT_OG_ALT, True)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(full_title, True)}">
 <meta name="twitter:description" content="{esc(meta["desc"].strip(), True)}">
