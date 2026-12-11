@@ -317,6 +317,7 @@ def build():
         "footer_nav": "\n".join(f'          <li><a href="{href_of(h)}">{t}</a></li>' for h, t in NAV + EXTRA_PAGES),
         "guest_showcase": guest_showcase_html(),
         "udokk_app_buttons": udokk_app_buttons,
+        "udokk_app_buttons_ghost": udokk_app_buttons.replace('class="btn"', 'class="btn ghost"').replace('Download on ', ''),
         "udokk_champions": champions_html(),
         "udokk_posts": ('<section style="padding-top:0"><div class="wrap"><span class="eyebrow">From the blog</span>'
                         '<h2>Udokk articles</h2><div class="post-grid">' + "".join(blog.card_html(p, "h3") for p in udokk_posts[:3]) +
