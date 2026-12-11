@@ -188,3 +188,13 @@
   from = "/team/"
   to = "/outreach-hq/team/"
   status = 301
+
+# Campaigns were split into two streams (11 Dec 2026)
+[[redirects]]
+  from = "/outreach-hq/campaigns/"
+  to = "/outreach-hq/campaigns/dokkcast/"
+  status = 301
+[[redirects]]
+  from = "/outreach-hq/campaigns"
+  to = "/outreach-hq/campaigns/dokkcast/"
+  status = 301

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaigns | Team</title>
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="theme-color" content="#0a0f2c">
+<link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon.svg?v=3" type="image/svg+xml">
+<style>
+@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(/assets/fonts/manrope-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:500;font-display:swap;src:url(/assets/fonts/manrope-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(/assets/fonts/manrope-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:800;font-display:swap;src:url(/assets/fonts/manrope-latin-800-normal.woff2) format("woff2")}
+/* Outreach HQ: same look as The Dokkcast (udokk gradient on navy, Manrope). Internal page: not indexed, not linked from the site. */
+:root{
+  --navy:#0a0f2c; --indigo:#251a63; --violet:#716be8; --blue:#5a99f5; --sky:#75c0fb; --ice:#a5d7ff;
+  --bg:#0a0f2c; --surface:rgba(255,255,255,.06); --surface-solid:#141a46; --ink:#eef2ff; --muted:#b4bddb; --line:rgba(165,215,255,.2);
+  --accent:var(--sky); --accent-soft:rgba(117,192,251,.14);
+  --amber:#f5c26b; --amber-soft:rgba(245,194,107,.14);
+  --good:#7be0a4; --good-soft:rgba(123,224,164,.14); --warn:#ffa57a; --warn-soft:rgba(255,165,122,.14);
+  --grad:linear-gradient(135deg,var(--violet),var(--blue) 55%,var(--sky));
+  --display:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif; --body:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;background:var(--navy)}
+body{margin:0;background:linear-gradient(180deg,var(--navy) 0,var(--indigo) 100%);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;min-height:100vh}
+.wrap{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:0;z-index:5;background:rgba(10,15,44,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:12px 6px}
+.brand .name{display:flex;align-items:center;gap:12px}
+.brand img{height:38px;width:auto}
+.brand h1{font-weight:800;font-size:1.3rem;margin:0;letter-spacing:-.01em}
+.brand h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.who{display:flex;gap:4px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:3px}
+.who button{border:0;background:transparent;color:var(--muted);font:700 .85rem var(--body);padding:6px 14px;border-radius:999px;cursor:pointer}
+.who button[aria-pressed="true"]{background:var(--grad);color:var(--navy)}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:700;font-size:.9rem;padding:10px 12px;border-bottom:2px solid transparent}
+nav.tabs a:hover{color:#fff}
+nav.tabs a[aria-current="page"]{color:#fff;border-color:var(--sky)}
+a{color:var(--sky)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+main{padding-block:24px 64px}
+section[data-view]{display:grid;gap:22px}
+h2{font-weight:800;font-size:1.7rem;line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h3{font-weight:800;font-size:1.15rem;margin:0}
+p{margin:0;max-width:65ch}
+.lead{color:var(--muted)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stack{display:grid;gap:12px}
+.pitch{border-left:4px solid var(--sky);background:var(--accent-soft);border-radius:0 14px 14px 0;padding:14px 16px}
+.pitch strong{display:block;font-weight:800;font-size:1.05rem;margin-bottom:2px}
+.targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.target{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.target b{display:block;font-weight:800;font-size:1.9rem;line-height:1.1;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.target span{font-size:.85rem;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.step{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.step input{width:20px;height:20px;margin-top:3px;accent-color:var(--sky)}
+.step label{cursor:pointer;min-width:0}
+.step label b{font-weight:700}
+.step label small{display:block;color:var(--muted);font-size:.9rem}
+.step .mins{font-variant-numeric:tabular-nums;font-size:.8rem;font-weight:700;color:var(--sky);background:var(--accent-soft);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.step.done{opacity:.6}.step.done label b{text-decoration:line-through}
+.step.break{background:var(--amber-soft);border-color:transparent}
+.step.break .mins{background:rgba(255,255,255,.08);color:var(--amber)}
+.progress{height:6px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--grad);width:0;transition:width .3s}
+@media (prefers-reduced-motion:reduce){.progress i{transition:none}html{scroll-behavior:auto}}
+.script{display:grid;gap:10px}
+.script blockquote{margin:0;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:12px;padding:12px 14px;white-space:pre-wrap}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btn{font:700 .9rem var(--body);border-radius:999px;padding:9px 18px;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink)}
+.btn:hover{background:rgba(255,255,255,.12)}
+.btn.primary{background:var(--grad);border-color:transparent;color:var(--navy)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.small{padding:5px 13px;font-size:.82rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+ul.plain{margin:0;padding-left:20px;display:grid;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.82rem;background:var(--accent-soft);color:var(--ice);border-radius:999px;padding:3px 11px;font-weight:600}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+tr:last-child td{border-bottom:0}
+.do td:first-child{color:var(--good)}.do td:last-child{color:var(--warn)}
+form.report{display:grid;gap:16px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:540px){.fields{grid-template-columns:1fr}}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font-weight:700;font-size:.9rem}
+.field .hint{font-size:.8rem;color:var(--muted)}
+input[type=number],input[type=date],input[type=text],textarea,select{font:inherit;color:var(--ink);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:9px 12px;width:100%;min-width:0}
+select option{background:var(--surface-solid);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.stepper{display:grid;grid-template-columns:42px 1fr 42px;gap:6px}
+.stepper button{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);border-radius:12px;font-size:1.2rem;cursor:pointer}
+.stepper input{text-align:center;font-variant-numeric:tabular-nums;font-weight:700}
+.feel{display:flex;gap:8px;flex-wrap:wrap}
+.feel label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600}
+.feel input{accent-color:var(--sky)}
+.status{font-size:.9rem;padding:10px 14px;border-radius:12px}
+.status.ok{background:var(--good-soft);color:var(--good)}
+.status.err{background:var(--warn-soft);color:var(--warn)}
+.status.info{background:var(--accent-soft);color:var(--ice)}
+.foot{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:.85rem}
+
+.wrap{max-width:1040px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.ccard{display:grid;gap:8px;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;text-decoration:none}
+.ccard:hover,.ccard[aria-current="true"]{border-color:var(--sky)}
+.ccard .kicker{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sky)}
+.ccard .kicker.udokk{color:var(--good)}
+.ccard b{font-size:1.1rem;font-weight:800;line-height:1.25}
+.ccard small{color:var(--muted)}
+.count{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;gap:4px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font:700 .85rem var(--body);padding:6px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--grad);color:var(--navy)}
+.spacer{flex:1}
+#detail{display:grid;gap:16px}
+.dhead{display:grid;gap:6px}
+.statusline{background:var(--amber-soft);color:var(--amber);border-radius:12px;padding:8px 12px;font-size:.92rem}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.gallery figure{margin:0;display:grid;gap:4px}
+.gallery img,.gallery video{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;background:#000}
+.gallery figcaption{font-size:.78rem;color:var(--muted)}
+.gallery a{font-size:.78rem}
+.posts{display:grid;gap:10px}
+.post{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px}
+.post.done{opacity:.65}
+.post .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.post .top b{font-weight:800}
+.post .tick{display:flex;gap:8px;align-items:center;font-weight:700;font-size:.9rem;cursor:pointer;margin-left:auto}
+.post .tick input{width:20px;height:20px;accent-color:var(--good)}
+.post .who{font-size:.8rem;color:var(--good)}
+.post blockquote{margin:0;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:12px;padding:12px 14px;white-space:pre-wrap;font-size:.92rem;max-height:280px;overflow:auto}
+.post .note{font-size:.85rem;color:var(--muted)}
+.chip.ch{background:rgba(255,255,255,.08);color:var(--ink)}
+.empty{color:var(--muted);padding:12px 0}
+</style>
+
+
+
+<style id="teamnav-css">
+.teamnav{background:#060a22;border-bottom:1px solid rgba(165,215,255,.2);font-family:Manrope,system-ui,sans-serif}
+.teamnav .in{max-width:1040px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+.teamnav .lbl{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8f9ac4;margin-right:8px;white-space:nowrap}
+.teamnav a{flex:none;color:#b4bddb;text-decoration:none;font-weight:700;font-size:.9rem;padding:11px 12px;border-bottom:3px solid transparent;white-space:nowrap}
+.teamnav a:hover{color:#fff}
+.teamnav a[aria-current="page"]{color:#fff;border-bottom-color:#75c0fb}
+.teamnav .site{margin-left:auto;font-weight:600;font-size:.85rem}
+.teamnav.sub{background:#0d1336}
+.teamnav.sub a{font-size:.85rem;padding:8px 12px}
+</style>
+</head>
+<body>
+<!--teamnav--><nav class="teamnav" aria-label="Team pages"><div class="in"><span class="lbl">Team</span><a href="/outreach-hq/team/">Hub</a><a href="/outreach-hq/campaigns/dokkcast/" aria-current="page">The Dokkcast</a><a href="/outreach-hq/campaigns/udokk/">Udokk</a><a href="/outreach-hq/social/">Social Media Management</a><a href="/outreach-hq/asset-guide/">Asset guide</a><a href="https://offcuts-posting-desk.netlify.app">Posting Desk ↗</a><a class="site" href="/">Back to website ↗</a></div></nav><!--/teamnav-->
+
+
+
+<header class="top"><div class="wrap"><div class="brand"><div class="name"><img src="/assets/img/udokk-logo.svg" alt="" width="34" height="38"><h1 id="stream-h1">Campaigns</h1></div>
+<span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn small" id="me-btn" type="button">Your name</button></span></div></div></header>
+<main class="wrap">
+<section class="stack" style="margin-bottom:20px">
+  <p class="lead" id="stream-lead"></p><p class="lead"> Open one to see its graphics, clips and every post with ready-to-copy text. Tick <b>Posted</b> when it's out: everyone on the team sees the tick and who did it.</p>
+  <div class="cgrid" id="cards"><p class="empty">Loading campaigns…</p></div>
+</section>
+<section class="panel" id="detail" hidden></section>
+</main>
+<footer class="foot wrap">Internal page. Not indexed and password protected. Clip files for upload are also on the <a href="https://offcuts-posting-desk.netlify.app" rel="noopener">Posting Desk</a>.</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const store = { get: (k) => { try { return localStorage.getItem(k) || ""; } catch { return ""; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+const STREAM = location.pathname.includes("/udokk") ? "udokk" : "episode";
+const S = { camps: [], ticks: {}, cur: "", filter: store.get("camp.filter") || "all", name: store.get("camp.name") };
+const tk = (c, p) => `${c}~${p}`;
+const nice = (iso) => iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+
+async function load() {
+  const [c, t] = await Promise.all([
+    fetch("/outreach-hq/campaigns/campaigns.json", { cache: "no-store" }).then((r) => r.json()),
+    fetch("/outreach-hq/api/ticks", { cache: "no-store" }).then((r) => r.ok ? r.json() : { ticks: {} }).catch(() => ({ ticks: {} })),
+  ]);
+  S.camps = c.campaigns.filter((x) => x.kind === STREAM).sort((a, b) => (b.date || "0").localeCompare(a.date || "0") || Number(b.episode || 0) - Number(a.episode || 0));
+  S.ticks = t.ticks || {};
+  S.cur = location.hash.slice(1);
+  render();
+}
+function progress(c) { const n = c.posts.length, d = c.posts.filter((p) => S.ticks[tk(c.id, p.id)]).length; return [d, n]; }
+function render() {
+  $("me-btn").textContent = S.name ? `Posting as ${S.name}` : "Your name";
+  $("cards").innerHTML = S.camps.length ? "" : `<p class="empty">No campaigns yet.</p>`;
+  if (S.camps.length) $("cards").innerHTML = S.camps.map((c) => {
+    const [d, n] = progress(c);
+    const kick = c.kind === "udokk" ? `<span class="kicker udokk">${esc(c.kicker || "Udokk")}</span>` : `<span class="kicker">Episode ${esc(c.episode)}</span>`;
+    return `<a class="ccard" href="#${esc(c.id)}" aria-current="${c.id === S.cur}">${kick}<b>${esc(c.guest)}</b><small>${esc(c.title)}${c.date ? " · " + nice(c.date) : ""}</small>
+      <div class="progress"><i style="width:${n ? (100 * d / n) : 0}%"></i></div><span class="count">${d} of ${n} posted</span></a>`;
+  }).join("");
+  const c = S.camps.find((x) => x.id === S.cur);
+  const det = $("detail");
+  if (!c) { det.hidden = true; return; }
+  det.hidden = false;
+  const [d, n] = progress(c);
+  let posts = c.posts;
+  if (S.filter === "todo") posts = posts.filter((p) => !S.ticks[tk(c.id, p.id)]);
+  if (S.filter === "done") posts = posts.filter((p) => S.ticks[tk(c.id, p.id)]);
+  det.innerHTML = `
+  <div class="dhead"><span class="eyebrow">${c.kind === "udokk" ? esc(c.kicker || "Udokk") : "Episode " + esc(c.episode)}</span>
+    <h2>${esc(c.guest)}: ${esc(c.title)}</h2>
+    <p class="lead">${esc(c.role)}${c.date ? " · " + nice(c.date) : ""}</p>
+    ${c.status ? `<p class="statusline">${esc(c.status)}</p>` : ""}
+    ${c.links.length ? `<div class="chips">${c.links.map((l) => `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>` : ""}
+  </div>
+  ${c.assets.length ? `<div class="stack"><h3>Graphics and clips</h3><div class="gallery">${c.assets.map((a) => a.type === "video"
+     ? `<figure><video controls preload="none" playsinline poster="${esc(a.poster || "")}"><source src="${esc(a.src)}" type="video/mp4"></video><figcaption>${esc(a.label)} · <a href="${esc(a.src)}" download>Download</a></figcaption></figure>`
+     : `<figure><a href="${esc(a.src)}" target="_blank" rel="noopener"><img src="${esc(a.src)}" alt="${esc(a.label)}" loading="lazy"></a><figcaption>${esc(a.label)} · <a href="${esc(a.src)}" download>Download</a></figcaption></figure>`).join("")}</div></div>` : ""}
+  <div class="stack"><div class="toolbar"><h3>Posts</h3><span class="count">${d} of ${n} posted</span><span class="spacer"></span>
+    <div class="seg" role="group" aria-label="Show">${[["all", "All"], ["todo", "To post"], ["done", "Posted"]].map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${S.filter === k}">${l}</button>`).join("")}</div></div>
+  <div class="posts">${posts.length ? posts.map((p) => postHtml(c, p)).join("") : `<p class="empty">${S.filter === "todo" ? "Everything here is posted." : "Nothing posted yet."}</p>`}</div></div>`;
+  det.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { S.filter = b.dataset.f; store.set("camp.filter", S.filter); render(); });
+  det.querySelectorAll("[data-copy]").forEach((b) => b.onclick = async () => {
+    const p = c.posts.find((x) => x.id === b.dataset.copy);
+    try { await navigator.clipboard.writeText(p.text); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy text", 1500); } catch { b.textContent = "Select and copy"; }
+  });
+  det.querySelectorAll("[data-tick]").forEach((i) => i.onchange = () => tick(c.id, i.dataset.tick, i.checked));
+}
+function postHtml(c, p) {
+  const t = S.ticks[tk(c.id, p.id)];
+  return `<article class="post${t ? " done" : ""}"><div class="top"><span class="chip ch">${esc(p.channel)}</span><b>${esc(p.label)}</b>
+    <label class="tick"><input type="checkbox" data-tick="${esc(p.id)}" ${t ? "checked" : ""}> Posted</label></div>
+    ${t ? `<span class="who">Posted by ${esc(t.name)} on ${nice(t.at)}</span>` : ""}
+    ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
+    ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url)} ↗</a>` : ""}
+    ${p.text ? `<blockquote>${esc(p.text)}</blockquote><div><button class="btn small" type="button" data-copy="${esc(p.id)}">Copy text</button></div>` : ""}
+  </article>`;
+}
+async function tick(cid, pid, done) {
+  if (done && !S.name) askName();
+  const key = tk(cid, pid), before = S.ticks[key];
+  if (done) S.ticks[key] = { name: S.name || "Someone", at: new Date().toISOString() }; else delete S.ticks[key];
+  render();
+  try {
+    const r = await fetch("/outreach-hq/api/ticks", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ campaign: cid, post: pid, name: S.name, done }) });
+    if (!r.ok) throw new Error();
+  } catch {
+    if (before) S.ticks[key] = before; else delete S.ticks[key];
+    render(); alert("That tick didn't save. Check your connection and try again.");
+  }
+}
+function askName() { const n = prompt("Your first name (shown next to posts you tick):", S.name || ""); if (n !== null) { S.name = n.trim().slice(0, 40); store.set("camp.name", S.name); render(); } }
+$("me-btn").onclick = askName;
+addEventListener("hashchange", () => { S.cur = location.hash.slice(1); render(); if (S.cur) $("detail").scrollIntoView({ behavior: "smooth" }); });
+document.title = (STREAM === "udokk" ? "Udokk campaigns" : "The Dokkcast campaigns") + " | Team";
+$("stream-h1").innerHTML = STREAM === "udokk" ? "Udokk <span>campaigns</span>" : "The Dokkcast <span>campaigns</span>";
+$("stream-lead").textContent = STREAM === "udokk"
+  ? "Udokk's own stream: Creator Champions, Udokk blog posts and app pushes. The aim is more health professionals posting on Udokk and more people downloading the app."
+  : "One campaign per episode guest: thumbnails, clips, launch posts, the guest's own post and the blog. Newest first.";
+load().catch(() => { $("cards").innerHTML = `<p class="empty">The campaigns couldn't load. Reload the page.</p>`; });
+</script>
+</body></html>

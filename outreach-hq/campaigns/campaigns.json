@@ -216,12 +216,12 @@
    "assets": [
     {
      "type": "image",
-     "src": "media/ep08-fiuza-16x9.webp",
+     "src": "/outreach-hq/campaigns/media/ep08-fiuza-16x9.webp",
      "label": "Thumbnail 16:9"
     },
     {
      "type": "image",
-     "src": "media/ep08-fiuza-square.webp",
+     "src": "/outreach-hq/campaigns/media/ep08-fiuza-square.webp",
      "label": "Thumbnail square"
     }
    ],
@@ -253,12 +253,12 @@
    "assets": [
     {
      "type": "image",
-     "src": "media/ep07-fiuza-16x9.webp",
+     "src": "/outreach-hq/campaigns/media/ep07-fiuza-16x9.webp",
      "label": "Thumbnail 16:9"
     },
     {
      "type": "image",
-     "src": "media/ep07-fiuza-square.webp",
+     "src": "/outreach-hq/campaigns/media/ep07-fiuza-square.webp",
      "label": "Thumbnail square"
     }
    ],
@@ -280,6 +280,7 @@
   {
    "id": "udokk-joe-manjaly",
    "kind": "udokk",
+   "kicker": "Creator Champion",
    "episode": "",
    "title": "Creator Champion",
    "guest": "Joe Manjaly",
@@ -295,27 +296,27 @@
    "assets": [
     {
      "type": "image",
-     "src": "../asset-guide/media/champion-01-cover.webp",
+     "src": "/outreach-hq/asset-guide/media/champion-01-cover.webp",
      "label": "Slide 1"
     },
     {
      "type": "image",
-     "src": "../asset-guide/media/champion-02-expertise.webp",
+     "src": "/outreach-hq/asset-guide/media/champion-02-expertise.webp",
      "label": "Slide 2"
     },
     {
      "type": "image",
-     "src": "../asset-guide/media/champion-03-educator.webp",
+     "src": "/outreach-hq/asset-guide/media/champion-03-educator.webp",
      "label": "Slide 3"
     },
     {
      "type": "image",
-     "src": "../asset-guide/media/champion-04-join.webp",
+     "src": "/outreach-hq/asset-guide/media/champion-04-join.webp",
      "label": "Slide 4"
     },
     {
      "type": "image",
-     "src": "../asset-guide/media/champion-05-story.webp",
+     "src": "/outreach-hq/asset-guide/media/champion-05-story.webp",
      "label": "Story"
     }
    ],
@@ -336,6 +337,106 @@
      "id": "site",
      "channel": "Website",
      "label": "Show Joe's card on the Udokk page",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "udokk-substack-for-medicine",
+   "kind": "udokk",
+   "kicker": "Udokk blog",
+   "episode": "",
+   "title": "The Substack for Medicine, Health and Wellness",
+   "guest": "Udokk for creators",
+   "role": "Recruits health professionals: free to join, paid subscriptions, Founder Creators",
+   "date": "2026-12-11",
+   "status": "Live on thedokkcast.com.",
+   "links": [
+    {
+     "label": "Blog post (live)",
+     "url": "/blog/udokk-substack-for-medicine.html"
+    }
+   ],
+   "assets": [
+    {
+     "type": "image",
+     "src": "/assets/img/udokk-creators-header-720.webp",
+     "label": "Blog header"
+    }
+   ],
+   "posts": [
+    {
+     "id": "blog",
+     "channel": "Website",
+     "label": "Blog post published",
+     "url": "/blog/udokk-substack-for-medicine.html"
+    },
+    {
+     "id": "share-li",
+     "channel": "LinkedIn",
+     "label": "Share with health professionals",
+     "text": ""
+    },
+    {
+     "id": "share-ig",
+     "channel": "Instagram",
+     "label": "Share on Instagram (link in bio)",
+     "text": ""
+    },
+    {
+     "id": "share-udokk",
+     "channel": "Udokk",
+     "label": "Share on Udokk",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "udokk-why-udokk-exists",
+   "kind": "udokk",
+   "kicker": "Udokk blog",
+   "episode": "",
+   "title": "Why Udokk Exists",
+   "guest": "Udokk for the public",
+   "role": "Health information you can trust, without the noise",
+   "date": "2026-12-11",
+   "status": "Live on thedokkcast.com.",
+   "links": [
+    {
+     "label": "Blog post (live)",
+     "url": "/blog/why-udokk-exists.html"
+    }
+   ],
+   "assets": [
+    {
+     "type": "image",
+     "src": "/assets/img/why-udokk-exists-header-720.webp",
+     "label": "Blog header"
+    }
+   ],
+   "posts": [
+    {
+     "id": "blog",
+     "channel": "Website",
+     "label": "Blog post published",
+     "url": "/blog/why-udokk-exists.html"
+    },
+    {
+     "id": "share-ig",
+     "channel": "Instagram",
+     "label": "Share on Instagram (link in bio)",
+     "text": ""
+    },
+    {
+     "id": "share-fb",
+     "channel": "Facebook",
+     "label": "Share on Facebook",
+     "text": ""
+    },
+    {
+     "id": "share-udokk",
+     "channel": "Udokk",
+     "label": "Share on Udokk",
      "text": ""
     }
    ]
