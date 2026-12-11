@@ -81,7 +81,8 @@ td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 <footer class="wrap wide foot">Admin only. Reports come from the team's End of day form.</footer>
 <script>
 (function(){
-  const PRODUCT = {Katie: "Udokk", Medha: "Dokkcast"};
+  const LEGACY = {Katie: "Udokk", Medha: "The Dokkcast"};   // reports sent before logins had no brand
+  const brandOf = rs => [...new Set(rs.map(r => r.brand || LEGACY[r.name]).filter(Boolean))].join(" · ");
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const pad = n => String(n).padStart(2, "0");
@@ -105,7 +106,9 @@ td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
     $("#wk-next").disabled = weekOffset >= 0;
     const inWeek = reports.filter(r => r.date >= days[0] && r.date <= days[4]);
     const score = $("#score"); score.innerHTML = "";
-    ["Katie","Medha"].forEach(name => {
+    const names = [...new Set(inWeek.map(r => r.name))].sort();
+    if (!names.length) score.innerHTML = '<div class="empty">Nobody has sent a report this week yet.</div>';
+    names.forEach(name => {
       const rs = inWeek.filter(r => r.name === name);
       const byDay = Object.fromEntries(rs.map(r => [r.date, r]));
       const sum = k => rs.reduce((a, r) => a + (Number(r[k]) || 0), 0);
@@ -113,7 +116,7 @@ td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
       const rate = dms ? Math.round(reps / dms * 100) + "%" : "\u2013";
       const card = document.createElement("div"); card.className = "card";
       card.innerHTML =
-        '<h3>' + esc(name) + '<small>' + esc(PRODUCT[name]) + '</small></h3>' +
+        '<h3>' + esc(name) + '<small>' + esc(brandOf(rs)) + '</small></h3>' +
         '<div class="days">' + days.map(d => { const r = byDay[d]; const cls = r ? (passes(r) ? "pass" : "miss") : ""; return '<span class="' + cls + '" title="' + fmtDay(d) + (r ? (passes(r) ? ": targets met" : ": below target") : ": no report") + '">' + fmtDay(d).slice(0,3) + '</span>'; }).join("") + '</div>' +
         '<dl class="kv">' +
           '<dt>Days on target</dt><dd>' + rs.filter(passes).length + ' / 5</dd>' +
@@ -129,7 +132,7 @@ td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
     const list = $("#report-list");
     if (failed){ list.innerHTML = '<div class="empty">Reports couldn\'t load. Check your connection and press Refresh.</div>'; return; }
     if (!loaded){ list.innerHTML = '<div class="empty">Loading\u2026</div>'; return; }
-    if (!inWeek.length){ list.innerHTML = '<div class="empty">No reports for this week yet. They appear here as soon as Katie or Medha sends the End of day form.</div>'; return; }
+    if (!inWeek.length){ list.innerHTML = '<div class="empty">No reports for this week yet. They appear here as soon as someone sends the End of day form in Outreach HQ.</div>'; return; }
     const rows = inWeek.slice().sort((a, b) => b.date.localeCompare(a.date) || a.name.localeCompare(b.name)).map(r => {
       const feelCls = r.feel === "Too much" ? "feel-too" : r.feel === "Easy" ? "feel-easy" : "feel-fine";
       const notes = [r.leads && ("Leads: " + r.leads), r.best && ("Best: " + r.best), r.problems && ("Problems: " + r.problems)].filter(Boolean).map(esc).join("<br>");
@@ -148,7 +151,7 @@ td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
     try {
       const res = await fetch("/outreach-hq/scorecard/data", {credentials: "same-origin", cache: "no-store"});
       if (!res.ok) throw new Error("HTTP " + res.status);
-      reports = ((await res.json()).reports || []).filter(r => r && typeof r.date === "string" && PRODUCT[r.name]);
+      reports = ((await res.json()).reports || []).filter(r => r && typeof r.date === "string" && typeof r.name === "string");
       loaded = true;
     } catch(e){ failed = true; }
     render();
