@@ -2,6 +2,7 @@
   <section class="hero post-hero">
     <div class="wrap narrow">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="blog/">Blog</a> / {{post_title}}</nav>
+      {{post_brand}}
       {{post_tags}}
       <h1>{{post_title}}</h1>
       <p class="byline">{{post_byline}}</p>
@@ -21,11 +22,7 @@
 
   <section style="padding-top:0">
     <div class="wrap narrow">
-      <div class="panel">
-        <h2>Listen to The Dokkcast</h2>
-        <p>Evidence-led conversations with eminent doctors, clinicians, researchers and healthcare specialists, hosted by Dr Nara Daubeney.</p>
-        <div class="btn-row">{{listen_buttons}}<a class="btn ghost" href="episodes.html">All episodes</a></div>
-      </div>
+      {{post_cta}}
       {{post_nav}}
     </div>
   </section>

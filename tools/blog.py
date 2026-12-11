@@ -3,7 +3,7 @@
 Dependency-free on purpose (the Netlify build only needs Python). Supported Markdown: headings, paragraphs, bullet and
 numbered lists, blockquotes, fenced code, horizontal rules, images, links, **bold**, *italic*, `code`.
 """
-import datetime, email.utils, html, math, re
+import datetime, email.utils, html, math, os, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -133,6 +133,11 @@ def md_to_html(text):
 
 
 # ------------------------------------------------------------------- posts
+# `brand:` in a post's front matter picks its look. dokkcast (the default) is the navy show branding; udokk is the
+# light Udokk variant (same gradient and type, on a pale paper ground) for posts that lead with the Udokk platform.
+BRANDS = ("dokkcast", "udokk")
+UDOKK_PILL = '<span class="brand-pill"><img src="assets/img/udokk-logo.svg" alt="" width="18" height="20">Udokk</span>'
+
 def _front_matter(raw):
     m = re.match(r"---\s*\n(.*?)\n---\s*\n?", raw, re.S)
     if not m:
@@ -156,8 +161,12 @@ def load_posts(today=None):
             title = meta["title"]
         except (KeyError, ValueError) as e:
             raise SystemExit(f"{f.name}: {e}. A post needs front matter with at least title and date (YYYY-MM-DD).")
-        if meta.get("draft", "").lower() in ("true", "yes", "1") or date > today:
+        # DOKKCAST_SHOW_DRAFTS=1 builds drafts too, for local previews only (never set it on Netlify)
+        if (meta.get("draft", "").lower() in ("true", "yes", "1") and not os.environ.get("DOKKCAST_SHOW_DRAFTS")) or date > today:
             continue
+        brand = meta.get("brand", "dokkcast").lower()
+        if brand not in BRANDS:
+            raise SystemExit(f"{f.name}: brand must be one of {', '.join(BRANDS)} (got '{brand}')")
         slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", f.stem)
         body_html = md_to_html(body)
         words = len(re.sub(r"<[^>]+>", " ", body_html).split())
@@ -168,7 +177,7 @@ def load_posts(today=None):
             "date_str": f"{date.day} {date.strftime('%B %Y')}", "author": meta.get("author", "The Dokkcast"),
             "description": excerpt, "tags": [t.strip() for t in meta.get("tags", "").split(",") if t.strip()],
             "image": meta.get("image", ""), "image_alt": meta.get("image_alt", ""), "seo_title": meta.get("seo_title", ""),
-            "body_html": body_html, "minutes": max(1, math.ceil(words / 200)),
+            "body_html": body_html, "brand": brand, "minutes": max(1, math.ceil(words / 200)),
         })
     return sorted(posts, key=lambda p: (p["date"], p["slug"]), reverse=True)
 
@@ -184,8 +193,9 @@ def tags_html(p):
 def card_html(p, heading="h2"):
     img = (f'<img src="{esc(p["image"], True)}" alt="" width="800" height="450" loading="lazy">' if p["image"]
            else '<span class="post-card-ph"><img src="assets/img/udokk-logo.svg" alt="" width="64" height="71"></span>')
-    return (f'<article class="post-card"><a class="post-card-img" href="{esc(p["url"], True)}" tabindex="-1" aria-hidden="true">{img}</a>'
-            f'<div class="post-card-body"><div class="meta">{meta_line(p)}</div>'
+    udokk = p["brand"] == "udokk"
+    return (f'<article class="post-card{" udokk" if udokk else ""}"><a class="post-card-img" href="{esc(p["url"], True)}" tabindex="-1" aria-hidden="true">{img}</a>'
+            f'<div class="post-card-body">{UDOKK_PILL if udokk else ""}<div class="meta">{meta_line(p)}</div>'
             f'<{heading} class="post-card-title"><a href="{esc(p["url"], True)}">{esc(p["title"])}</a></{heading}>'
             f'<p>{esc(p["description"])}</p>{tags_html(p)}</div></article>')
 

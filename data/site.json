@@ -2,6 +2,10 @@
   "show_name": "The Dokkcast",
   "site_url": "https://thedokkcast.com",
   "udokk_url": "https://udokk.com",
+  "udokk_app": {
+    "App Store": "https://apps.apple.com/gb/app/udokk/id6758215379",
+    "Google Play": "https://play.google.com/store/apps/details?id=com.udokk.app"
+  },
   "email": "damien.bidmead@udokk.com",
   "listen": {
     "Spotify": "https://open.spotify.com/show/033k0lirhJkDtO2IuuEDLF",

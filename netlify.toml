@@ -44,6 +44,14 @@
   to = "/partners.html"
   status = 301
 [[redirects]]
+  from = "/udokk"
+  to = "/udokk.html"
+  status = 301
+[[redirects]]
+  from = "/creators"
+  to = "/udokk.html"
+  status = 301
+[[redirects]]
   from = "/media-kit"
   to = "/media-kit.html"
   status = 301
