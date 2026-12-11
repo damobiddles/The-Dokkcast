@@ -1,0 +1,344 @@
+{
+ "updated": "2026-12-11",
+ "campaigns": [
+  {
+   "id": "ep19-ioannou",
+   "kind": "episode",
+   "episode": "19",
+   "title": "Is My Child's Fever Serious?",
+   "guest": "Dr Yiannis Ioannou",
+   "role": "Consultant paediatrician",
+   "date": "2026-12-15",
+   "status": "Releases Tue 15 Dec. Blog is already live; launch pack lands Mon 14 Dec.",
+   "links": [
+    {
+     "label": "Blog post (live)",
+     "url": "/blog/is-my-childs-fever-serious.html"
+    }
+   ],
+   "assets": [
+    {
+     "type": "image",
+     "src": "/assets/img/upcoming-guests-2-720.webp",
+     "label": "Blog header"
+    }
+   ],
+   "posts": [
+    {
+     "id": "blog",
+     "channel": "Website",
+     "label": "SEO blog post published",
+     "url": "/blog/is-my-childs-fever-serious.html",
+     "done_hint": "Live 11 Dec"
+    },
+    {
+     "id": "blog-li",
+     "channel": "LinkedIn",
+     "label": "Share the blog post on LinkedIn",
+     "text": ""
+    },
+    {
+     "id": "blog-udokk",
+     "channel": "Udokk",
+     "label": "Share the blog post on Udokk",
+     "text": ""
+    },
+    {
+     "id": "thumb",
+     "channel": "YouTube",
+     "label": "Thumbnail made and uploaded",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "ep18-deanfield",
+   "kind": "episode",
+   "episode": "18",
+   "title": "Can Weight-Loss Drugs Protect Your Heart?",
+   "guest": "Professor John Deanfield CBE",
+   "role": "Professor of Cardiology, UCL",
+   "date": "2026-12-01",
+   "status": "Clip captions drafted 11 Dec, waiting for Damien's go-ahead.",
+   "links": [
+    {
+     "label": "Blog post (live)",
+     "url": "/blog/why-you-cant-stop-eating-certain-foods.html"
+    }
+   ],
+   "assets": [
+    {
+     "type": "video",
+     "src": "/assets/video/john-deanfield-highlight.mp4",
+     "poster": "/assets/video/john-deanfield-highlight.jpg",
+     "label": "Clip: hyper-palatable foods (36 s, square)"
+    }
+   ],
+   "posts": [
+    {
+     "id": "blog",
+     "channel": "Website",
+     "label": "SEO blog post published",
+     "url": "/blog/why-you-cant-stop-eating-certain-foods.html"
+    },
+    {
+     "id": "clip-li",
+     "channel": "LinkedIn",
+     "label": "Hyper-palatable foods clip",
+     "text": "Can't stop at one biscuit? It isn't a willpower problem.\n\n\"Most people eat a certain amount and then they feel full. But if you eat food in a certain composition, it bypasses that and makes you want to continue to eat.\"\n\nThat's Professor John Deanfield CBE, Professor of Cardiology at UCL and a steering committee member of the SELECT trial, speaking to Dr Nara Daubeney on Episode 18 of The Dokkcast.\n\nWhole foods come with a built-in off switch: stomach stretch, satiety hormones like GLP-1, and the way the brain tires of the same taste. Many ultra-processed snacks are engineered to get around it, with salt, sugar and fat balanced so no single taste wears thin, and textures that melt before fullness signals catch up.\n\nKnowing that changes the question from \"why can't I stop?\" to \"what's in my cupboard?\"\n\n🎧 Full episode, \"Can Weight-Loss Drugs Protect Your Heart?\", on Apple Podcasts, Spotify and YouTube.\n📖 The science in plain English: thedokkcast.com/blog/why-you-cant-stop-eating-certain-foods.html\n\nFind more verified health voices on the Udokk app, available now on Apple and Google. udokk.com\n\n#Nutrition #Obesity #UltraProcessedFood #Cardiology #PublicHealth"
+    },
+    {
+     "id": "clip-ig",
+     "channel": "Instagram",
+     "label": "Hyper-palatable foods clip",
+     "text": "Can't stop at one crisp? It's not willpower. 🍪\n\nProfessor John Deanfield CBE, Professor of Cardiology at UCL, explains how salt, sugar, fat and texture are combined to get around your body's natural \"I'm full\" signal.\n\nFull conversation: Episode 18 of The Dokkcast, \"Can Weight-Loss Drugs Protect Your Heart?\" 🎧 Link in bio.\n\nFind more verified health voices on the Udokk app, free on Apple and Google. udokk.com\n\n#nutrition #ultraprocessedfood #healthyeating #obesity #cardiology #podcast #dokkcast #udokk"
+    },
+    {
+     "id": "clip-fb",
+     "channel": "Facebook",
+     "label": "Hyper-palatable foods clip",
+     "text": "Ever opened a packet of biscuits \"just for one\" and looked down to find it empty? You're not weak-willed.\n\nOn Episode 18 of The Dokkcast, cardiologist Professor John Deanfield CBE explains how many snack foods are built to bypass the signals that normally tell us we're full.\n\nWatch the clip, then listen to the full episode, \"Can Weight-Loss Drugs Protect Your Heart?\", on Apple Podcasts, Spotify or YouTube.\n\nRead more: thedokkcast.com/blog/why-you-cant-stop-eating-certain-foods.html\n\nFind more verified health voices on the Udokk app, available now on Apple and Google. udokk.com"
+    },
+    {
+     "id": "clip-th",
+     "channel": "Threads",
+     "label": "Hyper-palatable foods clip",
+     "text": "Can't stop at one crisp? It's not you, it's the recipe.\n\nCardiologist Professor John Deanfield CBE on how salt, sugar, fat and texture are combined to slip past your fullness cues. From Episode 18 of The Dokkcast.\n\nMore verified health voices on the Udokk app 👉 udokk.com"
+    },
+    {
+     "id": "clip-tt",
+     "channel": "TikTok",
+     "label": "Hyper-palatable foods clip",
+     "text": "It's not willpower. Some foods are designed to be hard to stop eating. 🍟 Professor John Deanfield CBE, cardiologist at UCL, explains on The Dokkcast Ep 18. Verified health info: Udokk app, link in bio.\n\n#nutrition #ultraprocessedfood #healthtok #doctorsoftiktok #weightloss #dokkcast\n\nSettings: public, duet and stitch on, direct post."
+    },
+    {
+     "id": "clip-yt",
+     "channel": "YouTube Shorts",
+     "label": "Hyper-palatable foods clip",
+     "text": "Title: Why you can't stop eating certain foods #shorts\n\nDescription:\nProfessor John Deanfield CBE, Professor of Cardiology at UCL, explains to Dr Nara Daubeney how hyper-palatable foods bypass your body's fullness signals.\n\nFrom Episode 18 of The Dokkcast, \"Can Weight-Loss Drugs Protect Your Heart?\"\n\nRead more: thedokkcast.com/blog/why-you-cant-stop-eating-certain-foods.html\n\nDokkcast is the podcast from Udokk, the home of verified health information. Download the Udokk app on the Apple App Store or Google Play, or visit udokk.com.\n\nThis clip is general information and not individual medical advice.\n\nSettings: public, added to the Dokkcast playlist."
+    }
+   ]
+  },
+  {
+   "id": "ep16-langley",
+   "kind": "episode",
+   "episode": "16",
+   "title": "Prostate Cancer, Explained (Part 1)",
+   "guest": "Professor Steve Langley",
+   "role": "Professor of Urology, University of Surrey; consultant urologist, Royal Surrey County Hospital",
+   "date": "2026-11-16",
+   "status": "Full launch pack. Check quoted phrases against the final audio before posting.",
+   "links": [
+    {
+     "label": "Episode on Acast",
+     "url": "https://shows.acast.com/the-dokkcast/episodes/prostate-cancer-explained-psa-mri-and-biopsy-with-professor"
+    }
+   ],
+   "assets": [],
+   "posts": [
+    {
+     "id": "li",
+     "channel": "LinkedIn",
+     "label": "Dokkcast LinkedIn post",
+     "text": "Early prostate cancer usually causes no symptoms at all.\n\nThat's the uncomfortable starting point of this week's Dokkcast. If you can't feel it, how would you know?\n\nDr Nara Daubeney sat down with Professor Steve Langley, consultant urologist at the Royal Surrey County Hospital, to follow one man's journey from a PSA blood test to a diagnosis.\n\nThree things stood out:\n\n🔹 A raised PSA doesn't always mean cancer. A larger prostate makes more PSA, so what's normal depends on the man.\n🔹 MRI has changed everything. In Professor Langley's 18,000-man screening pilot, more than half the men avoided a biopsy because of it.\n🔹 Biopsies no longer go through the rectum. Today's approach goes through the skin, often under local anaesthetic, and most men drive themselves home.\n\nPart 1 is out now. Part 2, on treatment and brachytherapy, lands next week.\n\n🎧 Listen to the full episode: [link]\n📲 Find more verified health voices on the Udokk app, available now on Apple and Google. udokk.com\n\n#TheDokkcast #Udokk #ProstateCancer #Urology #MensHealth #VerifiedHealth"
+    },
+    {
+     "id": "guest",
+     "channel": "Guest",
+     "label": "Send Professor Langley his LinkedIn draft",
+     "text": "I recently joined Dr Nara Daubeney on The Dokkcast to talk about something I've spent most of my career on: finding prostate cancer early, and finding the right cancers.\n\nEarly prostate cancer rarely causes symptoms, so the PSA test still matters. But how we act on a raised PSA has changed enormously. MRI now lets us see whether a biopsy is needed at all, and when it is, we can take it through the skin rather than through the rectum, usually under local anaesthetic.\n\nIn Part 1 we walk through that journey step by step: PSA, MRI, biopsy, and what the results mean. Part 2, on treatment, is out next week.\n\nIf you're a man in your 50s or older, or you love one, it's 30 minutes well spent.\n\nListen here: [link]\n\nThe Dokkcast is the podcast from Udokk, a platform where only verified health professionals can post. udokk.com\n\n#TheDokkcast #Udokk #ProstateCancer #Urology"
+    },
+    {
+     "id": "ig",
+     "channel": "Instagram",
+     "label": "Feed post",
+     "text": "No symptoms doesn't mean no cancer. 🩺\n\nEarly prostate cancer usually doesn't cause any symptoms, which is why so many men only find out after a PSA blood test.\n\nIn Episode 16 of The Dokkcast, Dr Nara Daubeney talks to Professor Steve Langley, consultant urologist at the Royal Surrey County Hospital, about what happens after that test.\n\nWhat a modern diagnosis can look like:\n1️⃣ A PSA blood test\n2️⃣ An MRI scan, before any biopsy\n3️⃣ A biopsy only if the MRI suggests one is needed, now taken through the skin, not the rectum\n\nHaving a PSA test soon? The NHS advises avoiding ejaculation and vigorous exercise for 48 hours beforehand, and telling your GP if you might have a urine infection. Both can push your PSA up.\n\n🔖 Save this for someone who needs it.\n\n🎧 Full episode: link in bio. Part 2, on treatment, is out next week.\n📲 Find more verified health voices on the Udokk app, free on the App Store and Google Play. udokk.com\n\nGeneral information only, not a substitute for advice from your doctor.\n\n#TheDokkcast #Udokk #ProstateCancer #PSATest #MensHealth #ProstateCancerAwareness #Urology #VerifiedHealth #HealthPodcast #NHS #Movember"
+    },
+    {
+     "id": "ig-car",
+     "channel": "Instagram",
+     "label": "Carousel slide text",
+     "text": "1. No symptoms doesn't mean no cancer.\n2. Early prostate cancer rarely causes symptoms. A PSA blood test is often how it's found.\n3. A raised PSA isn't a diagnosis. A bigger prostate makes more PSA, and normal levels rise with age.\n4. MRI comes first now. In one 18,000-man pilot, more than half avoided a biopsy.\n5. Prostate Cancer, Explained, with Professor Steve Langley. Episode 16 of The Dokkcast. Link in bio."
+    },
+    {
+     "id": "clipA",
+     "channel": "Clips",
+     "label": "Clip A: The game changer was MRI",
+     "note": "Edit 11:57–13:35 (raw ~10:30–12:27). Overdiagnosis, men treated \"for a disease that was never gonna do them any harm\", then MRI and the 18,000-man pilot. Strongest hook and the most surprising fact.",
+     "text": "For years, PSA testing found prostate cancers that would never have caused harm, and men lived with the side effects of treating them. Professor Steve Langley, consultant urologist at the Royal Surrey County Hospital, explains how MRI changed that. Full episode of The Dokkcast linked in comments. Find more verified health voices on the Udokk app. udokk.com #TheDokkcast #Udokk #ProstateCancer"
+    },
+    {
+     "id": "clipB",
+     "channel": "Clips",
+     "label": "Clip B: Through the skin, not the rectum",
+     "note": "Edit 19:21–21:41, trim to ~90s (raw ~18:59–20:08, then the \"no worse than going to the dentist… you can drive there\" line at ~20:54–21:16). Practical, reassuring, and Steve pioneered the technique.",
+     "text": "A prostate biopsy used to mean needles through the rectum, and a real risk of infection. Professor Steve Langley explains why that's changed, and why most men can now drive themselves home afterwards. Full episode linked in comments. udokk.com #TheDokkcast #Udokk #ProstateCancer"
+    },
+    {
+     "id": "clipC",
+     "channel": "Clips",
+     "label": "Clip C: Before your PSA test",
+     "note": "Edit 23:48–24:42 (raw ~22:40–23:29). Short, useful, very shareable. Note: the raw transcript drops words here, so confirm in the audio exactly what Steve lists before the caption names it.",
+     "text": "Having a PSA test? A few simple things can give a falsely high reading, and send you for scans you didn't need. Professor Steve Langley explains how to prepare. Full episode linked in comments. udokk.com #TheDokkcast #Udokk #PSATest"
+    },
+    {
+     "id": "clipD",
+     "channel": "Clips",
+     "label": "Clip D: Why you won't feel it",
+     "note": "Edit 06:31–07:58 (raw ~05:24–06:50). Early prostate cancer causes no symptoms. Good opener for Movember timing.",
+     "text": "Early prostate cancer usually causes no symptoms at all. So how would you know? Professor Steve Langley on The Dokkcast. Full episode linked in comments. udokk.com #TheDokkcast #Udokk #MensHealth"
+    },
+    {
+     "id": "clipE",
+     "channel": "Clips",
+     "label": "Clip E (backup): A big prostate means a bigger PSA",
+     "note": "Edit 13:35–14:35 (raw ~12:27–13:26). Why a PSA of up to 10 can be normal for a man with a large prostate, and age-adjusted PSA.",
+     "text": ""
+    },
+    {
+     "id": "udokk",
+     "channel": "Udokk",
+     "label": "Udokk platform post",
+     "text": "A raised PSA isn't a diagnosis. In Episode 16 of The Dokkcast, consultant urologist Professor Steve Langley explains why a larger prostate can mean a higher PSA that's still normal, and how MRI now helps more than half of men in his screening pilot avoid a biopsy. Part 1 of 2, out now: [link]"
+    }
+   ]
+  },
+  {
+   "id": "ep08-fiuza",
+   "kind": "episode",
+   "episode": "8",
+   "title": "Episode 8",
+   "guest": "Marcela Fiuza",
+   "role": "Second appearance on the show",
+   "date": "",
+   "status": "Thumbnails ready.",
+   "links": [],
+   "assets": [
+    {
+     "type": "image",
+     "src": "media/ep08-fiuza-16x9.webp",
+     "label": "Thumbnail 16:9"
+    },
+    {
+     "type": "image",
+     "src": "media/ep08-fiuza-square.webp",
+     "label": "Thumbnail square"
+    }
+   ],
+   "posts": [
+    {
+     "id": "yt-thumb",
+     "channel": "YouTube",
+     "label": "Thumbnail uploaded to YouTube",
+     "text": ""
+    },
+    {
+     "id": "app-thumb",
+     "channel": "Udokk",
+     "label": "Thumbnail added in the Udokk app",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "ep07-fiuza",
+   "kind": "episode",
+   "episode": "7",
+   "title": "Episode 7",
+   "guest": "Marcela Fiuza",
+   "role": "",
+   "date": "",
+   "status": "Thumbnails ready.",
+   "links": [],
+   "assets": [
+    {
+     "type": "image",
+     "src": "media/ep07-fiuza-16x9.webp",
+     "label": "Thumbnail 16:9"
+    },
+    {
+     "type": "image",
+     "src": "media/ep07-fiuza-square.webp",
+     "label": "Thumbnail square"
+    }
+   ],
+   "posts": [
+    {
+     "id": "yt-thumb",
+     "channel": "YouTube",
+     "label": "Thumbnail uploaded to YouTube",
+     "text": ""
+    },
+    {
+     "id": "app-thumb",
+     "channel": "Udokk",
+     "label": "Thumbnail added in the Udokk app",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "udokk-joe-manjaly",
+   "kind": "udokk",
+   "episode": "",
+   "title": "Creator Champion",
+   "guest": "Joe Manjaly",
+   "role": "Consultant Otologist, Auditory Implant & ENT Surgeon (@earsurgeonjoe)",
+   "date": "2026-12-11",
+   "status": "Draft, waiting for Damien's approval. Don't post yet.",
+   "links": [
+    {
+     "label": "Udokk page",
+     "url": "/udokk.html"
+    }
+   ],
+   "assets": [
+    {
+     "type": "image",
+     "src": "../asset-guide/media/champion-01-cover.webp",
+     "label": "Slide 1"
+    },
+    {
+     "type": "image",
+     "src": "../asset-guide/media/champion-02-expertise.webp",
+     "label": "Slide 2"
+    },
+    {
+     "type": "image",
+     "src": "../asset-guide/media/champion-03-educator.webp",
+     "label": "Slide 3"
+    },
+    {
+     "type": "image",
+     "src": "../asset-guide/media/champion-04-join.webp",
+     "label": "Slide 4"
+    },
+    {
+     "type": "image",
+     "src": "../asset-guide/media/champion-05-story.webp",
+     "label": "Story"
+    }
+   ],
+   "posts": [
+    {
+     "id": "ig",
+     "channel": "Instagram",
+     "label": "Carousel post",
+     "text": "Udokk Creator Champion: Joe Manjaly 👂\n\nJoe is a Consultant Otologist, Auditory Implant & ENT Surgeon, and Clinical Lead for Adult ENT at the Royal National ENT Hospital & University College London Hospitals.\n\nHe specialises in stapedectomy under sedation and in cochlear, middle ear & bone conduction implantation for adults & children. He's the author of popular trainee textbooks including ‘ENT OSCEs’ & ‘Advanced ENT Training’ (CRC Press), a council member for the British Society of Otology, and he creates educational content as @earsurgeonjoe.\n\nAre you a health professional with something worth sharing? Join Joe on Udokk, the verified home for health professionals’ content. It's free to join, and you can earn from subscriptions. Link in bio, or udokk.com.\n\nFrom the team behind The Dokkcast 🎙️\n\n#Udokk #ENT #Otology #CochlearImplant #MedEd #HealthcareProfessionals #VerifiedHealth #TheDokkcast"
+    },
+    {
+     "id": "story",
+     "channel": "Instagram",
+     "label": "Story",
+     "text": ""
+    },
+    {
+     "id": "site",
+     "channel": "Website",
+     "label": "Show Joe's card on the Udokk page",
+     "text": ""
+    }
+   ]
+  }
+ ]
+}
