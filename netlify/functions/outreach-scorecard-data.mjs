@@ -1,5 +1,5 @@
-// Returns all saved reports (newest first) for the admin scorecard. GET /outreach-hq/scorecard/data
-// Needs a team login (netlify/shared/team-auth.mjs).
+// Returns all saved reports (newest first) for the scorecard. GET /outreach-hq/scorecard/data
+// Needs the team password (netlify/shared/team-auth.mjs).
 import { getStore } from "@netlify/blobs";
 import { verify, unauthorised } from "../shared/team-auth.mjs";
 

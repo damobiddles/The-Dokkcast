@@ -48,10 +48,10 @@
 
 
 
-<script src="/outreach-hq/team.js?v=3"></script>
+<script src="/outreach-hq/team.js?v=4"></script>
 </head>
 <body>
-<!--teamnav--><nav class="teamnav" aria-label="Team pages"><div class="in"><span class="lbl">Team</span><a href="/outreach-hq/team/">Hub</a><a href="/outreach-hq/campaigns/dokkcast/">The Dokkcast</a><a href="/outreach-hq/campaigns/udokk/" aria-current="page">Udokk</a><a href="/outreach-hq/social/">Social Media Management</a><a href="/outreach-hq/asset-guide/">Asset guide</a><a href="/outreach-hq/desk/">Posting Desk ↗</a><a class="site" href="/">Website ↗</a><span class="me" id="team-me"></span></div></nav><script>document.querySelectorAll(".teamnav [aria-current=page]").forEach(function(a){a.scrollIntoView({block:"nearest",inline:"center"})})</script><!--/navscript--><!--/teamnav-->
+<!--teamnav--><nav class="teamnav" aria-label="Team pages"><div class="in"><span class="lbl">Team</span><a href="/outreach-hq/team/">Hub</a><a href="/outreach-hq/campaigns/dokkcast/">The Dokkcast</a><a href="/outreach-hq/campaigns/udokk/" aria-current="page">Udokk</a><a href="/outreach-hq/social/">Social Media Management</a><a href="/outreach-hq/asset-guide/">Asset guide</a><a href="/outreach-hq/desk/">Posting Desk ↗</a><a class="site" href="/">Website ↗</a></div></nav><script>document.querySelectorAll(".teamnav [aria-current=page]").forEach(function(a){a.scrollIntoView({block:"nearest",inline:"center"})})</script><!--/navscript--><!--/teamnav-->
 
 
 
@@ -66,35 +66,34 @@
 <main class="wrap">
 <section class="stack" style="margin-bottom:22px">
   <p class="lead" id="stream-lead"></p>
-  <p class="lead">Open a campaign for its graphics, clips and every post with ready-to-copy text. Tap <b>I'll do this</b> so everyone knows it's yours, then <b>Mark as posted</b> and paste the link to the live post.</p>
+  <p class="lead">Open a campaign for its graphics, clips and every post with ready-to-copy text. When something is out, tap <b>Mark as posted</b> (pasting the link to the live post is optional).</p>
   <div class="cgrid" id="cards" aria-live="polite"><p class="empty">Loading campaigns…</p></div>
 </section>
 <section class="panel" id="detail" hidden tabindex="-1" aria-labelledby="detail-h"></section>
 </main>
-<footer class="foot wrap">Internal page. Not indexed, and only people with a team login can open it. Clip files for upload are also on the <a href="/outreach-hq/desk/" rel="noopener">Posting Desk</a>.</footer>
+<footer class="foot wrap">Internal page. Not indexed, and only people with the team password can open it. Clip files for upload are also on the <a href="/outreach-hq/desk/" rel="noopener">Posting Desk</a>.</footer>
 <script>
 (() => {
 "use strict";
-const { esc, nice, api, toast, me, visible, isDraft, tickOf } = window.Team;
+const { esc, nice, api, toast, isDraft, tickOf } = window.Team;
 const STREAM = location.pathname.includes("/udokk") ? "udokk" : "episode";
 const $ = (id) => document.getElementById(id);
 const store = { get: (k) => { try { return localStorage.getItem(k) || ""; } catch { return ""; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 const FILTERS = ["all", "todo", "done"];
-const S = { all: [], camps: [], ticks: {}, approvals: {}, user: null, cur: "", filter: FILTERS.includes(store.get("camp.filter")) ? store.get("camp.filter") : "all", busy: new Set(), urlFor: "" };
+const S = { all: [], camps: [], ticks: {}, approvals: {}, cur: "", filter: FILTERS.includes(store.get("camp.filter")) ? store.get("camp.filter") : "all", busy: new Set(), urlFor: "" };
 const isExternal = (u) => /^https?:/i.test(u);
 
 async function loadTicks() {
   try { const d = await api("/outreach-hq/api/ticks"); S.ticks = d.ticks || {}; S.approvals = d.approvals || {}; return true; } catch { return false; }
 }
 async function load() {
-  const [data, ok, user] = await Promise.all([fetch("/outreach-hq/campaigns/campaigns.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(); return r.json(); }), loadTicks(), me]);
-  S.user = user;
+  const [data, ok] = await Promise.all([fetch("/outreach-hq/campaigns/campaigns.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(); return r.json(); }), loadTicks()]);
   S.all = Array.isArray(data.campaigns) ? data.campaigns : [];
-  if (!ok) toast("Claims and ticks couldn't load. Reload to try again.", true);
+  if (!ok) toast("Posted ticks couldn't load. Reload to try again.", true);
   pick(); route(false);
 }
 function pick() {
-  S.camps = S.all.filter((x) => x.kind === STREAM && visible(x, S.approvals, S.user))
+  S.camps = S.all.filter((x) => x.kind === STREAM)
     .sort((a, b) => (b.date || "0").localeCompare(a.date || "0") || Number(b.episode || 0) - Number(a.episode || 0));
 }
 function route(scroll) {
@@ -105,7 +104,7 @@ function route(scroll) {
   renderCards(); renderDetail();
   if (scroll && S.cur) { const d = $("detail"); d.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); d.focus({ preventScroll: true }); }
 }
-const done = (c, p) => !!tickOf(S.ticks, c.id, p.id).postedBy;
+const done = (c, p) => tickOf(S.ticks, c.id, p.id).posted;
 const progress = (c) => [c.posts.filter((p) => done(c, p)).length, c.posts.length];
 const kicker = (c) => c.kind === "udokk" ? `<span class="kicker udokk">${esc(c.kicker || "Udokk")}</span>` : `<span class="kicker">Episode ${esc(c.episode)}</span>`;
 
@@ -114,7 +113,7 @@ function renderCards() {
   if (!S.camps.length) { el.innerHTML = `<p class="empty">No campaigns in this stream yet.</p>`; return; }
   el.innerHTML = S.camps.map((c) => {
     const [d, n] = progress(c);
-    const draft = isDraft(c, S.approvals) ? `<span class="state draft">Waiting for approval</span>` : "";
+    const draft = isDraft(c, S.approvals) ? `<span class="state draft">Draft: waiting for approval</span>` : "";
     return `<a class="ccard" href="#${esc(c.id)}"${c.id === S.cur ? ' aria-current="true"' : ""}>${kicker(c)}<b>${esc(c.guest)}</b>
       <small>${esc(c.title)}${c.date ? " · " + nice(c.date) : ""}</small>${draft}
       <div class="progress" role="progressbar" aria-label="Posted" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${d}"><i style="width:${n ? (100 * d) / n : 0}%"></i></div>
@@ -131,10 +130,10 @@ function renderDetail() {
   const det = $("detail"), c = S.camps.find((x) => x.id === S.cur);
   if (!c) { det.hidden = true; det.innerHTML = ""; return; }
   det.hidden = false;
-  const admin = S.user && S.user.role === "admin", draft = isDraft(c, S.approvals);
-  const approval = c.state === "draft" && admin
-    ? `<div class="statusline row">${draft ? "Hidden from the team until you approve it." : `Approved by ${esc(S.approvals[c.id].by)} on ${nice(S.approvals[c.id].at)}. The team can see it.`}
-        <button class="btn small ${draft ? "primary" : ""}" type="button" data-approve="${draft ? "approve" : "hide"}">${draft ? "Approve for the team" : "Hide again"}</button></div>` : "";
+  const draft = isDraft(c, S.approvals);
+  const approval = c.state === "draft"
+    ? `<div class="statusline row">${draft ? "Draft from the Monday launch pack. Check it, then approve it to add its posts to the hub's to-dos." : `Approved${S.approvals[c.id].at ? " on " + nice(S.approvals[c.id].at) : ""}. Its posts are on the hub's to-dos.`}
+        <button class="btn small ${draft ? "primary" : ""}" type="button" data-approve="${draft ? "approve" : "hide"}">${draft ? "Approve" : "Back to draft"}</button></div>` : "";
   det.innerHTML = `
   <div class="dhead"><div class="row"><span class="eyebrow">${c.kind === "udokk" ? esc(c.kicker || "Udokk") : "Episode " + esc(c.episode)}</span><a class="btn small" href="#">Close</a></div>
     <h2 id="detail-h">${esc(c.guest)}: ${esc(c.title)}</h2>
@@ -150,28 +149,18 @@ function renderDetail() {
   renderPosts();
 }
 function stateHtml(c, p) {
-  const t = tickOf(S.ticks, c.id, p.id), u = S.user || {}, admin = u.role === "admin", busy = S.busy.has(`${c.id}~${p.id}`) ? " disabled" : "";
-  const mineClaim = t.claimedByUser === u.username, minePost = t.postedByUser === u.username;
-  if (t.postedBy) {
-    return `<span class="state posted">Posted by ${esc(t.postedBy)}${t.postedAt ? " · " + nice(t.postedAt) : ""}</span>
+  const t = tickOf(S.ticks, c.id, p.id), busy = S.busy.has(`${c.id}~${p.id}`) ? " disabled" : "";
+  if (t.posted) {
+    return `<span class="state posted">Posted${t.postedAt ? " · " + nice(t.postedAt) : ""}</span>
       ${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">View live post ↗</a>` : ""}
-      ${minePost || admin || !t.postedByUser ? `<button class="btn link small" type="button" data-act="unposted"${busy}>Undo</button>` : ""}`;
+      <button class="btn link small" type="button" data-act="unposted"${busy}>Undo</button>`;
   }
   if (S.urlFor === p.id) {
-    return `<form class="urlform" data-urlform="${esc(p.id)}"><label class="sr-only" for="url-${esc(p.id)}">Link to the live post</label>
-      <input type="url" id="url-${esc(p.id)}" required placeholder="Paste the link to the live post (https://…)" inputmode="url">
+    return `<form class="urlform" data-urlform="${esc(p.id)}"><label class="sr-only" for="url-${esc(p.id)}">Link to the live post (optional)</label>
+      <input type="url" id="url-${esc(p.id)}" placeholder="Link to the live post (optional)" inputmode="url">
       <button class="btn primary small" type="submit"${busy}>Save</button><button class="btn small" type="button" data-act="cancel-url">Cancel</button></form>`;
   }
-  if (t.claimedBy && !mineClaim) {
-    return `<span class="state claimed">${esc(t.claimedBy)} is doing this</span>${admin ? `<button class="btn link small" type="button" data-act="unclaim"${busy}>Release</button>` : ""}
-      <button class="btn small" type="button" data-act="ask-url"${busy}>Mark as posted</button>`;
-  }
-  if (mineClaim) {
-    return `<span class="state mine">You're doing this</span><button class="btn primary small" type="button" data-act="ask-url"${busy}>Mark as posted</button>
-      <button class="btn link small" type="button" data-act="unclaim"${busy}>Release</button>`;
-  }
-  return `<span class="state open">Not claimed</span><button class="btn primary small" type="button" data-act="claim"${busy}>I'll do this</button>
-    <button class="btn small" type="button" data-act="ask-url"${busy}>Mark as posted</button>`;
+  return `<button class="btn primary small" type="button" data-act="ask-url"${busy}>Mark as posted</button>`;
 }
 function postHtml(c, p) {
   return `<article class="post${done(c, p) ? " done" : ""}" data-post="${esc(p.id)}"><div class="top"><span class="chip ch">${esc(p.channel)}</span><b>${esc(p.label)}</b></div>
@@ -198,8 +187,7 @@ async function act(cid, pid, action, extra = {}) {
   try {
     const res = await api("/outreach-hq/api/ticks", { action, campaign: cid, post: pid, ...extra });
     if (res.tick && Object.keys(res.tick).length) S.ticks[key] = res.tick; else delete S.ticks[key];
-    if (action === "posted") { S.urlFor = ""; toast("Marked as posted. Thanks!"); }
-    if (action === "claim") toast("It's yours. Everyone can see you're doing it.");
+    if (action === "posted") { S.urlFor = ""; toast("Marked as posted."); }
   } catch (e) {
     if (e.data && e.data.tick) S.ticks[key] = e.data.tick;
     toast(e.message, true);
@@ -213,7 +201,7 @@ $("detail").addEventListener("click", async (e) => {
   if (f) { S.filter = f.dataset.f; store.set("camp.filter", S.filter); renderPosts(); return; }
   const ap = e.target.closest("[data-approve]");
   if (ap) {
-    try { await api("/outreach-hq/api/ticks", { action: ap.dataset.approve, campaign: S.cur }); await loadTicks(); toast(ap.dataset.approve === "approve" ? "Approved: the team can see it now." : "Hidden from the team."); renderDetail(); renderCards(); }
+    try { await api("/outreach-hq/api/ticks", { action: ap.dataset.approve, campaign: S.cur }); await loadTicks(); toast(ap.dataset.approve === "approve" ? "Approved: its posts are on the hub's to-dos now." : "Back to draft."); renderDetail(); renderCards(); }
     catch (err) { toast(err.message, true); }
     return;
   }

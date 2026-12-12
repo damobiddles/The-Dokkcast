@@ -1,4 +1,4 @@
-// Shared helpers for the team pages: who is signed in, the API, toasts and campaign post states.
+// Shared helpers for the team pages: the API, toasts and campaign post states.
 (() => {
   "use strict";
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -20,25 +20,16 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => { toastEl.className = "toast" + (err ? " err" : ""); }, err ? 4500 : 2000);
   }
 
-  const me = api("/outreach-hq/api/me").catch(() => null);
-  const ready = new Promise((ok) => document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", ok, { once: true }) : ok());
-  Promise.all([me, ready]).then(([u]) => {
-    const slot = document.getElementById("team-me");
-    if (!slot || !u) return;
-    slot.innerHTML = (u.role === "admin" ? `<a href="/outreach-hq/admin/"${location.pathname.startsWith("/outreach-hq/admin") ? ' aria-current="page"' : ""}>Admin</a>` : "") + `<span class="who-chip" title="Signed in as ${esc(u.username)}">${esc(u.name)}</span>`;
-  });
-
   // ---- campaigns ----
-  const visible = (c, approvals, user) => c.state !== "draft" || !!approvals[c.id] || (user && user.role === "admin");
+  // Drafts (from the Monday launch pack) wait for approval; everyone with the team password can see and approve them.
   const isDraft = (c, approvals) => c.state === "draft" && !approvals[c.id];
-  // older ticks were saved as {name, at}
+  // A post counts as posted when it has a tick. Older ticks were saved as {name, at} or {postedBy, postedAt, ...}.
   function tickOf(ticks, cid, pid) {
     const t = ticks[`${cid}~${pid}`];
     if (!t) return {};
-    if (t.name && !t.postedBy) return { postedBy: t.name, postedAt: t.at };
-    return t;
+    return { postedAt: t.postedAt || t.at || "", url: t.url || "", posted: !!(t.postedAt || t.postedBy || t.at || t.name) };
   }
   const streamPath = (c) => `/outreach-hq/campaigns/${c.kind === "udokk" ? "udokk" : "dokkcast"}/#${encodeURIComponent(c.id)}`;
 
-  window.Team = { esc, nice, api, toast, me, visible, isDraft, tickOf, streamPath };
+  window.Team = { esc, nice, api, toast, isDraft, tickOf, streamPath };
 })();
