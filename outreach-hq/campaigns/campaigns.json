@@ -74,6 +74,36 @@
     },
     {
      "type": "image",
+     "src": "/outreach-hq/campaigns/media/ep19-ioannou-alt-feed-4x5.jpg",
+     "label": "Alt (studio photo): feed post 4:5"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/ep19-ioannou-alt-quote-4x5.jpg",
+     "label": "Alt (studio photo): quote post 4:5"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/ep19-ioannou-alt-square-1x1.jpg",
+     "label": "Alt (studio photo): square 1:1"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/ep19-ioannou-alt-story-9x16.jpg",
+     "label": "Alt (studio photo): story 9:16"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/ep19-ioannou-alt-landscape-1200x627.jpg",
+     "label": "Alt (studio photo): LinkedIn / Facebook"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/ep19-ioannou-alt-16x9.jpg",
+     "label": "Alt (studio photo): 16:9 thumbnail"
+    },
+    {
+     "type": "image",
      "src": "/assets/img/upcoming-guests-2-720.webp",
      "label": "Blog header"
     }
