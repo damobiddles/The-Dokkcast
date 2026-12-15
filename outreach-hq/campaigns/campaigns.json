@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-15",
  "campaigns": [
   {
    "id": "ep19-ioannou",
@@ -9,7 +9,7 @@
    "guest": "Dr Yiannis Ioannou",
    "role": "Consultant paediatrician",
    "date": "2026-12-15",
-   "status": "Releases Tue 15 Dec. Blog is already live; launch pack lands Mon 14 Dec.",
+   "status": "Out today (Tue 15 Dec). Graphics ready: Instagram carousel, quote post, story, LinkedIn/Facebook image and thumbnails.",
    "links": [
     {
      "label": "Blog post (live)",
@@ -17,6 +17,61 @@
     }
    ],
    "assets": [
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/ep19-ioannou-carousel-01-cover.jpg",
+     "label": "Instagram carousel 1/6: cover"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/ep19-ioannou-carousel-02-number.jpg",
+     "label": "Instagram carousel 2/6"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/ep19-ioannou-carousel-03-babies.jpg",
+     "label": "Instagram carousel 3/6"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/ep19-ioannou-carousel-04-whole-child.jpg",
+     "label": "Instagram carousel 4/6"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/ep19-ioannou-carousel-05-safety-net.jpg",
+     "label": "Instagram carousel 5/6"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/ep19-ioannou-carousel-06-listen.jpg",
+     "label": "Instagram carousel 6/6: listen + app"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/ep19-ioannou-post-quote.jpg",
+     "label": "Quote post (4:5)"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/ep19-ioannou-story-out-now.jpg",
+     "label": "Instagram/Facebook story (9:16)"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/ep19-ioannou-landscape-linkedin-facebook.jpg",
+     "label": "LinkedIn / Facebook image"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/ep19-ioannou-youtube-app-thumbnail.jpg",
+     "label": "Thumbnail 16:9 (YouTube + Udokk app)"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/ep19-ioannou-thumbnail-square.jpg",
+     "label": "Thumbnail square"
+    },
     {
      "type": "image",
      "src": "/assets/img/upcoming-guests-2-720.webp",
@@ -47,6 +102,40 @@
      "id": "thumb",
      "channel": "YouTube",
      "label": "Thumbnail made and uploaded",
+     "text": ""
+    },
+    {
+     "id": "ig-carousel",
+     "channel": "Instagram",
+     "label": "Carousel: Is my child's fever serious? (6 slides)",
+     "note": "Upload carousel slides 1 to 6 in order.",
+     "text": "Is my child's fever serious? 🌡️\n\nIt's the question behind so many 2am worries in winter. In Episode 19 of The Dokkcast, Dr Nara Daubeney talks to consultant paediatrician Dr Yiannis Ioannou about what to look for.\n\nWhat he checks beyond the thermometer:\n1️⃣ Colour: are they pale, or is a rash appearing?\n2️⃣ Alertness: are they still playing, or feeding if they're a baby?\n3️⃣ Breathing: is it very fast, or noisier than usual?\n4️⃣ Drinking and weeing: are they having wees or wet nappies?\n\nAnd one rule that doesn't bend: a baby three months or under with a temperature of 38°C or more needs urgent assessment.\n\n🔖 Save this for the next fever.\n\n🎧 Full episode: link in bio.\n📲 Find more verified health voices on the Udokk app, free on the App Store and Google Play. udokk.com\n\nGeneral information only, not a substitute for advice from your doctor. If you're worried about your child, call NHS 111, or 999 in an emergency.\n\n#TheDokkcast #Udokk #ChildHealth #Paediatrics #Parenting #Fever #WinterIllness #NHS #VerifiedHealth"
+    },
+    {
+     "id": "ig-story",
+     "channel": "Instagram",
+     "label": "Story: episode out now",
+     "note": "Use the 9:16 story graphic. Add a link sticker to the episode.",
+     "text": ""
+    },
+    {
+     "id": "ig-quote",
+     "channel": "Instagram",
+     "label": "Quote post: \"Parents know their children much better than we do.\"",
+     "note": "Use the quote post graphic. Can also go on Threads.",
+     "text": ""
+    },
+    {
+     "id": "fb-launch",
+     "channel": "Facebook",
+     "label": "Episode out now post",
+     "note": "Use the LinkedIn / Facebook image.",
+     "text": "Episode 19 of The Dokkcast is out now: Is my child's fever serious?\n\nDr Nara Daubeney is joined by Dr Yiannis Ioannou, consultant general paediatrician and founder of Childhealthy, to talk through fevers, coughs and colds, tummy bugs, rashes, meningitis and measles, and how parents can tell when something needs checking.\n\nHis starting point: \"Parents know their children much better than we do.\"\n\nListen and read the guide: https://thedokkcast.com/blog/is-my-childs-fever-serious.html?utm_source=facebook&utm_medium=social&utm_campaign=ep19\n\nGeneral information only, not a substitute for advice from your doctor. If you're worried about your child, call NHS 111, or 999 in an emergency."
+    },
+    {
+     "id": "app-thumb",
+     "channel": "Udokk",
+     "label": "Thumbnail added in the Udokk app",
      "text": ""
     }
    ],
