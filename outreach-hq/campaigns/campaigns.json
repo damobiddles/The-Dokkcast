@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-17",
  "campaigns": [
   {
    "id": "ep19-ioannou",
@@ -414,6 +414,71 @@
     }
    ],
    "state": "live"
+  },
+  {
+   "id": "udokk-sara-moscatelli",
+   "kind": "udokk",
+   "kicker": "Creator Champion",
+   "episode": "",
+   "title": "Creator Champion",
+   "guest": "Sara Moscatelli",
+   "role": "Cardiologist & Researcher: paediatric cardiology, inherited cardiovascular diseases & cardiovascular imaging",
+   "date": "2026-12-17",
+   "status": "Draft, waiting for Damien's approval and Sara's photo. Don't post yet.",
+   "links": [
+    {
+     "label": "Udokk page",
+     "url": "/udokk.html"
+    }
+   ],
+   "assets": [
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/udokk-sara-moscatelli-carousel-01-cover.jpg",
+     "label": "Slide 1"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/udokk-sara-moscatelli-carousel-02-expertise.jpg",
+     "label": "Slide 2"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/udokk-sara-moscatelli-carousel-03-research.jpg",
+     "label": "Slide 3"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/udokk-sara-moscatelli-carousel-04-join.jpg",
+     "label": "Slide 4"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/udokk-sara-moscatelli-story-9x16.jpg",
+     "label": "Story"
+    }
+   ],
+   "posts": [
+    {
+     "id": "ig",
+     "channel": "Instagram",
+     "label": "Carousel post",
+     "text": "Udokk Creator Champion: Sara Moscatelli 🫀\n\nSara is a London-based cardiologist and researcher specialising in paediatric cardiology, inherited cardiovascular diseases and cardiovascular imaging.\n\nShe trained in cardiology at the University of Genoa, completed fellowships at IRCCS Giannina Gaslini and the Royal Brompton & Harefield hospitals, and is a Research Fellow at UCL's Institute of Cardiovascular Science and Great Ormond Street Hospital. She has authored 30+ peer-reviewed papers and is a Junior Councillor of the Association for European Paediatric and Congenital Cardiology.\n\nAre you a health professional with something worth sharing? Join Sara on Udokk, the verified home for health professionals’ content. It's free to join, and you can earn from subscriptions. Link in bio, or udokk.com.\n\nFrom the team behind The Dokkcast 🎙️\n\n#Udokk #Cardiology #PaediatricCardiology #CardiacImaging #CongenitalHeartDisease #WomenInCardiology #HealthcareProfessionals #VerifiedHealth #TheDokkcast"
+    },
+    {
+     "id": "story",
+     "channel": "Instagram",
+     "label": "Story",
+     "text": ""
+    },
+    {
+     "id": "site",
+     "channel": "Website",
+     "label": "Show Sara's card on the Udokk page",
+     "text": ""
+    }
+   ],
+   "state": "draft"
   },
   {
    "id": "udokk-joe-manjaly",
