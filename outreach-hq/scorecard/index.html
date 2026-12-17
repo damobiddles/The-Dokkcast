@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outreach scorecard | Udokk</title>
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="theme-color" content="#0a0f2c">
+<link rel="icon" href="../../favicon.ico?v=3" sizes="32x32">
+<link rel="icon" href="../../assets/img/favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=3">
+<link rel="stylesheet" href="/outreach-hq/team.css?v=2">
+<style>
+.weeknav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.weeknav b{font-variant-numeric:tabular-nums}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px}
+.card h3 small{font-size:.85rem;color:var(--muted);font-weight:500;margin-left:6px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:.92rem;margin:0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.pill{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pill.pass{background:var(--good-soft);color:var(--good)}
+.pill.miss{background:var(--warn-soft);color:var(--warn)}
+.pill.feel-too{background:var(--warn-soft);color:var(--warn)}
+.pill.feel-fine{background:var(--accent-soft);color:var(--ice)}
+.pill.feel-easy{background:var(--good-soft);color:var(--good)}
+.days{display:flex;gap:6px}
+.days span{flex:1;text-align:center;font-size:.72rem;font-weight:700;border-radius:8px;padding:6px 0;background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--line)}
+.days span.pass{background:var(--good-soft);color:var(--good);border-color:transparent}
+.days span.miss{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.empty{border:1px dashed var(--line);border-radius:18px;padding:22px;text-align:center;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.wide{max-width:1000px}
+@media (prefers-reduced-motion:reduce){.progress i{transition:none}html{scroll-behavior:auto}}
+@media (max-width:540px){.fields{grid-template-columns:1fr}}
+</style>
+
+
+
+<script src="/outreach-hq/team.js?v=4"></script>
+</head>
+<body>
+<!--teamnav--><nav class="teamnav" aria-label="Team pages"><div class="in"><span class="lbl">Team</span><a href="/outreach-hq/team/">Hub</a><a href="/outreach-hq/campaigns/dokkcast/">The Dokkcast</a><a href="/outreach-hq/campaigns/udokk/">Udokk</a><a href="/outreach-hq/social/" aria-current="page">Social Media Management</a><a href="/outreach-hq/asset-guide/">Asset guide</a><a href="/outreach-hq/desk/">Posting Desk ↗</a><a class="site" href="/">Website ↗</a></div></nav><nav class="teamnav sub" aria-label="Social Media Management"><div class="in"><span class="lbl">Social Media Management</span><a href="/outreach-hq/">Outreach HQ</a><a href="/outreach-hq/scorecard/" aria-current="page">Scorecard</a></div></nav><script>document.querySelectorAll(".teamnav [aria-current=page]").forEach(function(a){a.scrollIntoView({block:"nearest",inline:"center"})})</script><!--/navscript--><!--/teamnav-->
+
+
+
+
+
+
+
+
+
+<header class="top">
+  <div class="wrap wide">
+    <div class="brand">
+      <div class="name"><img src="../../assets/img/udokk-logo.svg" alt="" width="34" height="38"><h1>Outreach <span>scorecard</span></h1></div>
+      
+    </div>
+  </div>
+</header>
+<main class="wrap wide">
+<section data-view="reports">
+  <div class="stack">
+    <h2>Weekly scorecard</h2>
+    <p class="lead">A day passes when 10 Instagram DMs, 10 Instagram comments and 10 TikTok comments are logged. Check "how it felt" too: two "too much" days in a week means ease off.</p>
+  </div>
+  <div class="weeknav">
+    <button class="btn small" type="button" id="wk-prev">Previous week</button>
+    <b id="wk-label">This week</b>
+    <button class="btn small" type="button" id="wk-next">Next week</button>
+    <button class="btn small" type="button" id="refresh">Refresh</button>
+  </div>
+  <div class="score" id="score"></div>
+  <div class="stack">
+    <h3>Daily reports</h3>
+    <div id="report-list"></div>
+  </div>
+</section>
+</main>
+<footer class="wrap wide foot">Reports come from the team's End of day form.</footer>
+<script>
+(function(){
+  const LEGACY = {Katie: "Udokk", Medha: "The Dokkcast"};   // reports sent before logins had no brand
+  const brandOf = rs => [...new Set(rs.map(r => r.brand || LEGACY[r.name]).filter(Boolean))].join(" · ");
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const pad = n => String(n).padStart(2, "0");
+  const iso = d => d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());
+  const fmtDay = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d).toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short"}); };
+  const passes = r => r.igDms >= 10 && r.igComments >= 10 && r.ttComments >= 10;
+  let reports = [], weekOffset = 0, loaded = false, failed = false;
+
+  function monday(offset){
+    const d = new Date(); d.setHours(0,0,0,0);
+    const dow = (d.getDay() + 6) % 7; d.setDate(d.getDate() - dow + offset * 7); return d;
+  }
+  $("#wk-prev").addEventListener("click", () => { weekOffset--; render(); });
+  $("#wk-next").addEventListener("click", () => { if (weekOffset < 0){ weekOffset++; render(); } });
+  $("#refresh").addEventListener("click", load);
+
+  function render(){
+    const mon = monday(weekOffset);
+    const days = [...Array(5)].map((_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); return iso(d); });
+    $("#wk-label").textContent = "Week of " + fmtDay(days[0]);
+    $("#wk-next").disabled = weekOffset >= 0;
+    const inWeek = reports.filter(r => r.date >= days[0] && r.date <= days[4]);
+    const score = $("#score"); score.innerHTML = "";
+    const names = [...new Set(inWeek.map(r => r.name))].sort();
+    if (!names.length) score.innerHTML = '<div class="empty">Nobody has sent a report this week yet.</div>';
+    names.forEach(name => {
+      const rs = inWeek.filter(r => r.name === name);
+      const byDay = Object.fromEntries(rs.map(r => [r.date, r]));
+      const sum = k => rs.reduce((a, r) => a + (Number(r[k]) || 0), 0);
+      const dms = sum("igDms"), reps = sum("replies");
+      const rate = dms ? Math.round(reps / dms * 100) + "%" : "\u2013";
+      const card = document.createElement("div"); card.className = "card";
+      card.innerHTML =
+        '<h3>' + esc(name) + '<small>' + esc(brandOf(rs)) + '</small></h3>' +
+        '<div class="days">' + days.map(d => { const r = byDay[d]; const cls = r ? (passes(r) ? "pass" : "miss") : ""; return '<span class="' + cls + '" title="' + fmtDay(d) + (r ? (passes(r) ? ": targets met" : ": below target") : ": no report") + '">' + fmtDay(d).slice(0,3) + '</span>'; }).join("") + '</div>' +
+        '<dl class="kv">' +
+          '<dt>Days on target</dt><dd>' + rs.filter(passes).length + ' / 5</dd>' +
+          '<dt>Instagram DMs</dt><dd>' + dms + ' / 50</dd>' +
+          '<dt>Instagram comments</dt><dd>' + sum("igComments") + ' / 50</dd>' +
+          '<dt>TikTok comments</dt><dd>' + sum("ttComments") + ' / 50</dd>' +
+          '<dt>Reply rate</dt><dd>' + rate + '</dd>' +
+          '<dt>Interested leads</dt><dd>' + sum("interested") + '</dd>' +
+          '<dt>"Too much" days</dt><dd>' + rs.filter(r => r.feel === "Too much").length + '</dd>' +
+        '</dl>';
+      score.appendChild(card);
+    });
+    const list = $("#report-list");
+    if (failed){ list.innerHTML = '<div class="empty">Reports couldn\'t load. Check your connection and press Refresh.</div>'; return; }
+    if (!loaded){ list.innerHTML = '<div class="empty">Loading\u2026</div>'; return; }
+    if (!inWeek.length){ list.innerHTML = '<div class="empty">No reports for this week yet. They appear here as soon as someone sends the End of day form in Outreach HQ.</div>'; return; }
+    const rows = inWeek.slice().sort((a, b) => b.date.localeCompare(a.date) || a.name.localeCompare(b.name)).map(r => {
+      const feelCls = r.feel === "Too much" ? "feel-too" : r.feel === "Easy" ? "feel-easy" : "feel-fine";
+      const notes = [r.leads && ("Leads: " + r.leads), r.best && ("Best: " + r.best), r.problems && ("Problems: " + r.problems)].filter(Boolean).map(esc).join("<br>");
+      return '<tr><td>' + fmtDay(r.date) + '</td><td>' + esc(r.name) + '</td>' +
+        '<td><span class="pill ' + (passes(r) ? "pass" : "miss") + '">' + (passes(r) ? "On target" : "Below") + '</span></td>' +
+        '<td class="num">' + (r.igDms|0) + ' / ' + (r.igComments|0) + ' / ' + (r.ttComments|0) + '</td>' +
+        '<td class="num">' + (r.replies|0) + '</td><td class="num">' + (r.interested|0) + '</td>' +
+        '<td><span class="pill ' + feelCls + '">' + esc(r.feel || "Fine") + '</span></td>' +
+        '<td style="min-width:220px">' + (notes || '<span class="lead">\u2013</span>') + '</td></tr>';
+    }).join("");
+    list.innerHTML = '<div class="tablewrap"><table><thead><tr><th>Day</th><th>Who</th><th>Targets</th><th>IG DMs / IG comm. / TT comm.</th><th>Replies</th><th>Leads</th><th>Felt</th><th>Notes</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+
+  async function load(){
+    failed = false;
+    try {
+      const res = await fetch("/outreach-hq/scorecard/data", {credentials: "same-origin", cache: "no-store"});
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      reports = ((await res.json()).reports || []).filter(r => r && typeof r.date === "string" && typeof r.name === "string");
+      loaded = true;
+    } catch(e){ failed = true; }
+    render();
+  }
+  render(); load();
+})();
+</script>
+</body>
+</html>

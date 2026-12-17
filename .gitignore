@@ -1,0 +1,7 @@
+*.pyc
+.DS_Store
+__pycache__/
+promo-output/
+node_modules/
+.env
+*.env

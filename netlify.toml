@@ -1,0 +1,200 @@
+# Netlify settings for The Dokkcast. The pages are rebuilt from the Acast feed and the blog on every deploy.
+[build]
+  # Rebuilds the pages from the Acast feed on every deploy. The build never fails if the feed is down.
+  command = "python3 tools/build.py"
+  publish = "."
+
+  [build.environment]
+    NODE_VERSION = "22"   # the Outreach HQ functions use @netlify/blobs, which needs Node 22.12 or newer
+
+# One canonical address for each page: send www to the main domain, and common short or extensionless
+# addresses to the real page, so typed or shared links never hit a 404.
+[[redirects]]
+  from = "https://www.thedokkcast.com/*"
+  to = "https://thedokkcast.com/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 301
+[[redirects]]
+  from = "/episodes"
+  to = "/episodes.html"
+  status = 301
+[[redirects]]
+  from = "/guests"
+  to = "/guests.html"
+  status = 301
+[[redirects]]
+  from = "/guest"
+  to = "/guests.html"
+  status = 301
+[[redirects]]
+  from = "/partners"
+  to = "/partners.html"
+  status = 301
+[[redirects]]
+  from = "/sponsors"
+  to = "/partners.html"
+  status = 301
+[[redirects]]
+  from = "/udokk"
+  to = "/udokk.html"
+  status = 301
+[[redirects]]
+  from = "/creators"
+  to = "/udokk.html"
+  status = 301
+[[redirects]]
+  from = "/media-kit"
+  to = "/media-kit.html"
+  status = 301
+[[redirects]]
+  from = "/mediakit"
+  to = "/media-kit.html"
+  status = 301
+[[redirects]]
+  from = "/press"
+  to = "/media-kit.html"
+  status = 301
+[[redirects]]
+  from = "/dr-nara-daubeney"
+  to = "/dr-nara-daubeney.html"
+  status = 301
+[[redirects]]
+  from = "/dr-nara"
+  to = "/dr-nara-daubeney.html"
+  status = 301
+[[redirects]]
+  from = "/nara"
+  to = "/dr-nara-daubeney.html"
+  status = 301
+
+# The John Deanfield announcement moved when the episode came out.
+[[redirects]]
+  from = "/blog/coming-soon-professor-john-deanfield.html"
+  to = "/blog/how-did-we-get-here-rise-of-obesity-uk.html"
+  status = 301
+
+# Keep source folders out of the public site.
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/node_modules/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/package.json"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/pages/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/partials/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tools/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/content/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/templates/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/data/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/promo/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, noimageindex"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/favicon.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/outreach-hq/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive, noimageindex"
+    Cache-Control = "no-cache"
+
+# Short address for the team hub (password protected by netlify/edge-functions/team-gate.js)
+[[redirects]]
+  from = "/team"
+  to = "/outreach-hq/team/"
+  status = 301
+[[redirects]]
+  from = "/team/"
+  to = "/outreach-hq/team/"
+  status = 301
+
+# Campaigns were split into two streams (11 Dec 2026)
+[[redirects]]
+  from = "/outreach-hq/campaigns/"
+  to = "/outreach-hq/campaigns/dokkcast/"
+  status = 301
+[[redirects]]
+  from = "/outreach-hq/campaigns"
+  to = "/outreach-hq/campaigns/dokkcast/"
+  status = 301
