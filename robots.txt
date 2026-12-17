@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://thedokkcast.com/sitemap.xml
