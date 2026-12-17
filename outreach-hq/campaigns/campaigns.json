@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-17",
  "campaigns": [
   {
    "id": "ep19-ioannou",
@@ -410,6 +410,65 @@
      "id": "app-thumb",
      "channel": "Udokk",
      "label": "Thumbnail added in the Udokk app",
+     "text": ""
+    }
+   ],
+   "state": "live"
+  },
+  {
+   "id": "udokk-sara-moscatelli",
+   "kind": "udokk",
+   "kicker": "Creator Champion",
+   "episode": "",
+   "title": "Creator Champion",
+   "guest": "Sara Moscatelli",
+   "role": "Cardiologist & Researcher (@moscatelli on Udokk)",
+   "date": "2026-12-17",
+   "status": "Approved by Damien 17 Dec. Ready to post.",
+   "links": [
+    {
+     "label": "Udokk page",
+     "url": "/udokk.html"
+    }
+   ],
+   "assets": [
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/udokk-sara-moscatelli-carousel-01-cover.jpg",
+     "label": "Slide 1"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/udokk-sara-moscatelli-carousel-02-expertise.jpg",
+     "label": "Slide 2"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/udokk-sara-moscatelli-carousel-03-research.jpg",
+     "label": "Slide 3"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/udokk-sara-moscatelli-carousel-04-join.jpg",
+     "label": "Slide 4"
+    },
+    {
+     "type": "image",
+     "src": "/outreach-hq/campaigns/media/udokk-sara-moscatelli-story-9x16.jpg",
+     "label": "Story"
+    }
+   ],
+   "posts": [
+    {
+     "id": "ig",
+     "channel": "Instagram",
+     "label": "Carousel post",
+     "text": "Udokk Creator Champion: Dr Sara Moscatelli 🫀\n\nMeet Sara, @moscatelli on Udokk. She's a London-based cardiologist and researcher specialising in paediatric cardiology, inherited cardiovascular diseases and cardiovascular imaging.\n\nShe trained in cardiology at the University of Genoa, completed fellowships at IRCCS Giannina Gaslini and the Royal Brompton & Harefield hospitals, and is now a Research Fellow at UCL's Institute of Cardiovascular Science and Great Ormond Street Hospital. She has written more than 30 peer-reviewed papers and is a Junior Councillor of the Association for European Paediatric and Congenital Cardiology.\n\nThank you, Sara, for sharing your expertise on Udokk. Clinicians like you are the reason people can find heart health information they can actually trust. 💙\n\nAre you a health professional with something worth sharing? Join Sara on Udokk, the verified home for health professionals’ content. It's free to join, and you can earn from subscriptions. Link in bio, or udokk.com.\n\nFrom the team behind The Dokkcast 🎙️\n\n#Udokk #Cardiology #PaediatricCardiology #CardiacImaging #CongenitalHeartDisease #WomenInCardiology #HealthcareProfessionals #VerifiedHealth #TheDokkcast"
+    },
+    {
+     "id": "story",
+     "channel": "Instagram",
+     "label": "Story",
      "text": ""
     }
    ],
