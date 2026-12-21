@@ -58,9 +58,11 @@ h2{font-size:30px;line-height:1.2;margin:6px 0 8px;font-weight:800;letter-spacin
 .gfx figcaption{padding:10px 12px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
 .gfx figcaption a{font-weight:800;text-decoration:none;font-size:12px;white-space:nowrap}
 .gfx .wide{grid-column:span 2}
-.clip{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start}
+.clip{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start}
 .clip .n{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase}
 .clip blockquote{margin:6px 0 8px;font-size:17px;font-weight:700;line-height:1.35}
+.clip video{width:100%;aspect-ratio:9/16;border-radius:12px;background:#000;display:block;object-fit:cover}
+.clip .dl{display:inline-block;margin-top:10px;font-weight:800;font-size:13px;text-decoration:none}
 .clip .ph{aspect-ratio:9/16;border-radius:12px;background:linear-gradient(160deg,#20286a,#10153a);border:1px solid var(--line);display:grid;place-items:center;text-align:center;font-size:20px;color:var(--mute)}
 .clips{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .post{position:relative}
@@ -109,7 +111,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   nav.jump{display:none}
   .gfx .wide{grid-column:span 1}
   .signoff .row{grid-template-columns:1fr}
-  .clip{grid-template-columns:84px 1fr}
+  .clip{grid-template-columns:110px 1fr}
 }
 </style>
 </head>
@@ -169,7 +171,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="clips"><div class="wrap">
   <div class="eyebrow">3 · Clips</div>
   <h2>The moments we'll share as short videos</h2>
-  <p class="sub">Each clip runs about a minute, with subtitles, for Instagram Reels, TikTok, YouTube Shorts and LinkedIn. These are the moments we've picked, and the videos will appear here as they're finished. If there's one you'd rather we didn't use, just say so below.</p>
+  <p class="sub">Each clip runs about a minute, with subtitles, for Instagram Reels, TikTok, YouTube Shorts and LinkedIn. Here are the moments we've picked. Tap to play. If there's one you'd rather we didn't use, just say so below.</p>
   <div class="clips" id="cliplist"></div>
 </div></section>
 
@@ -187,14 +189,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
   <div class="kit">
     <div>
-      <h3 style="margin:0 0 10px;font-size:22px">One download, everything in it</h3>
+      <h3 style="margin:0 0 10px;font-size:22px">Everything in two downloads</h3>
       <ul>
+        <li>All 9 clips, vertical and subtitled, ready for Reels, TikTok and Shorts</li>
         <li>All the graphics: carousel, quote post, story, YouTube and square thumbnails, LinkedIn/Facebook image</li>
         <li>Every caption from this page, as a text file</li>
         <li>Key facts, links, tags and a suggested posting plan</li>
       </ul>
     </div>
-    <div style="text-align:right"><a class="btn" href="jess-wright-dokkcast-social-kit.zip" download>Download social kit (.zip)</a><p class="small" style="margin:10px 0 0">About 1.5 MB</p></div>
+    <div style="text-align:right"><a class="btn" href="jess-wright-dokkcast-social-kit.zip" download>Graphics &amp; captions (.zip)</a><p class="small" style="margin:8px 0 14px">About 1.5 MB</p><a class="btn ghost" href="jess-wright-dokkcast-clips.zip" download>All 9 clips (.zip)</a><p class="small" style="margin:8px 0 0">About 75 MB, vertical 1080×1920</p></div>
   </div>
 
   <div class="grid2" style="margin-top:24px">
@@ -223,8 +226,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <tr><th>When</th><th>What</th><th>Where</th></tr>
       <tr><td><b>Launch day</b></td><td>Story with the “Out now” graphic and a link sticker, then the carousel or quote post with the feed caption</td><td>Instagram, Facebook</td></tr>
       <tr><td><b>Launch day</b></td><td>LinkedIn post with the landscape graphic</td><td>LinkedIn</td></tr>
-      <tr><td><b>The next day</b></td><td>Share or remix our “Never ignore your gut” clip</td><td>Reels, TikTok</td></tr>
-      <tr><td><b>Later that week</b></td><td>Reshare the park moment clip with a personal line</td><td>Instagram Stories</td></tr>
+      <tr><td><b>The next day</b></td><td>Share the “Never ignore your gut” clip (clip 7)</td><td>Reels, TikTok</td></tr>
+      <tr><td><b>Later that week</b></td><td>Reshare the park moment clip (clip 3) with a personal line</td><td>Instagram Stories</td></tr>
       <tr><td><b>Any time</b></td><td>Pin the episode link in bio or add it to a highlight</td><td>Instagram</td></tr>
     </table>
   </div>
@@ -297,14 +300,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   ];
 
   var clips = [
-    ["Never ignore your gut","A mother's instinct is just the most strongest thing.","Jess on speaking up for Presley, asking other parents, and never just accepting something if your gut is telling you different."],
-    ["The park moment","It made me see how much worse it could have been.","The day of the diagnosis: walking round a park in a daze, and the little girl and her mum she met there."],
-    ["“This isn't just fixing a sink”","This isn't just fixing a sink.","How words land on a parent, and why Jess wishes she'd been pushed to take up the counselling she was offered."],
-    ["Floods of messages","I wanted to know that I wasn't on my own.","Why Jess shared Presley's diagnosis, and what the messages from other heart parents meant to her."],
-    ["Find your people","Trust the professionals.","Jess's advice for parents who've just had the news: find other families who've been there."],
-    ["Heart checks at four","He gets a day off school.","How the family makes regular heart checks work for Presley, with treats and a trip to the zoo."],
-    ["Have A Heart","","The Have A Heart ball at The Savoy, and raising nearly a quarter of a million pounds for The Brompton Fountain."],
-    ["“Your special thing”","This is gonna be your special thing.","How Jess will explain it to Presley as he grows."]
+    ["Floods of messages","I wanted to know that I wasn't on my own.","Why you shared Presley's diagnosis, and what the messages from other heart parents meant."],
+    ["Heart checks and the zoo","The next time daddy and mummy, can we go to the zoo afterwards?","How a treat and a day out have turned check-up day into something Presley understands."],
+    ["The park moment","It made me see how much worse it could have been.","Walking into a park in a daze after the diagnosis, and the mum and little girl you met there."],
+    ["“This isn't just fixing a sink”","This isn't just fixing a sink.","How words land on a parent, and what it feels like hearing them about your own child."],
+    ["Push the support","I wish now they had been more forceful.","Counselling was offered at the start, and why you wish you'd been pushed to take it up."],
+    ["Have A Heart","When I do something I need it to be right.","The ball for The Brompton Fountain, and raising nearly a quarter of a million pounds."],
+    ["Never ignore your gut","Definitely don't ever sit back and just accept something if in your gut something's telling you different.","Speaking up for your child: talk to other parents, ask for advice, and trust your instinct."],
+    ["Find your people","Don't panic, just trust the professionals.","Your advice for parents who've just had the news, and the Facebook groups that helped you."],
+    ["“Your special thing”","This is going to be your special thing.","The mum who showed you her son's scar, and how you hope to make things feel normal for Presley."]
   ];
 
   var posts = [
@@ -316,7 +320,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 "I recently sat down with Dr Nara Daubeney on The Dokkcast to talk about something very close to my heart: being a mum to Presley.\n\nPresley was diagnosed with a bicuspid aortic valve just before he turned two. Nothing prepares you for hearing that about your child, and there's no rule book for what comes next.\n\nWhat helped me most was hearing from other parents who'd been through it. So if you've just had news like ours, please reach out to other families, trust your team, and never ignore your gut.\n\nThank you to everyone at the Royal Brompton and The Brompton Fountain for looking after us.\n\nListen here: [episode link]\n\nThe Dokkcast is the podcast from Udokk, where only verified health professionals can post. udokk.com\n\n#TheDokkcast #Udokk #HeartWarrior #CongenitalHeartDisease #BromptonFountain"],
     ["Facebook","With the carousel or landscape graphic",
 "This one means a lot to me 💛\n\nI joined Dr Nara Daubeney on The Dokkcast to talk about Presley's heart condition: the day we found out, why I shared it with you all, and what I've learned since.\n\nThe messages so many of you sent when I first shared it meant the world. If you're a heart parent too, this episode is for you.\n\nListen here: [episode link]"],
-    ["Reels / TikTok caption","For the “Never ignore your gut” clip",
+    ["Reels / TikTok caption","For the “Never ignore your gut” clip (clip 7)",
 "A mother's instinct is the strongest thing 💛 Never just accept something if your gut is telling you different. My full chat with Dr Nara Daubeney is on The Dokkcast now.\n\n#TheDokkcast #HeartMum #HeartWarrior #MumLife"],
     ["Threads / X","Short and simple",
 "My episode of The Dokkcast is out 💛 I talked to Dr Nara Daubeney about Presley's heart condition and being a heart mum. If you've just had news like ours, you're not on your own.\n\n[episode link]"]
@@ -338,12 +342,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
   var cl=document.getElementById("cliplist");
   clips.forEach(function(c,i){
+    var n=i+1, file="clips/jess-wright-clip-"+n;
+    var v=el("video",{controls:"",preload:"none",playsinline:"",poster:file+".jpg",src:file+".mp4"});
     var body=el("div",null,[
-      el("div",{"class":"n",text:"Clip "+(i+1)+" · "+c[0]}),
-      c[1]?el("blockquote",{text:"“"+c[1]+"”"}):null,
-      el("div",{"class":"small",text:c[2]})
+      el("div",{"class":"n",text:"Clip "+n+" · "+c[0]}),
+      el("blockquote",{text:"“"+c[1]+"”"}),
+      el("div",{"class":"small",text:c[2]}),
+      el("a",{"class":"dl",href:file+".mp4",download:"jess-wright-clip-"+n+".mp4",text:"Download clip"})
     ]);
-    cl.appendChild(el("div",{"class":"card clip"},[el("div",{"class":"ph",text:"▶",title:"Video preview coming soon"}),body]));
+    cl.appendChild(el("div",{"class":"card clip"},[v,body]));
   });
 
   var toast=document.getElementById("toast");
