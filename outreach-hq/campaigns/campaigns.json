@@ -1,6 +1,162 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-21",
  "campaigns": [
+  {
+   "id": "ep20-wright",
+   "kind": "episode",
+   "episode": "20",
+   "title": "Trust Your Gut: Caring for a Child with a Heart Condition",
+   "guest": "Jess Wright",
+   "role": "TV personality and mum to Presley (heart condition)",
+   "date": "2026-12-22",
+   "status": "Draft for review before Tue 22 Dec. Before it goes out: check the line about a COVID jab (around 14:48 in the rough edit) has been cut or answered on air, confirm the episode number (20), and re-time chapters to the final edit. Graphics and thumbnails to follow.",
+   "links": [
+    {
+     "label": "The Dokkcast on Acast",
+     "url": "https://shows.acast.com/the-dokkcast"
+    }
+   ],
+   "assets": [],
+   "posts": [
+    {
+     "id": "shownotes",
+     "channel": "Acast",
+     "label": "Show notes + chapters (Acast → Spotify, Apple)",
+     "note": "Title: \"Trust Your Gut\": Jess Wright on Caring for a Child with a Heart Condition. Chapter times are from the rough edit: re-time them to the final cut before publishing.",
+     "text": "When Jess Wright took her son Presley to the doctor with what seemed like an ordinary illness, a heart murmur was picked up. Just before he turned two, he was diagnosed with a bicuspid aortic valve.\n\nIn this episode, Dr Nara Daubeney talks to Jess, best known from The Only Way Is Essex and now co-host of the family podcast Wright At Home, not as a TV personality but as a mum. She talks about hearing the diagnosis, why she chose to share it with her followers and what the messages from other parents meant to her, and how the family makes regular heart checks work for a four-year-old.\n\nJess is also candid about what clinicians could do better: choosing words carefully, and making sure parents actually take up the emotional support they're offered. They talk about the Have A Heart ball, which raised nearly a quarter of a million pounds for The Brompton Fountain, about speaking up for your child and Martha's Rule, and about finding other families who've walked the same road.\n\nChapters\n00:00 Cold open\n00:15 Meet Jess Wright\n03:03 A heart murmur, and a diagnosis just before two\n05:44 Going public, and why other parents' stories helped\n07:10 Hearing what the future might hold\n11:48 Information overload: taking each day as it comes\n13:19 Making heart checks work for a four-year-old\n14:22 How it affects the whole family, and a moment in the park\n16:30 Thinking about surgery\n17:33 What clinicians could do better\n20:01 The Have A Heart ball for The Brompton Fountain\n21:55 What to share, and what to keep private\n23:51 Martha's Rule and a mother's instinct\n26:07 Looking after yourself\n27:47 Life after TOWIE: hustle and being nice\n28:47 Advice for parents who've just heard the news\n30:04 Explaining it to Presley as he grows\n31:46 Finding your people\n\nDokkcast is the podcast from Udokk, the home of verified health information. Download the Udokk app on the App Store (https://apps.apple.com/gb/app/udokk/id6758215379) or Google Play (https://play.google.com/store/apps/details?id=com.udokk.app), or visit udokk.com (https://udokk.com) to find trusted voices from across medicine and wellness.\n\nThis episode shares one family's personal experience. It is not medical advice. If you're worried about your child's health, speak to your GP or call NHS 111."
+    },
+    {
+     "id": "yt-desc",
+     "channel": "YouTube",
+     "label": "YouTube description with chapters",
+     "note": "Same text as the show notes; YouTube turns the timestamps into chapters.",
+     "text": ""
+    },
+    {
+     "id": "thumb",
+     "channel": "YouTube",
+     "label": "Thumbnail made and uploaded",
+     "text": ""
+    },
+    {
+     "id": "li-launch",
+     "channel": "LinkedIn",
+     "label": "Dokkcast LinkedIn post (Tue 12:00)",
+     "note": "In the LinkedIn Buffer file. Swap the Acast link for the episode link once it's live.",
+     "text": "When a parent hears that their child has a heart condition, what do they actually hear?\n\nIn this week's Dokkcast, Jess Wright, best known from The Only Way Is Essex, talks to Dr Nara Daubeney as a mum. Her son Presley was diagnosed with a bicuspid aortic valve just before he turned two, after a doctor picked up a murmur during an ordinary illness.\n\nThree things every clinician could take from her story:\n\n🔹 Words land differently on a parent. A reassuring metaphor can still frighten. As Jess puts it: \"This isn't just fixing a sink.\"\n🔹 Offering support once may not be enough. Counselling was offered at the start, and nobody took it up. \"I wish now they had been more forceful.\"\n🔹 Parents look for people like them. Going public brought \"floods of messages\" from families in the same situation, and that reassurance mattered as much as the medical facts.\n\nA candid, generous conversation about the human side of congenital heart disease.\n\n🎧 Listen to the full episode: https://shows.acast.com/the-dokkcast?utm_source=linkedin&utm_medium=social&utm_campaign=ep20\n📲 Find more verified health voices on the Udokk app, available now on Apple and Google. udokk.com\n\n#TheDokkcast #Udokk #CongenitalHeartDisease #PaediatricCardiology #PatientExperience #VerifiedHealth"
+    },
+    {
+     "id": "guest-li",
+     "channel": "Guest",
+     "label": "Send Jess her ready-to-post draft",
+     "note": "Send with clip 1 and the listen link. Short Instagram version for Jess:\n\nLoved chatting to Dr Nara Daubeney on The Dokkcast about life with Presley's heart condition 💛 If you've just had news like ours, please know you're not alone. Find your people and trust your gut. Full episode on Spotify, Apple and YouTube. @thedokkcast #HeartWarrior #BromptonFountain",
+     "text": "I recently sat down with Dr Nara Daubeney on The Dokkcast to talk about something very close to my heart: being a mum to Presley.\n\nPresley was diagnosed with a bicuspid aortic valve just before he turned two. Nothing prepares you for hearing that about your child, and there's no rule book for what comes next.\n\nWhat helped me most was hearing from other parents who'd been through it. So if you've just had news like ours, please reach out to other families, trust your team, and never ignore your gut.\n\nThank you to everyone at the Royal Brompton and The Brompton Fountain for looking after us.\n\nListen here: [episode link]\n\nThe Dokkcast is the podcast from Udokk, where only verified health professionals can post. udokk.com\n\n#TheDokkcast #Udokk #HeartWarrior #CongenitalHeartDisease #BromptonFountain"
+    },
+    {
+     "id": "udokk-seed",
+     "channel": "Udokk",
+     "label": "Udokk platform post (Tue)",
+     "note": "Replace [episode link] once the episode is live.",
+     "text": "What helps a parent most after their child is diagnosed with a heart condition? For Jess Wright, whose son Presley has a bicuspid aortic valve, it was hearing from other families who'd been there. On this week's Dokkcast she talks to Dr Nara Daubeney about the diagnosis, what clinicians could do better, and why you should never ignore your gut. Listen: [episode link]"
+    },
+    {
+     "id": "ig-launch",
+     "channel": "Instagram",
+     "label": "Episode out now post (Tue 12:15)",
+     "note": "Needs an image: use the episode thumbnail or a photo of Jess.",
+     "text": "\"I think a mother's instinct is just the most strongest thing.\" 💛\n\nJess Wright joins Dr Nara Daubeney on The Dokkcast to talk about life as a mum to Presley, who was diagnosed with a heart condition called bicuspid aortic valve just before he turned two.\n\nShe talks about:\n💬 How a routine doctor's visit led to the diagnosis\n💬 Why hearing from other parents helped her most\n💬 Making heart checks easier for a four-year-old\n💬 Raising nearly a quarter of a million pounds for The Brompton Fountain\n💬 Trusting your gut when something doesn't feel right\n\n🎧 Full episode: link in bio.\n📲 Find more verified health voices on the Udokk app, free on the App Store and Google Play. udokk.com\n\n#TheDokkcast #Udokk #JessWright #HeartWarrior #CongenitalHeartDisease #CHD #BromptonFountain #MumLife #Parenting #VerifiedHealth"
+    },
+    {
+     "id": "ig-carousel",
+     "channel": "Instagram",
+     "label": "Carousel slide text (5 slides, optional)",
+     "text": "1. \"Trust your gut.\" Jess Wright on being a heart mum.\n2. Presley was diagnosed with a bicuspid aortic valve just before he turned two, after a doctor heard a murmur.\n3. What helped most? Hearing from other parents going through the same thing.\n4. \"Don't ever sit back and just accept something if in your gut something's telling you different.\"\n5. Jess Wright on The Dokkcast, with Dr Nara Daubeney. Listen now, link in bio."
+    },
+    {
+     "id": "fb-launch",
+     "channel": "Facebook",
+     "label": "Episode out now post (Tue 12:30)",
+     "text": "New on The Dokkcast: Jess Wright on caring for a child with a heart condition.\n\nJess's son Presley was diagnosed with a bicuspid aortic valve just before he turned two. She talks to Dr Nara Daubeney about the diagnosis, going public, the parents who reached out to her, and raising nearly a quarter of a million pounds for The Brompton Fountain.\n\nHer advice to other parents: \"don't ever sit back and just accept something if in your gut something's telling you different.\"\n\nListen: https://shows.acast.com/the-dokkcast?utm_source=facebook&utm_medium=social&utm_campaign=ep20"
+    },
+    {
+     "id": "th-launch",
+     "channel": "Threads",
+     "label": "Episode out now (Tue 12:45)",
+     "text": "New Dokkcast: Jess Wright on life as a mum to a little boy with a heart condition, and why hearing from other parents helped her more than Google.\n\nhttps://shows.acast.com/the-dokkcast?utm_source=threads&utm_medium=social&utm_campaign=ep20"
+    },
+    {
+     "id": "clip1",
+     "channel": "Clips",
+     "label": "Clip 1 (Tue 13:00): Never ignore your gut",
+     "note": "Offcuts clip: final-edit 24:21–25:18 (57s), starting on Nara's question about speaking up. Ask other parents, share online, and \"definitely don't ever sit back and just accept something if in your gut something's telling you different... a mother's instinct is just the most strongest thing.\" Post on LinkedIn, YouTube Shorts, Instagram Reels and TikTok.",
+     "text": "\"A mother's instinct is just the most strongest thing.\" Jess Wright on speaking up for her son Presley, who has a heart condition, and why you should never ignore your gut. Full episode of The Dokkcast linked in comments. Find more verified health voices on the Udokk app. udokk.com #TheDokkcast #Udokk #HeartWarrior"
+    },
+    {
+     "id": "li-thu",
+     "channel": "LinkedIn",
+     "label": "Trust your gut + Martha's Rule (Thu 24 Dec 08:30)",
+     "text": "\"Definitely don't ever sit back and just accept something if in your gut something's telling you different.\"\n\nJess Wright's advice to other parents of children with long-term conditions, on this week's Dokkcast.\n\nShe and Dr Nara Daubeney talk about speaking up for your child, why parents need to feel heard, and Martha's Rule, which gives families in NHS hospitals in England a formal way to ask for an urgent review if they're worried a patient is getting worse.\n\nFull episode: https://shows.acast.com/the-dokkcast?utm_source=linkedin&utm_medium=social&utm_campaign=ep20\n\n#TheDokkcast #Udokk #PatientAdvocacy #ChildHealth"
+    },
+    {
+     "id": "fb-thu",
+     "channel": "Facebook",
+     "label": "Counselling quote (Thu 24 Dec 12:30)",
+     "text": "Jess Wright on why she wishes she'd taken up the counselling she was offered when her son was diagnosed with a heart condition:\n\n\"I wish now they had been more forceful and been like, 'Take the counselling and do it.'\"\n\nIf you're a parent going through something similar, ask your child's care team what support is available for you, too.\n\nThe Dokkcast: https://shows.acast.com/the-dokkcast?utm_source=facebook&utm_medium=social&utm_campaign=ep20"
+    },
+    {
+     "id": "th-thu",
+     "channel": "Threads",
+     "label": "Trust your gut (Thu 24 Dec 12:45)",
+     "text": "Jess Wright's advice to parents: \"definitely don't ever sit back and just accept something if in your gut something's telling you different.\"\n\nThe Dokkcast: https://shows.acast.com/the-dokkcast?utm_source=threads&utm_medium=social&utm_campaign=ep20"
+    },
+    {
+     "id": "clip2",
+     "channel": "Clips",
+     "label": "Clip 2 (Thu 13:00): What clinicians could learn",
+     "note": "Two clips in Offcuts: \"This isn't just fixing a sink\" 17:09–17:55 (46s) and counselling 18:06–18:48 (42s), final-edit times. Post the sink one, or join both (~90s). The \"plumbing\" metaphor (\"This isn't just fixing a sink\"), then counselling: \"I wish now they had been more forceful.\" Best for LinkedIn and the clinician audience. Post on LinkedIn, YouTube Shorts, Instagram Reels and TikTok.",
+     "text": "What do parents hear when we tell them their child has a heart condition? Jess Wright on the words that stuck with her, and why she wishes she'd been pushed to take up counselling. A must-watch for anyone in paediatrics. Full episode linked in comments. udokk.com #TheDokkcast #Udokk #PatientExperience"
+    },
+    {
+     "id": "li-sat",
+     "channel": "LinkedIn",
+     "label": "Find your people (Sat 26 Dec 09:00)",
+     "text": "What do you say to a parent who has just found out their child has a heart condition?\n\nJess Wright gets those messages often. Her answer, on The Dokkcast: reach out to other families. When her son Presley was diagnosed, her sister sent her Facebook pages for parents of heart children, and it helped to know she wasn't alone.\n\n\"Knowledge is power and, and it helps.\"\n\nListen: https://shows.acast.com/the-dokkcast?utm_source=linkedin&utm_medium=social&utm_campaign=ep20\n📲 Find more verified health voices on the Udokk app, available now on Apple and Google. udokk.com\n\n#TheDokkcast #Udokk #CongenitalHeartDisease #Parenting"
+    },
+    {
+     "id": "ig-sat",
+     "channel": "Instagram",
+     "label": "You're not on your own (Sat 26 Dec 10:00)",
+     "note": "Needs an image.",
+     "text": "Just heard your child has a heart condition? You're not on your own. 🫶\n\nWhen Jess Wright shared her son Presley's diagnosis, she was flooded with messages from parents going through the same thing. Her advice on The Dokkcast: reach out to other families, and trust the professionals.\n\n🎧 Full episode: link in bio.\n📲 More verified health voices on the Udokk app. udokk.com\n\nGeneral information only, not a substitute for advice from your doctor.\n\n#TheDokkcast #Udokk #HeartWarrior #CHD #Parenting #MumLife"
+    },
+    {
+     "id": "fb-sat",
+     "channel": "Facebook",
+     "label": "Not alone quote (Sat 26 Dec 10:30)",
+     "text": "\"There are parents at home that need to hear from people like me and know that they're not alone.\"\n\nJess Wright on The Dokkcast, talking about her son Presley's heart condition.\n\nListen: https://shows.acast.com/the-dokkcast?utm_source=facebook&utm_medium=social&utm_campaign=ep20"
+    },
+    {
+     "id": "th-sat",
+     "channel": "Threads",
+     "label": "Find your people (Sat 26 Dec 10:45)",
+     "text": "When her son was diagnosed, Jess Wright's sister sent her Facebook pages for parents of heart children. Her advice now: find your people.\n\nhttps://shows.acast.com/the-dokkcast?utm_source=threads&utm_medium=social&utm_campaign=ep20"
+    },
+    {
+     "id": "clip3",
+     "channel": "Clips",
+     "label": "Clip 3 (Sat 11:00): The park moment",
+     "note": "Offcuts clip: final-edit 14:16–15:12 (56s). Walking around a park in a daze after the diagnosis, meeting a very unwell little girl and her mum, and how \"it made me see how much worse it could have been.\" Warm, reflective, right for Boxing Day. Post on LinkedIn, YouTube Shorts, Instagram Reels and TikTok.",
+     "text": "The day her son was diagnosed with a heart condition, Jess Wright walked to a park in a daze. What happened there changed how she saw everything. Full episode of The Dokkcast linked in comments. Find more verified health voices on the Udokk app. udokk.com #TheDokkcast #Udokk #Parenting"
+    },
+    {
+     "id": "app-thumb",
+     "channel": "Udokk",
+     "label": "Thumbnail added in the Udokk app",
+     "text": ""
+    }
+   ],
+   "state": "draft"
+  },
   {
    "id": "ep19-ioannou",
    "kind": "episode",
