@@ -20,13 +20,29 @@ main section{margin-bottom:28px}
 .todo .what{display:grid;gap:2px;min-width:0}
 .todo .what b{font-weight:800}
 .todo .what small{color:var(--muted)}
-.todo .kick{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sky)}
-.todo .kick.udokk{color:var(--good)}
+.todo .kick,.tgroup .kick{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sky)}
+.todo .kick.udokk,.tgroup .kick.udokk{color:var(--good)}
 @media (max-width:640px){.todo{grid-template-columns:1fr}}
 #todos{margin-bottom:28px}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.quick .hub{padding:12px 14px}.quick .hub b{font-size:1rem}.quick .hub span{font-size:.85rem}
+@media (max-width:760px){.quick{grid-template-columns:1fr 1fr}.quick .hub span{display:none}}
+.hubgrid.small{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}.hubgrid.small .hub{padding:12px 14px}.hubgrid.small .hub b{font-size:1rem}.hubgrid.small .hub span{font-size:.85rem}
+h2.h3{font-size:1.15rem}
+.tgroup{border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.12)}
+.tgroup+.tgroup{margin-top:8px}
+.tgroup>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px}
+.tgroup>summary::-webkit-details-marker{display:none}
+.tgroup>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--sky);border-bottom:2px solid var(--sky);transform:rotate(-45deg);transition:transform .15s;flex:none}
+.tgroup[open]>summary::before{transform:rotate(45deg)}
+.tgroup>summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.tgroup .gname{display:grid;min-width:0;flex:1}
+.tgroup .gname b{font-weight:800}
+.tgroup .gcount{font-size:.8rem;font-weight:700;color:var(--sky);background:var(--accent-soft);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.tgroup .todolist{padding:0 10px 10px}
+@media (max-width:640px){.tgroup .gname{flex-basis:calc(100% - 24px)}.tgroup .gcount{margin-left:18px}}
 #approve-box{background:var(--warn-soft);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
 #approve-box .row{gap:8px}
-.rgrid{display:grid;grid-template-columns:minmax(0,16fr) minmax(0,9fr);gap:12px;align-items:start}.rgrid.cover{grid-template-columns:minmax(0,420px)}.rgrid.two{grid-template-columns:1fr 1fr}.rgrid.board{grid-template-columns:minmax(0,760px)}.rgrid video{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#000}.rsep{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}.rgrid figure{margin:0;display:grid;gap:6px}.rgrid img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}.rgrid figcaption{font-size:.82rem;color:var(--muted)}@media (max-width:640px){.rgrid,.rgrid.two{grid-template-columns:1fr}}
 </style>
 
 
@@ -34,32 +50,35 @@ main section{margin-bottom:28px}
 <script src="/outreach-hq/team.js?v=4"></script>
 </head>
 <body>
-<!--teamnav--><nav class="teamnav" aria-label="Team pages"><div class="in"><span class="lbl">Team</span><a href="/outreach-hq/team/" aria-current="page">Hub</a><a href="/outreach-hq/campaigns/dokkcast/">The Dokkcast</a><a href="/outreach-hq/campaigns/udokk/">Udokk</a><a href="/outreach-hq/social/">Social Media Management</a><a href="/outreach-hq/asset-guide/">Asset guide</a><a href="/outreach-hq/desk/">Posting Desk ↗</a><a class="site" href="/">Website ↗</a></div></nav><script>document.querySelectorAll(".teamnav [aria-current=page]").forEach(function(a){a.scrollIntoView({block:"nearest",inline:"center"})})</script><!--/navscript--><!--/teamnav-->
-
-
-
-
-
-
-
-
-
+<!--teamnav--><nav class="teamnav" aria-label="Team pages"><div class="in"><span class="lbl">Team</span><a href="/outreach-hq/team/" aria-current="page">Home</a><a href="/outreach-hq/campaigns/dokkcast/">Campaigns</a><a href="/outreach-hq/">Social media</a><a href="/outreach-hq/asset-guide/">Guides</a><a class="ext" href="/outreach-hq/desk/" target="_blank" rel="noopener">Posting Desk ↗</a><a class="site" href="/">Website ↗</a></div></nav><script>document.querySelectorAll(".teamnav [aria-current=page]").forEach(function(a){a.scrollIntoView({block:"nearest",inline:"center"})})</script><!--/teamnav-->
 <header class="top"><div class="wrap"><div class="brand"><div class="name"><img src="/assets/img/udokk-logo.svg" alt="" width="34" height="38"><h1>Team <span>hub</span></h1></div></div></div></header>
 <main class="wrap">
+<section class="stack" aria-labelledby="go-h"><h2 id="go-h" class="sr-only">Where to go</h2>
+<div class="quick">
+<a class="hub" href="/outreach-hq/campaigns/dokkcast/"><b>The Dokkcast campaigns</b><span>One per episode: graphics, clips and posts to copy.</span></a>
+<a class="hub" href="/outreach-hq/campaigns/udokk/"><b>Udokk campaigns</b><span>Creator Champions, Udokk blog posts, app pushes.</span></a>
+<a class="hub" href="/outreach-hq/"><b>Daily outreach</b><span>Today's shift, DM scripts, who to contact, end-of-day form.</span></a>
+<a class="hub" href="/outreach-hq/scorecard/"><b>Scorecard</b><span>The weekly numbers from the end-of-day reports.</span></a>
+<a class="hub" href="/outreach-hq/asset-guide/"><b>Asset guide</b><span>Everything we make, with a real example of each.</span></a>
+<a class="hub" href="/outreach-hq/desk/" target="_blank" rel="noopener"><b>Posting Desk ↗</b><span>Clip video files and captions, ready to download.</span></a>
+</div>
+</section>
 <section class="panel stack" id="todos" aria-labelledby="todos-h">
   <div class="toolbar"><h2 id="todos-h">This week's to-dos</h2><span class="count" id="todo-count"></span><span class="spacer"></span>
     <div class="seg" role="group" aria-label="Show to-dos"><button type="button" data-tf="all">Both</button><button type="button" data-tf="episode">The Dokkcast</button><button type="button" data-tf="udokk">Udokk</button></div></div>
-  <p class="lead">Open posts from the last two weeks and anything coming up, across The Dokkcast and Udokk. Open one to see its graphics and copy the text, and tick it off when it's out.</p>
+  <p class="lead">Posts still to go out from the last two weeks, grouped by campaign, newest first. Tap a campaign to see its posts, open one to copy the text and graphics, and tick it off when it's live.</p>
   <div id="approve-box" hidden></div>
-  <ul class="todolist" id="todo-list" aria-live="polite"><li class="empty">Loading…</li></ul>
+  <div id="todo-list" aria-live="polite"><p class="empty">Loading…</p></div>
   <p class="note" id="todo-older"></p>
 </section>
-<section class="panel stack" id="review" aria-labelledby="review-h"><span class="eyebrow">For review · 12 Dec 2026</span><h2 id="review-h">Podcast cover, thumbnails and video screens</h2><p class="lead">Two new design directions first, then the current style. Tap any image to see it full size, and press play on the videos. Nothing here is live yet.</p><h3>Two new design directions: side by side</h3><div class="rgrid board"><figure><a href="/outreach-hq/review/media/directions-comparison-board.jpg" target="_blank" rel="noopener"><img src="/outreach-hq/review/media/directions-comparison-board.jpg" alt="Comparison board: both directions next to each other" width="2400" height="2543" loading="lazy" decoding="async"></a><figcaption>Comparison board: both directions next to each other · <a href="/outreach-hq/review/media/directions-comparison-board.jpg" download>Download</a></figcaption></figure></div><h3>Direction A: Editorial</h3><div class="rgrid cover"><figure><a href="/outreach-hq/review/media/dir-a-cover-3000.jpg" target="_blank" rel="noopener"><img src="/outreach-hq/review/media/dir-a-cover-preview.jpg" alt="Direction A: Editorial: podcast cover (3000 × 3000)" width="1000" height="1000" loading="lazy" decoding="async"></a><figcaption>Direction A: Editorial: podcast cover (3000 × 3000) · <a href="/outreach-hq/review/media/dir-a-cover-3000.jpg" download>Download</a></figcaption></figure></div><div class="rgrid"><figure><a href="/outreach-hq/review/media/dir-a-ep07-thumbnail.jpg" target="_blank" rel="noopener"><img src="/outreach-hq/review/media/dir-a-ep07-thumbnail.jpg" alt="Ep 7 YouTube thumbnail (1280 × 720)" width="1280" height="720" loading="lazy" decoding="async"></a><figcaption>Ep 7 YouTube thumbnail (1280 × 720) · <a href="/outreach-hq/review/media/dir-a-ep07-thumbnail.jpg" download>Download</a></figcaption></figure><figure><a href="/outreach-hq/review/media/dir-a-ep07-thumbnail-square.jpg" target="_blank" rel="noopener"><img src="/outreach-hq/review/media/dir-a-ep07-thumbnail-square.jpg" alt="Ep 7 square for the Udokk app (1080 × 1080)" width="1080" height="1080" loading="lazy" decoding="async"></a><figcaption>Ep 7 square for the Udokk app (1080 × 1080) · <a href="/outreach-hq/review/media/dir-a-ep07-thumbnail-square.jpg" download>Download</a></figcaption></figure></div><div class="rgrid two"><figure><video controls preload="none" playsinline poster="/outreach-hq/review/media/dir-a-intro-poster.jpg" width="1280" height="720"><source src="/outreach-hq/review/media/dir-a-intro-6s.mp4" type="video/mp4"></video><figcaption>Video intro (6 s) · <a href="/outreach-hq/review/media/dir-a-intro-6s.mp4" download>Download</a></figcaption></figure><figure><video controls preload="none" playsinline poster="/outreach-hq/review/media/dir-a-outro-poster.jpg" width="1280" height="720"><source src="/outreach-hq/review/media/dir-a-outro-12s.mp4" type="video/mp4"></video><figcaption>Video outro (12 s) · <a href="/outreach-hq/review/media/dir-a-outro-12s.mp4" download>Download</a></figcaption></figure></div><h3>Direction B: Studio portrait</h3><div class="rgrid cover"><figure><a href="/outreach-hq/review/media/dir-b-cover-3000.jpg" target="_blank" rel="noopener"><img src="/outreach-hq/review/media/dir-b-cover-preview.jpg" alt="Direction B: Studio portrait: podcast cover (3000 × 3000)" width="1000" height="1000" loading="lazy" decoding="async"></a><figcaption>Direction B: Studio portrait: podcast cover (3000 × 3000) · <a href="/outreach-hq/review/media/dir-b-cover-3000.jpg" download>Download</a></figcaption></figure></div><div class="rgrid"><figure><a href="/outreach-hq/review/media/dir-b-ep07-thumbnail.jpg" target="_blank" rel="noopener"><img src="/outreach-hq/review/media/dir-b-ep07-thumbnail.jpg" alt="Ep 7 YouTube thumbnail (1280 × 720)" width="1280" height="720" loading="lazy" decoding="async"></a><figcaption>Ep 7 YouTube thumbnail (1280 × 720) · <a href="/outreach-hq/review/media/dir-b-ep07-thumbnail.jpg" download>Download</a></figcaption></figure><figure><a href="/outreach-hq/review/media/dir-b-ep07-thumbnail-square.jpg" target="_blank" rel="noopener"><img src="/outreach-hq/review/media/dir-b-ep07-thumbnail-square.jpg" alt="Ep 7 square for the Udokk app (1080 × 1080)" width="1080" height="1080" loading="lazy" decoding="async"></a><figcaption>Ep 7 square for the Udokk app (1080 × 1080) · <a href="/outreach-hq/review/media/dir-b-ep07-thumbnail-square.jpg" download>Download</a></figcaption></figure></div><div class="rgrid two"><figure><video controls preload="none" playsinline poster="/outreach-hq/review/media/dir-b-intro-poster.jpg" width="1280" height="720"><source src="/outreach-hq/review/media/dir-b-intro-6s.mp4" type="video/mp4"></video><figcaption>Video intro (6 s) · <a href="/outreach-hq/review/media/dir-b-intro-6s.mp4" download>Download</a></figcaption></figure><figure><video controls preload="none" playsinline poster="/outreach-hq/review/media/dir-b-outro-poster.jpg" width="1280" height="720"><source src="/outreach-hq/review/media/dir-b-outro-12s.mp4" type="video/mp4"></video><figcaption>Video outro (12 s) · <a href="/outreach-hq/review/media/dir-b-outro-12s.mp4" download>Download</a></figcaption></figure></div><h3 class="rsep">Earlier: current style</h3><h3>Podcast cover (3000 × 3000)</h3><div class="rgrid cover"><figure><a href="/outreach-hq/review/media/dokkcast-cover-3000.jpg" target="_blank" rel="noopener"><img src="/outreach-hq/review/media/dokkcast-cover-preview.jpg" alt="The Dokkcast cover with Dr Nara Daubeney" width="1000" height="1000" loading="lazy" decoding="async"></a><figcaption>The Dokkcast cover with Dr Nara Daubeney · <a href="/outreach-hq/review/media/dokkcast-cover-3000.jpg" download>Download</a></figcaption></figure></div><h3>Episode 7: Marcela Fiuza</h3><div class="rgrid"><figure><a href="/outreach-hq/review/media/ep07-marcela-fiuza-thumbnail.jpg" target="_blank" rel="noopener"><img src="/outreach-hq/review/media/ep07-marcela-fiuza-thumbnail.jpg" alt="YouTube thumbnail (1280 × 720)" width="1280" height="720" loading="lazy" decoding="async"></a><figcaption>YouTube thumbnail (1280 × 720) · <a href="/outreach-hq/review/media/ep07-marcela-fiuza-thumbnail.jpg" download>Download</a></figcaption></figure><figure><a href="/outreach-hq/review/media/ep07-marcela-fiuza-thumbnail-square.jpg" target="_blank" rel="noopener"><img src="/outreach-hq/review/media/ep07-marcela-fiuza-thumbnail-square.jpg" alt="Square for the Udokk app (1080 × 1080)" width="1080" height="1080" loading="lazy" decoding="async"></a><figcaption>Square for the Udokk app (1080 × 1080) · <a href="/outreach-hq/review/media/ep07-marcela-fiuza-thumbnail-square.jpg" download>Download</a></figcaption></figure></div><h3>Episode 8: Marcela Fiuza</h3><div class="rgrid"><figure><a href="/outreach-hq/review/media/ep08-marcela-fiuza-thumbnail.jpg" target="_blank" rel="noopener"><img src="/outreach-hq/review/media/ep08-marcela-fiuza-thumbnail.jpg" alt="YouTube thumbnail (1280 × 720)" width="1280" height="720" loading="lazy" decoding="async"></a><figcaption>YouTube thumbnail (1280 × 720) · <a href="/outreach-hq/review/media/ep08-marcela-fiuza-thumbnail.jpg" download>Download</a></figcaption></figure><figure><a href="/outreach-hq/review/media/ep08-marcela-fiuza-thumbnail-square.jpg" target="_blank" rel="noopener"><img src="/outreach-hq/review/media/ep08-marcela-fiuza-thumbnail-square.jpg" alt="Square for the Udokk app (1080 × 1080)" width="1080" height="1080" loading="lazy" decoding="async"></a><figcaption>Square for the Udokk app (1080 × 1080) · <a href="/outreach-hq/review/media/ep08-marcela-fiuza-thumbnail-square.jpg" download>Download</a></figcaption></figure></div></section>
-<section class="stack"><span class="eyebrow">The Dokkcast and Udokk</span><h2>Everything the team uses, in one place</h2><p class="lead">Bookmark this page. We share one team password, and the team pages are hidden from search engines. Please don't share these links outside the team.</p></section>
-<section class="stack"><h3>Campaigns</h3><p class="lead">Two separate streams. Each campaign has its graphics, clips and ready-to-copy posts, with a Posted tick for each.</p><div class="hubgrid"><a class="hub" href="/outreach-hq/campaigns/dokkcast/"><b>The Dokkcast</b><span>One campaign per episode guest: thumbnails, clips, launch posts, the guest's own post and the blog.</span></a><a class="hub" href="/outreach-hq/campaigns/udokk/"><b>Udokk</b><span>Udokk's own stream: Creator Champions, Udokk blog posts and app pushes.</span></a><a class="hub" href="/outreach-hq/desk/" target="_blank" rel="noopener"><b>Posting Desk (Offcuts) ↗</b><span>Clip video files and their captions, ready to download and post.</span></a></div></section>
-<section class="stack"><h3>Social Media Management</h3><div class="hubgrid"><a class="hub" href="/outreach-hq/social/"><b>Social Media Management</b><span>Daily outreach and the weekly scorecard, in one zone.</span></a></div></section>
-<section class="stack"><h3>Guides</h3><div class="hubgrid"><a class="hub" href="/outreach-hq/asset-guide/"><b>Asset guide</b><span>Everything we make, with a real example of each: what it's for, when it's made and where it goes.</span></a></div></section>
-<section class="stack"><h3>Brand and press</h3><div class="hubgrid"><a class="hub" href="../../media-kit.html"><b>Media kit</b><span>The public media kit page for partners and guests (also on the site footer).</span></a><a class="hub" href="../../assets/downloads/the-dokkcast-media-kit.pdf"><b>Media kit PDF</b><span>The downloadable version to attach to emails.</span></a><a class="hub" href="../../assets/promo/ep14/ep14_keyart_nowout_square_1080x1080.jpg"><b>Episode promo images</b><span>Example of the hosted promo graphics (Episode 14 key art). Each episode's set lives under /assets/promo/.</span></a><a class="hub" href="../../udokk.html"><b>Udokk page</b><span>The Udokk section of the site: app links, screenshots and Creator Champions.</span></a></div></section>
+<section class="stack" aria-labelledby="brand-h"><h2 id="brand-h" class="h3">Brand and press</h2><div class="hubgrid small">
+<a class="hub" href="/media-kit.html"><b>Media kit</b><span>The public page for partners and guests.</span></a>
+<a class="hub" href="/assets/downloads/the-dokkcast-media-kit.pdf"><b>Media kit PDF</b><span>To attach to emails.</span></a>
+<a class="hub" href="/udokk.html"><b>Udokk page</b><span>App links, screenshots and Creator Champions.</span></a>
+<a class="hub" href="/outreach-hq/designs/"><b>Design archive</b><span>The December design review, kept for reference.</span></a>
+</div>
+<p class="note">Bookmark this page. We share one team password and these pages are hidden from search engines, so please don't share the links outside the team.</p>
+</section>
 </main>
 <footer class="foot wrap">Internal page. Not indexed, and only people with the team password can open it.</footer>
 <script>
@@ -98,17 +117,28 @@ function render() {
   const { out, older } = items();
   const list = S.f === "all" ? out : out.filter((x) => x.c.kind === S.f);
   $("todo-count").textContent = `${list.length} open`;
-  $("todo-list").innerHTML = list.length ? list.map(({ c, p }) => {
-    const key = `${c.id}~${p.id}`, busy = S.busy.has(key) ? " disabled" : "";
-    return `<li class="todo"><div class="what"><span class="kick${c.kind === "udokk" ? " udokk" : ""}">${c.kind === "udokk" ? "Udokk" : "The Dokkcast · Ep " + esc(c.episode)}</span>
-      <b>${esc(p.label)}</b><small>${esc(p.channel)} · ${esc(c.guest)}${c.date ? " · " + nice(c.date) : ""}</small></div>
-      <div class="actions"><a class="btn small" href="${streamPath(c)}">Open</a><button class="btn primary small" type="button" data-done="${esc(key)}"${busy}>Mark as posted</button></div></li>`;
-  }).join("") : `<li class="empty">Nothing open. Nice work.</li>`;
+  // group by campaign, newest campaign first
+  const groups = [];
+  for (const x of list) { let g = groups.find((g) => g.c.id === x.c.id); if (!g) groups.push(g = { c: x.c, items: [] }); g.items.push(x); }
+  groups.sort((a, b) => (b.c.date || "").localeCompare(a.c.date || "") || a.c.id.localeCompare(b.c.id));
+  if (!S.open) S.open = new Set(groups.slice(0, 1).map((g) => g.c.id));
+  $("todo-list").innerHTML = groups.length ? groups.map(({ c, items }) => {
+    const kick = c.kind === "udokk" ? "Udokk" : "The Dokkcast · Ep " + esc(c.episode);
+    return `<details class="tgroup" data-gid="${esc(c.id)}"${S.open.has(c.id) ? " open" : ""}><summary>
+      <span class="gname"><span class="kick${c.kind === "udokk" ? " udokk" : ""}">${kick}${c.date ? " · " + nice(c.date) : ""}</span><b>${esc(c.guest)}${c.title && c.kind === "udokk" ? ": " + esc(c.title) : ""}</b></span>
+      <span class="gcount">${items.length} to post</span><a class="btn small" href="${streamPath(c)}">Open campaign</a></summary>
+      <ul class="todolist">${items.map(({ p }) => {
+        const key = `${c.id}~${p.id}`, busy = S.busy.has(key) ? " disabled" : "";
+        return `<li class="todo"><div class="what"><b>${esc(p.label)}</b><small>${esc(p.channel)}</small></div>
+        <div class="actions"><a class="btn small" href="${streamPath(c)}">Open</a><button class="btn primary small" type="button" data-done="${esc(key)}"${busy}>Mark as posted</button></div></li>`;
+      }).join("")}</ul></details>`;
+  }).join("") : `<p class="empty">Nothing open. Nice work.</p>`;
   $("todo-older").innerHTML = older.length ? `${older.length} more open ${older.length === 1 ? "post sits" : "posts sit"} in older campaigns: see <a href="/outreach-hq/campaigns/dokkcast/">The Dokkcast</a> and <a href="/outreach-hq/campaigns/udokk/">Udokk</a>.` : "";
   const drafts = S.camps.filter((c) => isDraft(c, S.approvals));
   $("approve-box").hidden = !drafts.length;
   $("approve-box").innerHTML = drafts.length ? `<b>Drafts waiting for approval</b>` + drafts.map((c) => `<div class="row"><span>${esc(c.guest)}: ${esc(c.title)}</span><span class="actions"><a class="btn small" href="${streamPath(c)}">Review</a><button class="btn primary small" type="button" data-approve="${esc(c.id)}">Approve</button></span></div>`).join("") : "";
 }
+document.addEventListener("toggle", (e) => { const d = e.target; if (!d.matches || !d.matches(".tgroup") || !S.open) return; d.open ? S.open.add(d.dataset.gid) : S.open.delete(d.dataset.gid); }, true);
 document.addEventListener("click", async (e) => {
   const f = e.target.closest("[data-tf]");
   if (f) { S.f = f.dataset.tf; try { localStorage.setItem("todo.stream", S.f); } catch { /* private mode */ } render(); return; }
