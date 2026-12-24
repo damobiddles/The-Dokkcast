@@ -13,7 +13,7 @@ image_alt: "Udokk, the verified platform where medical, health and wellness prof
 
 **Clinicians explain things every day. They explain a diagnosis in clinic, a treatment option on a ward round, or why a supplement probably isn't worth the money.** Most of that expertise never gets further than the room it was said in. Online, the loudest voices on health are often the least qualified.
 
-Udokk was built to change that ([here's why we built it](blog/why-udokk-exists.html)). Think of it as **the Substack for medicine, health and wellness**: a place where credentialled professionals publish their own content, build an audience that belongs to them, and get paid for it.
+Udokk was built to change that ([here's why we built it](blog/why-udokk-exists.html)). Think of it as **the Substack for medicine, health and wellness**: a place where trustworthy professionals publish their own content, build an audience that belongs to them, and get paid for it.
 
 ## Why professionals need their own platform
 
@@ -57,6 +57,6 @@ That is also the idea behind The Dokkcast. Every week, [Dr Nara Daubeney](dr-nar
 
 ## Start publishing on Udokk
 
-Udokk is a verified health platform where only credentialled medical and wellness professionals can post. It is free to use and available on the [Apple App Store](https://apps.apple.com/gb/app/udokk/id6758215379), [Google Play](https://play.google.com/store/apps/details?id=com.udokk.app), and at [udokk.com](https://udokk.com).
+Udokk is a verified health platform where only trustworthy medical and wellness professionals can post. It is free to use and available on the [Apple App Store](https://apps.apple.com/gb/app/udokk/id6758215379), [Google Play](https://play.google.com/store/apps/details?id=com.udokk.app), and at [udokk.com](https://udokk.com).
 
 Download the app, verify your credentials, and publish your first post. Your expertise deserves an audience, and the public deserves to hear from you.

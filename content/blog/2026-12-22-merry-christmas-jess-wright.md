@@ -60,6 +60,6 @@ From Dr Nara Daubeney and all of us at The Dokkcast and Udokk, **Merry Christmas
 
 Listen on [Apple Podcasts](https://podcasts.apple.com/gb/podcast/the-dokkcast/id6815319574), [Spotify](https://open.spotify.com/show/033k0lirhJkDtO2IuuEDLF), [YouTube Music](https://music.youtube.com/playlist?list=PLHD3CWzJ98jEN5-FX5MW6Lf0qufWx96Vd) or [Acast](https://shows.acast.com/the-dokkcast), or see it on our [Episodes page](episodes.html). Follow The Dokkcast and the next conversation will reach you as soon as it is released.
 
-If a new phone or tablet is under the tree, it is a good moment to add Udokk, the verified health platform where only credentialled medical and wellness professionals can post. It is free on the [Apple App Store](https://apps.apple.com/gb/app/udokk/id6758215379) and [Google Play](https://play.google.com/store/apps/details?id=com.udokk.app), or visit [udokk.com](https://udokk.com).
+If a new phone or tablet is under the tree, it is a good moment to add Udokk, the verified health platform where only trustworthy medical and wellness professionals can post. It is free on the [Apple App Store](https://apps.apple.com/gb/app/udokk/id6758215379) and [Google Play](https://play.google.com/store/apps/details?id=com.udokk.app), or visit [udokk.com](https://udokk.com).
 
 *Jess's episode shares one family's personal experience. The Dokkcast provides general information and education only and does not replace individual medical advice, diagnosis or treatment.*

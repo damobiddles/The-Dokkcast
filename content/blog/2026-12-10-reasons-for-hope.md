@@ -59,6 +59,6 @@ That is the kind of story The Dokkcast exists to tell, and the reason Udokk exis
 
 Catch up on every episode on [Apple Podcasts](https://podcasts.apple.com/gb/podcast/the-dokkcast/id6815319574), [YouTube Music](https://music.youtube.com/playlist?list=PLHD3CWzJ98jEN5-FX5MW6Lf0qufWx96Vd) and [Acast](https://shows.acast.com/the-dokkcast), and follow so the next conversation reaches you as soon as it is released.
 
-Udokk is a verified health platform where only credentialled medical and wellness professionals can post. It is free to use and available on the [Apple App Store](https://apps.apple.com/gb/app/udokk/id6758215379), [Google Play](https://play.google.com/store/apps/details?id=com.udokk.app), and at [udokk.com](https://udokk.com).
+Udokk is a verified health platform where only trustworthy medical and wellness professionals can post. It is free to use and available on the [Apple App Store](https://apps.apple.com/gb/app/udokk/id6758215379), [Google Play](https://play.google.com/store/apps/details?id=com.udokk.app), and at [udokk.com](https://udokk.com).
 
 *The Dokkcast provides general information and education only and does not replace individual medical advice, diagnosis or treatment. If you have symptoms or questions about your own health, speak to your GP.*

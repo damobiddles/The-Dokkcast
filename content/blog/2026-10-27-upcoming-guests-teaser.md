@@ -49,6 +49,6 @@ Jess first became a household name as an original cast member of *The Only Way I
 
 Follow The Dokkcast on [Apple Podcasts](https://podcasts.apple.com/gb/podcast/the-dokkcast/id6815319574), [YouTube Music](https://music.youtube.com/playlist?list=PLHD3CWzJ98jEN5-FX5MW6Lf0qufWx96Vd) and [Acast](https://shows.acast.com/the-dokkcast) so each new episode reaches you as soon as it is released.
 
-The Dokkcast is the podcast from Udokk, a verified health platform where only credentialled medical and wellness professionals can post. It is free to use and available on the [Apple App Store](https://apps.apple.com/gb/app/udokk/id6758215379), [Google Play](https://play.google.com/store/apps/details?id=com.udokk.app), and at [udokk.com](https://udokk.com).
+The Dokkcast is the podcast from Udokk, a verified health platform where only trustworthy medical and wellness professionals can post. It is free to use and available on the [Apple App Store](https://apps.apple.com/gb/app/udokk/id6758215379), [Google Play](https://play.google.com/store/apps/details?id=com.udokk.app), and at [udokk.com](https://udokk.com).
 
 *The Dokkcast provides general information and education only and does not replace individual medical advice, diagnosis or treatment.*

@@ -395,7 +395,7 @@ def build():
                       + "".join(f'<meta property="article:tag" content="{esc(tg, True)}">' for tg in p["tags"]))
         if p["brand"] == "udokk":
             post_cta = ('<div class="panel udokk-cta">' + blog.UDOKK_PILL + '<h2>Find verified health voices on Udokk</h2>'
-                        '<p>Udokk is a verified health platform where only credentialled medical and wellness professionals can post. '
+                        '<p>Udokk is a verified health platform where only trustworthy medical and wellness professionals can post. '
                         'It is free to use and available on the Apple App Store, Google Play, and at udokk.com.</p>'
                         f'<div class="btn-row">{udokk_app_buttons}<a class="btn ghost" href="{esc(site["udokk_url"], True)}" rel="noopener">udokk.com</a></div></div>'
                         '<a class="dk-badge" href="episodes.html"><img src="assets/img/udokk-logo.svg" alt="" width="28" height="31">'
